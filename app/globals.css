@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+*{
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+}
+body{
+    /* padding: 5 10 10 5; */
+}
+.line{
+    height: 240px;
+    width: 5px;
+    background-color: #fa6969;
+}
+.line-1{
+    width: 5px;
+    background-color: #fa6969;
+}
+
+.line-2{
+    width: 5px;
+    background-color: #fa6969;
+}
