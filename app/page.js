@@ -1,12 +1,13 @@
 import Button from "./components/Button";
 import { GoArrowRight } from "react-icons/go";
 import {GiClockwork}from 'react-icons/gi'
+import Image from "next/image";
 
 
 export default function Home() {
   return (
-    <main className= 'px-7 py-14 flex' >
-      <section className='50%'>
+    <main className= 'px-7 py-14 flex justify-center' >
+      <section className='w-[50%]'>
 
       <div className= 'textContainer flex gap-4 items-center'>
         <div className= 'line'></div>
@@ -41,8 +42,34 @@ export default function Home() {
       </div>
       </section>
 
-      <section className= 'imgContainer'>
-
+      <section className= 'imgContainer w-[50%]'>
+        {/* <div>
+          <Image
+            className="rounded-2xl"
+            src={'/gobe.jpg'} 
+            width={500}
+            height={300}
+            alt="image"
+          />
+        </div> */}
+        <div>
+          <Image
+            className="rounded-2xl"
+            src={'/rice and stew.jpg'} 
+            width={500}
+            height={200}
+            alt="image"
+          />
+        </div>
+        {/* <div>
+          <Image
+            className="rounded-full"
+            src={'/food.png'} 
+            width={200}
+            height={200}
+            alt="image"
+          />
+        </div> */}
       </section>
   
 
