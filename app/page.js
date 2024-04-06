@@ -20,8 +20,8 @@ export default function Home() {
       </div>
       <div className= 'btnContainer pt-7 flex gap-7 '>
       <div className= 'line-1'></div>
-          <Button txt= {'View Menu'}/>
-          <Button txt= {'Catering Services'}/>
+          <Button txt= {'View Menu'} url={'/menu'}/>
+          <Button txt= {'Catering Services'} url={'/catering'}/>
 
       </div>
       <div className= ' py-5 flex gap-7 '>

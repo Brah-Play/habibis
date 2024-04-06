@@ -1,8 +1,20 @@
+'use client'
 import Link from "next/link";
+import { useEffect, useState } from "react";
 
 const Navbar =()=>{
+    const[isScroll, setIscroll]= useState(false)
+    useEffect(()=>{
+        document.addEventListener('scroll',()=>{
+            if(window.scrollY > 10){
+                setIscroll(true)
+            }else{
+                setIscroll(false)
+            }
+            })
+    },[])
 return( 
-<div className='fixed flex w-full bg-white justify-between items-center md:pl-14 md:pr-14 p-4 bg'>
+<div className={isScroll?'fixed flex w-full bg-white shadow-2xl justify-between items-center md:pl-14 md:pr-14 p-4 bg':'fixed flex w-full bg-white justify-between items-center md:pl-14 md:pr-14 p-4 '}>
     <div>
         <h1 className= 'text-xl text-black font-bold'>Habibis</h1>
     </div>
