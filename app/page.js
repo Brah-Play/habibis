@@ -6,7 +6,7 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <main className= 'px-7 py-14 flex justify-center' >
+    <main className= 'px-7 pb-14 pt-24 flex justify-center' >
       <section className='w-[50%]'>
 
       <div className= 'textContainer flex gap-4 items-center'>
