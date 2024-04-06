@@ -2,7 +2,7 @@ import Link from "next/link";
 
 const Navbar =()=>{
 return( 
-<div className='flex justify-between items-center md:pl-14 md:pr-14 p-4 bg'>
+<div className='fixed flex justify-between items-center md:pl-14 md:pr-14 p-4 bg'>
     <div>
         <h1 className= 'text-xl text-black font-bold'>Habibis</h1>
     </div>
