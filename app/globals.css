@@ -24,3 +24,35 @@ body{
     width: 5px;
     background-color: #fa6969;
 }
+.dash{
+    height: 4px;
+    width: 40px;
+    background-color: black;
+}
+.menu{
+    display:flex ;
+    flex-direction: column;
+    position: relative;
+}
+.top,.middle,.down{
+    transition: all 0.75s;
+    transform: rotate(0);
+}
+
+.middle{
+    transform: translatey(10px);
+}
+
+.down{
+    transform: translateY(20px);
+}
+.open{
+    transform: translateY(0);
+    transform: rotate(90deg);
+}
+.open .top{
+    transform: rotate(45deg) translateY(6px) translateX(6px);
+}
+.open .down{
+transform: rotate(-45deg) translateY();
+}

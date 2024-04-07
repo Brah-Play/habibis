@@ -9,15 +9,15 @@ const Footer = () => {
     const year= new Date().getFullYear()
   return (
     <>
-    <footer className='w-full bg-[#fa6969] h-72 flex justify-between py-10 px-20'>
-        <section>
+    <footer className='w-full bg-[#fa6969] md:h-72 md:flex-row flex-col flex justify-between py-10 px-20'>
+        <section className='pb-5'>
             <div>
                 logo
             </div>
            
             
         </section>
-        <section className='flex flex-col gap-4'>
+        <section className='pt-5 md:pt-0 flex flex-col gap-4'>
            <h3 className='font-semibold text-black text-2xl'>Quick Search</h3> 
         <div>
                 <Search/>
@@ -29,7 +29,7 @@ const Footer = () => {
                 &copy;<span>{year} | All rights reserved</span>
             </div>
         </section>
-        <section className='navigation'>
+        <section className='pt-5 md:0 navigation'>
             <div className='flex flex-col gap-1'>
                 <h3 className='font-semibold text-black text-2xl'>Quick link</h3>
                 <ul className='flex flex-col gap-1'>
@@ -41,11 +41,11 @@ const Footer = () => {
                 </ul>
             </div>
         </section>
-        <section className='flex flex-col gap-1'>
+        <section className='pt-5 md:pt-0 flex flex-col gap-1'>
         <h3 className='font-semibold text-black text-2xl'>Contact Info</h3>
         <div className='flex flex-col gap-2'>
              <div className='flex items-center text-white gap-2'><FaLocationArrow/><Link href={''}>41 Brybeck cresent,Kitchener Ontario N2M 2C5</Link> </div>
-             <div className='flex items-center text-white gap-2'><FaPhone/><Link href={''}>+(519)725-4996</Link> </div>
+             <div className='flex items-center text-white gap-2'><FaPhone/><Link href={''}>+1(519)725-4996</Link> </div>
              <div className='flex items-center text-white gap-2'>
                 <FaMailBulk/><Link href={''}>ibrahimgyabaah7@gmail.com</Link>
              </div>

@@ -25,6 +25,19 @@ return(
         <li className= 'hover:text-red-600'><Link href={'/catering'}>Catering</Link></li>
         <li className= 'hover:text-red-600'><Link href={'/contact'}>Contact</Link></li>
     </ul>
+    <div className="menu"> 
+    <div className="dash top open "></div>
+    <div className="dash middle open "></div>
+    <div className="dash down open "></div>
+    </div>
+   
+    {/* <ul className="md:hidden">
+        <li className= 'hover:text-red-600'><Link href={'/'}>Home</Link></li>
+        <li className= 'hover:text-red-600'><Link href={'/about'}>About</Link></li>
+        <li className= 'hover:text-red-600'><Link href={'/menu'}>Menu</Link></li>
+        <li className= 'hover:text-red-600'><Link href={'/catering'}>Catering</Link></li>
+        <li className= 'hover:text-red-600'><Link href={'/contact'}>Contact</Link></li>
+    </ul> */}
 
 
 </div>
