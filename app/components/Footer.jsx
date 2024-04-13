@@ -44,10 +44,10 @@ const Footer = () => {
         <section className='pt-5 md:pt-0 flex flex-col gap-1'>
         <h3 className='font-semibold text-black text-2xl'>Contact Info</h3>
         <div className='flex flex-col gap-2'>
-             <div className='flex items-center text-white gap-2'><FaLocationArrow/><Link href={''}>41 Brybeck cresent,Kitchener Ontario N2M 2C5</Link> </div>
-             <div className='flex items-center text-white gap-2'><FaPhone/><Link href={''}>+1(519)725-4996</Link> </div>
+             <div className='flex items-center text-white gap-2'><FaLocationArrow/><Link href={'https://www.google.com/search?q=41+Brybeck+cresent%2CKitchener+Ontario+N2M+2C5&rlz=1C1CHBD_enGH1100GH1103&oq=41+Brybeck+cresent%2CKitchener+Ontario+N2M+2C5&gs_lcrp=EgZjaHJvbWUqBggAEEUYOzIGCAAQRRg70gEIMTg5MGowajeoAgCwAgA&sourceid=chrome&ie=UTF-8'} target='_blank'>41 Brybeck cresent,Kitchener Ontario N2M 2C5</Link> </div>
+             <div className='flex items-center text-white gap-2'><FaPhone/><Link href={'tel:+1(519)725-4996'}>+1(519)725-4996</Link> </div>
              <div className='flex items-center text-white gap-2'>
-                <FaMailBulk/><Link href={''}>ibrahimgyabaah7@gmail.com</Link>
+                <FaMailBulk/><Link href={'mailto:ibrahimgyabaah7@gmail.com'}>ibrahimgyabaah7@gmail.com</Link>
              </div>
         </div>
         </section>

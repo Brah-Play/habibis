@@ -6,8 +6,8 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <main className= ' md:px-7 px-5 pb-14 pt-24 flex justify-center' >
-      <section className='md:block flex items-center flex-col md:w-[50%]'>
+    <main className= ' md:px-7 px-5 pb-14 md:pt-4 pt-24 flex items-center justify-center' >
+      <section className='md:block flex text-center md:text-start items-center flex-col md:w-[50%]'>
 
       <div className= 'textContainer flex gap-4 items-center'>
         <div className= 'hidden md:block line'></div>
@@ -16,21 +16,19 @@ export default function Home() {
           <h1 className= 'text-4xl font-bold hidden md:block text-slate-600'>Ghana</h1>
           <h1 className="text-3xl font-bold md:hidden text-center text-slate-600'">Experience The Taste Of Ghana</h1>
         <p className= 'md:text-xl text-2xl text-center md:w-80 text-slate-800'>Bringing you the authentic Ghanaian Zongo style of cooking</p>
-        <p className= 'md:text-sm text-xl md:w-96 text-center md:text-justify text-slate-500'>Discover the rich flavors of Ghana with our authentic Zongo-style cooking. Experience the unique blend of flavors and spices that define Ghanaian cuisine, transporting you to the heart of this vibrant culture with every bite.</p>
-        </div>
-      </div>
-      <section className= ' md:hidden imgContainer pt-7'>
-        
-        <div>
+        <div className="py- px-7 md:hidden flex flex-col items-center w-full rotate-90">
           <Image
             className="rounded-2xl"
-            src={'/rice and stew.jpg'} 
+            src={'/w.jpg'} 
             width={500}
             height={200}
             alt="image"
           />
         </div>
-      </section>
+        <p className= 'md:text-sm text-xl md:w-96 text-center md:text-justify text-slate-500'>Discover the rich flavors of Ghana with our authentic Zongo-style cooking. Experience the unique blend of flavors and spices that define Ghanaian cuisine, transporting you to the heart of this vibrant culture with every bite.</p>
+        </div>
+      </div>
+      
       <div className= 'btnContainer pt-7 flex gap-7 '>
       <div className= 'hidden md:block line-1'></div>
           <Button txt= {'View Menu'} url={'/menu'}/>
@@ -55,14 +53,14 @@ export default function Home() {
       </div>
       </section>
 
-      <section className= 'hidden md:block imgContainer w-[50%]'>
+      <section className= 'hidden md:block imgContainer w-[40%]'>
         
-        <div className=""> 
+        <div className=" rotate-90 p-5 "> 
           <Image
             className="rounded-2xl"
-            src={'/rice and stew.jpg'} 
+            src={'/w.jpg'} 
             width={500}
-            height={200}
+            height={500}
             alt="image"
           />
         </div>
