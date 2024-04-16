@@ -1,12 +1,13 @@
 'use client'
 import Link from "next/link";
 import { useContext, useEffect, useState } from "react";
-import context from "../context";
+import { useMycontext } from "../context";
 
 const Navbar =()=>{
     const[isScroll, setIscroll]= useState(false)
-    const[isOpen,setIsopen]=useState(false)
+    // const[isOpen,setIsopen]=useState(false)
     // const {isOpen,setIsopen} =useContext(context)
+    const{isOpen,setIsopen}= useMycontext()
 
     function handleIsopen(){
         setIsopen(!isOpen)
