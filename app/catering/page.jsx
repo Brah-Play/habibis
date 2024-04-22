@@ -8,23 +8,24 @@ const page = () => {
     <>
     <Header 
     text={'CATERING SERVICES'} img={'/c.jpg'} color={'text-white'}/>
-    <div>
+    <div className='flex flex-col items-center px-5 pt-14 pb-24'>
       <div></div>
       <div className='flex flex-wrap gap-7'>
-        <CateringContain  er >
-          <List price={p} size={size}/>
-          <List price={price} size={size}/>
-          <List price={price} size={size}/>
-          <List price={price} size={size}/>
-          <List price={price} size={size}/>
+        <CateringContainer food={'Jollof'}>
+          <List size={'Small Tray'}   price={'50'}/>
+          <List size={'Medium Tray'}  price={'70'}/>
+          <List size={'Larger Tray'}   price={'100'}/>
+          <List size={'Small Cooler'} price={'300'}/>
+          <List size={'Large Cooler'} price={'500'}/>
 
         </CateringContainer>
+
         <CateringContainer>
-        <List price={price} size={size}/>
-          <List price={price} size={size}/>
-          <List price={price} size={size}/>
-          <List price={price} size={size}/>
-          <List price={price} size={size}/>
+        <List size={'Small Tray'}   price={'50'}/>
+          <List size={'Medium Tray'}  price={'70'}/>
+          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Small Cooler'} price={'300'}/>
+          <List size={'Large Cooler'} price={'500'}/>
 
         </CateringContainer>
 
