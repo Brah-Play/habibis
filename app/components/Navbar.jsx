@@ -41,8 +41,8 @@ return( <>
     <div className="dash down "></div>
     </div>
 </div>
-<div className={isOpen?" open-nav bg-slate-200 rounded-bl-xl shadow-2xl z-50 p-10 md:hidden" :'Rnav  bg-slate-200 rounded-bl-xl shadow-2xl z-50 p-10 md:hidden'}>
-    <ul className=" text-2xl flex flex-col gap-4 ">
+<div className={isOpen?" open-nav bg-slate-200  z-50 p-10 md:hidden" :'Rnav  bg-slate-200  z-50 p-10 md:hidden'} onClick={()=>{setIsopen(false)}}>
+    <ul className=" text-2xl flex flex-col gap-4 bg-slate-200 relative left-28 bottom-10 p-10 pb-20 rounded-bl-xl shadow-2xl ">
         <li className= 'hover:text-red-600'><Link href={'/'}onClick={()=>{setIsopen(false)}}>Home</Link></li>
         <li className= 'hover:text-red-600'><Link href={'/about'}onClick={()=>{setIsopen(false)}}>About</Link></li>
         <li className= 'hover:text-red-600'><Link href={'/menu'}onClick={()=>{setIsopen(false)}}>Menu</Link></li>

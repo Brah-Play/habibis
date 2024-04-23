@@ -3,6 +3,8 @@ import "./globals.css";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { Context } from "./context";
+import Whatsapp from "./components/Whatsapp";
+import BackToTop from "./components/BackToTop";
 
 // const inter = Inter({ subsets: ["latin"] });
 
@@ -17,9 +19,10 @@ export default function RootLayout({ children }) {
       <Context>
       <body className={''}>
       <Navbar/>
-      
         {children}
         <Footer/>
+        {/* <Whatsapp/> */}
+        <BackToTop />
 
       </body>
         </Context>
