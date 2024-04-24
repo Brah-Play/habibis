@@ -24,7 +24,7 @@ const Navbar =()=>{
             })
     },[])
 return( <>
-<div className={isScroll?'fixed flex w-full bg-white z-50 shadow-2xl justify-between items-center md:pl-14 md:pr-14 p-4 bg':'z-50 fixed flex w-full bg-white justify-between items-center md:pl-14 md:pr-14 p-4 '}>
+<div className={isScroll?'fixed flex w-full bg-white z-50 shadow-2xl justify-between items-center md:px-14 md:py-4  py-5 p-4 bg':'z-50 fixed flex w-full bg-white justify-between items-center md:px-14 md:py-4 py-5 p-4 '}>
     <div>
         <h1 className= 'text-xl text-black font-bold'>Habibis</h1>
     </div>
@@ -44,7 +44,7 @@ return( <>
     </div>
 </div>
 <div className={isOpen?" open-nav bg-slate-200  z-50 p-10 md:hidden" :'Rnav  bg-slate-200  z-50 p-10 md:hidden'} onClick={()=>{setIsopen(false)}}>
-    <ul className=" text-2xl flex flex-col gap-4 bg-slate-200 relative left-28 bottom-10 p-10 pb-20 rounded-bl-xl shadow-2xl ">
+    <ul className=" text-xl flex flex-col gap-4 bg-slate-200 relative left-28 bottom-10 p-10 pb-20 rounded-bl-xl shadow-2xl ">
         <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/' ? 'text-[#fa6969]':''} href={'/'}onClick={()=>{setIsopen(false)}}>Home</Link></li>
         <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/about' ? 'text-[#fa6969]':''} href={'/about'}onClick={()=>{setIsopen(false)}}>About</Link></li>
         <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/menu' ? 'text-[#fa6969]':''} href={'/menu'}onClick={()=>{setIsopen(false)}}>Menu</Link></li>
