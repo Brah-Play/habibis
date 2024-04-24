@@ -6,8 +6,8 @@ import Image from "next/image";
 
 export default function Home() {
   return (
-    <main className= ' md:px-7 px-5 pb-14 md:pt-4 pt-24 flex items-center justify-center' >
-      <section className='md:block flex text-center md:text-start items-center flex-col md:w-[50%]'>
+    <main className= ' md:px-10 px-5 pb-14 md:pt-20 pt-24 flex items-center justify-center' >
+      <section className='md:block flex text-center md:text-start items-center flex-col md:w-[60%]'>
 
       <div className= 'textContainer flex gap-4 items-center'>
         <div className= 'hidden md:block line'></div>
@@ -15,12 +15,12 @@ export default function Home() {
           <h1 className= 'text-3xl font-bold hidden md:block text-slate-600'>Experience The Taste Of</h1>
           <h1 className= 'text-4xl font-bold hidden md:block text-slate-600'>Ghana</h1>
           <h1 className="text-3xl font-bold md:hidden text-center text-slate-600'">Experience The Taste Of Ghana</h1>
-        <p className= 'md:text-xl text-2xl text-center md:w-80 text-slate-800'>Bringing you the authentic Ghanaian Zongo style of cooking</p>
-        <div className="py- px-7 md:hidden flex flex-col items-center w-full rotate-90">
+        <p className= 'md:text-xl text-2xl text-center md:w-80 md:text-left text-slate-800'>Bringing you the authentic Ghanaian Zongo style of cooking</p>
+        <div className=" px-7 md:hidden flex flex-col items-center w-full rotate-90">
           <Image
             className="rounded-2xl"
             src={'/w.jpg'} 
-            width={500}
+            width={350}
             height={200}
             alt="image"
           />
@@ -53,9 +53,9 @@ export default function Home() {
       </div>
       </section>
 
-      <section className= 'hidden md:block imgContainer w-[40%]'>
+      <section className= 'hidden md:block imgContainer w-[35%]'>
         
-        <div className=" rotate-90 p-5 "> 
+        <div className=" rotate-90 "> 
           <Image
             className="rounded-2xl"
             src={'/w.jpg'} 

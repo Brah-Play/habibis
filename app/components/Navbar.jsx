@@ -2,12 +2,14 @@
 import Link from "next/link";
 import { useContext, useEffect, useState } from "react";
 import { useMycontext } from "../context";
+import { usePathname } from "next/navigation";
 
 const Navbar =()=>{
     const[isScroll, setIscroll]= useState(false)
     // const[isOpen,setIsopen]=useState(false)
     // const {isOpen,setIsopen} =useContext(context)
     const{isOpen,setIsopen}= useMycontext()
+    const pathName= usePathname()
 
     function handleIsopen(){
         setIsopen(!isOpen)
@@ -26,12 +28,12 @@ return( <>
     <div>
         <h1 className= 'text-xl text-black font-bold'>Habibis</h1>
     </div>
-    <ul className='hidden md:flex justify-between items-center gap-10 font-medium'>
-        <li className= 'hover:text-red-600'><Link href={'/'}>Home</Link></li>
-        <li className= 'hover:text-red-600'><Link href={'/about'}>About</Link></li>
-        <li className= 'hover:text-red-600'><Link href={'/menu'}>Menu</Link></li>
-        <li className= 'hover:text-red-600'><Link href={'/catering'}>Catering</Link></li>
-        <li className= 'hover:text-red-600'><Link href={'/contact'}>Contact</Link></li>
+    <ul className='hidden md:flex justify-between items-center gap-10 font-medium '>
+        <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/' ? 'text-[#fa6969]':''} href={'/'}>Home</Link></li>
+        <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/about' ? 'text-[#fa6969]':''} href={'/about'}>About</Link></li>
+        <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/menu' ? 'text-[#fa6969]':''} href={'/menu'}>Menu</Link></li>
+        <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/catering' ? 'text-[#fa6969]':''} href={'/catering'}>Catering</Link></li>
+        <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/contact' ? 'text-[#fa6969]':''} href={'/contact'}>Contact</Link></li>
     </ul>
     <div className={isOpen?"menu open md:hidden pb-4 cursor-pointer":'menu md:hidden pb-4 cursor-pointer'}onClick={
         handleIsopen
@@ -43,11 +45,11 @@ return( <>
 </div>
 <div className={isOpen?" open-nav bg-slate-200  z-50 p-10 md:hidden" :'Rnav  bg-slate-200  z-50 p-10 md:hidden'} onClick={()=>{setIsopen(false)}}>
     <ul className=" text-2xl flex flex-col gap-4 bg-slate-200 relative left-28 bottom-10 p-10 pb-20 rounded-bl-xl shadow-2xl ">
-        <li className= 'hover:text-red-600'><Link href={'/'}onClick={()=>{setIsopen(false)}}>Home</Link></li>
-        <li className= 'hover:text-red-600'><Link href={'/about'}onClick={()=>{setIsopen(false)}}>About</Link></li>
-        <li className= 'hover:text-red-600'><Link href={'/menu'}onClick={()=>{setIsopen(false)}}>Menu</Link></li>
-        <li className= 'hover:text-red-600'><Link href={'/catering'}onClick={()=>{setIsopen(false)}}>Catering</Link></li>
-        <li className= 'hover:text-red-600'><Link href={'/contact'}onClick={()=>{setIsopen(false)}}>Contact</Link></li>
+        <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/' ? 'text-[#fa6969]':''} href={'/'}onClick={()=>{setIsopen(false)}}>Home</Link></li>
+        <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/about' ? 'text-[#fa6969]':''} href={'/about'}onClick={()=>{setIsopen(false)}}>About</Link></li>
+        <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/menu' ? 'text-[#fa6969]':''} href={'/menu'}onClick={()=>{setIsopen(false)}}>Menu</Link></li>
+        <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/catering' ? 'text-[#fa6969]':''} href={'/catering'}onClick={()=>{setIsopen(false)}}>Catering</Link></li>
+        <li className= 'hover:text-red-600 uppercase'><Link className={pathName==='/contact' ? 'text-[#fa6969]':''} href={'/contact'}onClick={()=>{setIsopen(false)}}>Contact</Link></li>
     </ul>
 
     </div> 

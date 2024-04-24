@@ -2,19 +2,19 @@ import Image from 'next/image'
 import React from 'react'
 import List from './List'
 
-const CateringContainer = ({size,price,url,food,children}) => {
+const CateringContainer = ({url,food,children}) => {
   return (
-    <div className='flex items-center flex-col md:flex-row gap-5 border rounded-3xl md:w-[580px] w-full md:p-5 bg-slate-100'>
-        <div className='md:w-[200px] w-full'>
+    <div className='flex items-center flex-col shadow-md gap-1 rounded-3xl md:w-[500px] w-full pb-5 bg-slate-100'>
+        <div className='h-[250px] w-full'>
             <Image
-            src={'/waakye.jpg'}
-            width={300}
-            height={300}
+            src={url}
+            width={200}
+            height={400}
             alt='image'
-            className='w-full rounded-2xl'/>
-            <h1 className='text-center text-xl pt-5 text-slate-600 font-semibold'>{food}</h1>
+            className='w-full rounded-t-2xl h-[250px] object-cover'/>
         </div>
-        <div className='flex flex-col gap-5 items-center md:w-[500px]'>
+        <div className='flex flex-col gap-2 items-center px-2 md:px-5 w-full'>
+            <h1 className='text-center text-3xl p-2 text-[#fa6969] font-bold'>{food}</h1>
          {children}
         </div>
 
