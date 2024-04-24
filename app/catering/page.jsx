@@ -16,7 +16,7 @@ const page = () => {
       </h2>
       </div>
       <div className='flex flex-wrap justify-center gap-10'>
-        <CateringContainer food={'Jollof & Chicken'} url={'/jnc.jpg'}>
+        <CateringContainer food={'Jollof Rice'} url={'/jolc.jpg'}>
           <List size={'Small Tray'}   price={'50'} url={''}/>
           <List size={'Medium Tray'}  price={'70'} url={''}/>
           <List size={'Larger Tray'}   price={'100'} url={''}/>
@@ -25,7 +25,7 @@ const page = () => {
 
         </CateringContainer>
 
-        <CateringContainer food={'Jollof & Fish'} url={'/jnm.jpg'}>
+        <CateringContainer food={'Fried Rice'} url={'/frd.jpg'}>
         <List size={'Small Tray'}   price={'50'} url={''}/>
           <List size={'Medium Tray'}  price={'70'} url={''}/>
           <List size={'Large Tray'}   price={'100'} url={''}/>
@@ -34,7 +34,7 @@ const page = () => {
 
         </CateringContainer>
 
-        <CateringContainer food={'Waakye'} url={'/wakc.jpg'}>
+        <CateringContainer food={'Waakye'} url={'/waakye.jpg'}>
         <List size={'Small Tray'}   price={'50'} url={''}/>
           <List size={'Medium Tray'}  price={'70'} url={''}/>
           <List size={'Large Tray'}   price={'100'} url={''}/>
@@ -43,7 +43,7 @@ const page = () => {
 
         </CateringContainer>
 
-        <CateringContainer food={'Kooko'} url={'/konp.jpg'}>
+        <CateringContainer food={'Kooko'} url={'/kok.jpg'}>
         <List size={'Small Tray'}   price={'50'} url={''}/>
           <List size={'Medium Tray'}  price={'70'} url={''}/>
           <List size={'Large Tray'}   price={'100'} url={''}/>
@@ -89,7 +89,7 @@ const page = () => {
 
         </CateringContainer>
 
-        <CateringContainer food={'Tuo Zaafi'} url={'/tz.jpg'}>
+        <CateringContainer food={'Tuo Zaafi'} url={'/tuo.jpg'}>
         <List size={'Small Tray'}   price={'50'} url={''}/>
           <List size={'Medium Tray'}  price={'70'} url={''}/>
           <List size={'Large Tray'}   price={'100'} url={''}/>
