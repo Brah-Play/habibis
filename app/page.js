@@ -2,6 +2,7 @@ import Button from "./components/Button";
 import { GoArrowRight } from "react-icons/go";
 import {GiClockwork}from 'react-icons/gi'
 import Image from "next/image";
+import PopUp from "./components/PopUp";
 
 
 export default function Home() {

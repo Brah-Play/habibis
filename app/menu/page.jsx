@@ -1,11 +1,12 @@
 import React from 'react'
 import Header from '../components/Header'
 import MenuContainer from '../components/MenuContainer'
+import PopUp from '../components/PopUp'
 
 const page = () => {
   return (
     <>
-      <Header text={'MENU'} img={'/GB.JPG'} color={'text-white'}/>
+      <Header text={'MENU'} img={'/gb.jpg'} color={'text-white'}/>
       <div className='flex flex-col items-center md:px-10 pb-24 pt-14 px-5'>
 
       <h1 className='uppercase font-semibold pb-2 text-3xl text-center md:text-5xl text-slate-700'>it&apos;s African & Healthy</h1>
@@ -37,6 +38,8 @@ const page = () => {
         <MenuContainer name={'Nkotomire Stew'} price={100} image={'/nks.jpg'}/>
         <MenuContainer name={'Pie & Bofloat'} price={100} image={'/pnb.jpg'}/>
         <MenuContainer name={'Tomato Stew'} price={100} image={'/ste.jpg'}/>
+      <PopUp/>
+
       </div>
       </div>
 

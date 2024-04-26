@@ -1,9 +1,13 @@
+'use client'
 import Image from 'next/image'
-import React from 'react'
+import React, { useState } from 'react'
 import Button from './Button'
 import { FaCartShopping } from 'react-icons/fa6'
+import PopUp from './PopUp'
 
 const MenuContainer = ({name,image,price,}) => {
+  const  [isOpen, setIsOpen] = useState(false)
+
   return (
     <div className='flex flex-col items-center bg-slate-200 rounded-3xl w-[300px] pb-14'>
         <div className='w-full rounded-3xl'>
@@ -20,8 +24,15 @@ const MenuContainer = ({name,image,price,}) => {
 
         </div>
         <div>
-            <Button txt={'Order'} icon={<FaCartShopping/>}/>
+            <button className='flex items-center text-slate-50 gap-2 bg-[#fa6969] w-[100px] h-[40px] justify-center p-1 rounded-xl px-2' onClick={()=>setIsOpen(true)}><FaCartShopping className='text-sm'/><span>Order</span></button>
         </div>
+
+        {
+          isOpen &&
+        <div>
+          <PopUp/>
+        </div>
+        }
     </div>
   )
 }
