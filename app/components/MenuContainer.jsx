@@ -34,10 +34,10 @@ const MenuContainer = ({name,image,price,}) => {
 
         {
           isOpen &&
-        <div className='fixed w-[900px] bg-slate-400 h-[600px] top-20 left-44 flex items-center justify-center' onClick={()=>setIsOpen(false)}>
+        <div className='fixed md:w-[900px] w-[350px] bg-transparent md:h-[600px] h-[800px] top-20 md:left-44 flex items-center justify-center' onClick={()=>setIsOpen(false)}>
           <PopUp/>
           <div className='absolute left-[92%] bottom-[92%] cursor-pointer' onClick={()=>setIsOpen(false)}>
-            <FaTimesCircle className='text-slate-500 text-3xl '/>
+            <FaTimesCircle className='text-slate-900 text-3xl '/>
         </div>
         </div>
         }
