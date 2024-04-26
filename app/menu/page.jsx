@@ -38,7 +38,7 @@ const page = () => {
         <MenuContainer name={'Nkotomire Stew'} price={100} image={'/nks.jpg'}/>
         <MenuContainer name={'Pie & Bofloat'} price={100} image={'/pnb.jpg'}/>
         <MenuContainer name={'Tomato Stew'} price={100} image={'/ste.jpg'}/>
-      <PopUp/>
+      
 
       </div>
       </div>

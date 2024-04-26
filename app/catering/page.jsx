@@ -19,7 +19,7 @@ const page = () => {
         <CateringContainer food={'Jollof Rice'} url={'/jolc.jpg'}>
           <List size={'Small Tray'}   price={'50'} url={''}/>
           <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Larger Tray'}   price={'100'} url={''}/>
+          <List size={'Large Tray'}   price={'100'} url={''}/>
           <List size={'Small Cooler'} price={'300'} url={''}/>
           <List size={'Large Cooler'} price={'500'} url={''}/>
 
