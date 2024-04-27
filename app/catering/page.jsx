@@ -2,6 +2,7 @@ import React from 'react'
 import Header from '../components/Header'
 import CateringContainer from '../components/CateringContainer'
 import List from '../components/List'
+import Button from '../components/Button'
 
 const page = () => {
   return (
@@ -14,6 +15,9 @@ const page = () => {
       <h2 className='text-2xl capitalize text-slate-500 text-center pb-10'>
         experience the African taste
       </h2>
+      <div className='pb-10 flex items-center justify-center gap-2 text-2xl text-slate-800'>To view tray sizes
+        <Button txt={'Tray Sizes'} url={'/about'}  />
+      </div>
       </div>
       <div className='flex flex-wrap justify-center gap-10'>
         <CateringContainer food={'Jollof Rice'} url={'/jolc.jpg'}>
