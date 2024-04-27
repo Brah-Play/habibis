@@ -15,7 +15,7 @@ const page = () => {
       <h2 className='text-2xl capitalize text-slate-500 text-center pb-10'>
         experience the African taste
       </h2>
-      <div className='pb-10 flex items-center justify-center gap-2 text-2xl text-slate-800'>To view tray sizes
+      <div className='pb-10 flex items-center justify-center gap-2 text-2xl text-center text-slate-800'>View Tray Sizes
         <Button txt={'Tray Sizes'} url={'/about'}  />
       </div>
       </div>
