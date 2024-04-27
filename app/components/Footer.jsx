@@ -55,7 +55,9 @@ const Footer = () => {
     <div className='text-center p-4 bg-black flex flex-col items-center'>
         <span className='text-slate-300 text-md'>Website Created By</span>
         <Link href={'https://wa.me/+233548568857'} target='_blank' className='text-lg text-[#fa6969] font-medium uppercase' >
-        MikeySkep Development</Link>
+            MikeySkep Development
+            +233548568857
+        </Link>
     </div>
     </>
   )
