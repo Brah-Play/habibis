@@ -1,7 +1,7 @@
 'use client'
 import Link from 'next/link'
-import React, { useState } from 'react'
-import { FaPhone, FaTimesCircle, FaWhatsapp } from 'react-icons/fa'
+import React from 'react'
+import { FaPhone, FaWhatsapp } from 'react-icons/fa'
 
 const PopUp = () => {
     
@@ -9,7 +9,7 @@ const PopUp = () => {
     <>
 
 
-    <div className='relative rounded-2xl bg-slate-100 w-[280px] flex h-[200px] shadow-2xl flex-col items-center pt-7 gap-8'>
+    <div className='rounded-2xl bg-slate-100 w-[280px] flex h-[200px] shadow-2xl flex-col items-center pt-7 gap-8'>
         <h1 className='md:text-xl text-2xl font-semibold text-[#fa6969]'>Order Via</h1>
         <div className='flex gap-10 '>
           <div className='border rounded-xl cursor-pointer shadow-xl w-16 h-14 flex items-center justify-center hover:bg-slate-300 hover:shadow-2xl '>

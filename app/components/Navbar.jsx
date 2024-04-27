@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 const Navbar =()=>{
     const[isScroll, setIscroll]= useState(false)
     // const[isOpen,setIsopen]=useState(false)
-    // const {isOpen,setIsopen} =useContext(context)
     const{isOpen,setIsopen}= useMycontext()
     const pathName= usePathname()
 

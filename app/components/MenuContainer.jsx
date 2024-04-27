@@ -1,10 +1,8 @@
 'use client'
 import Image from 'next/image'
 import React, { useState } from 'react'
-import Button from './Button'
 import { FaCartShopping } from 'react-icons/fa6'
-import PopUp from './PopUp'
-import { FaTimesCircle } from 'react-icons/fa'
+import Modal from './Modal'
 
 const MenuContainer = ({name,image,price,}) => {
   const  [isOpen, setIsOpen] = useState(false)
@@ -13,8 +11,12 @@ const MenuContainer = ({name,image,price,}) => {
     setIsOpen(true)
   }
 
+  const handleClose = ()=>{
+        setIsOpen(false)
+  }
+
   return (
-    <div className='flex flex-col items-center bg-slate-200 rounded-3xl w-[300px] pb-14'>
+    <div className='relative flex flex-col items-center bg-slate-200 rounded-3xl w-[300px] pb-14'>
         <div className='w-full rounded-3xl'>
             <Image
             src={image}
@@ -29,17 +31,12 @@ const MenuContainer = ({name,image,price,}) => {
 
         </div>
         <div>
-            <button className='flex items-center text-slate-50 gap-2 bg-[#fa6969] w-[100px] h-[40px] justify-center p-1 rounded-xl px-2' onClick={handleclick}><FaCartShopping className='text-sm'/><span>Order</span></button>
+            <button className='flex items-center text-slate-50 gap-2 bg-[rgb(250,105,105)] w-[100px] h-[40px] justify-center p-1 rounded-xl px-2' onClick={handleclick}><FaCartShopping className='text-sm'/><span>Order</span></button>
         </div>
 
         {
           isOpen &&
-        <div className='fixed md:w-[900px] w-[350px] bg-transparent md:h-[600px] h-[800px] top-20 md:left-44 flex items-center justify-center' onClick={()=>setIsOpen(false)}>
-          <PopUp/>
-          <div className='absolute left-[92%] bottom-[92%] cursor-pointer' onClick={()=>setIsOpen(false)}>
-            <FaTimesCircle className='text-slate-900 text-3xl '/>
-        </div>
-        </div>
+        <Modal handleClick={handleClose}/>
         }
     </div>
   )

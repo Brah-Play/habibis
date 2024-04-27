@@ -17,112 +17,111 @@ const page = () => {
       </div>
       <div className='flex flex-wrap justify-center gap-10'>
         <CateringContainer food={'Jollof Rice'} url={'/jolc.jpg'}>
-          <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
+          <List size={'Small Tray'}   price={'50'}/>
+          <List size={'Medium Tray'}  price={'70'}/>
+          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Small Cooler'} price={'300'}/>
+          <List size={'Large Cooler'} price={'500'}/>
 
         </CateringContainer>
 
         <CateringContainer food={'Fried Rice'} url={'/frd.jpg'}>
-        <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
+        <List size={'Small Tray'}   price={'50'} />
+          <List size={'Medium Tray'}  price={'70'} />
+          <List size={'Large Tray'}   price={'100'} />
+          <List size={'Small Cooler'} price={'300'} />
+          <List size={'Large Cooler'} price={'500'} />
 
         </CateringContainer>
 
         <CateringContainer food={'Waakye'} url={'/waakye.jpg'}>
-        <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
+        <List size={'Small Tray'}   price={'50'} />
+          <List size={'Medium Tray'}  price={'70'} />
+          <List size={'Large Tray'}   price={'100'} />
+          <List size={'Small Cooler'} price={'300'} />
+          <List size={'Large Cooler'} price={'500'} />
 
         </CateringContainer>
 
         <CateringContainer food={'Kooko'} url={'/kok.jpg'}>
-        <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
+          <List size={'Small Tray'}   price={'50'} />
+          <List size={'Medium Tray'}  price={'70'} />
+          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Small Cooler'} price={'300'}/>
+          <List size={'Large Cooler'} price={'500'}/>
 
         </CateringContainer>
 
         <CateringContainer food={'Rice & Stew'} url={'/rice.jpg'}>
-        <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
+          <List size={'Small Tray'}   price={'50'} />
+          <List size={'Medium Tray'}  price={'70'} />
+          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Small Cooler'} price={'300'}/>
+          <List size={'Large Cooler'} price={'500'}/>
 
         </CateringContainer>
 
         <CateringContainer food={'Fufu'} url={'/fnm.jpg'}>
-        <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
+        <List size={'Small Tray'}   price={'50'}/>
+          <List size={'Medium Tray'}  price={'70'} />
+          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Small Cooler'} price={'300'}/>
+          <List size={'Large Cooler'} price={'500'}/>
 
         </CateringContainer>
 
         <CateringContainer food={'Banku'} url={'/bnp.jpg'}>
-        <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
+        <List size={'Small Tray'}   price={'50'} />
+          <List size={'Medium Tray'}  price={'70'}/>
+          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Small Cooler'} price={'300'}/>
+          <List size={'Large Cooler'} price={'500'}/>
 
         </CateringContainer>
 
 
         <CateringContainer food={'Beans & Fried Plantain'} url={'/gb.jpg'}>
-        <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
+        <List size={'Small Tray'}   price={'50'} />
+          <List size={'Medium Tray'}  price={'70'} />
+          <List size={'Large Tray'}   price={'100'} />
+          <List size={'Small Cooler'} price={'300'} />
+          <List size={'Large Cooler'} price={'500'} />
 
         </CateringContainer>
 
         <CateringContainer food={'Tuo Zaafi'} url={'/tuo.jpg'}>
-        <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
+        <List size={'Small Tray'}   price={'50'} />
+          <List size={'Medium Tray'}  price={'70'} />
+          <List size={'Large Tray'}   price={'100'} />
+          <List size={'Small Cooler'} price={'300'} />
+          <List size={'Large Cooler'} price={'500'} />
 
         </CateringContainer>
 
         <CateringContainer food={'Pastries'} url={'/pbnc.jpg'}>
-        <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
+        <List size={'Small Tray'}   price={'50'}/>
+          <List size={'Medium Tray'}  price={'70'}/>
+          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Small Cooler'} price={'300'}/>
+          <List size={'Large Cooler'} price={'500'}/>
 
         </CateringContainer>
 
         <CateringContainer food={'Rice Balls'} url={'/emo.jpg'}>
-        <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
+        <List size={'Small Tray'}   price={'50'}/>
+          <List size={'Medium Tray'}  price={'70'}/>
+          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Small Cooler'} price={'300'}/>
+          <List size={'Large Cooler'} price={'500'}/>
 
         </CateringContainer>
 
         <CateringContainer food={'Kelewele'} url={'/kelewele.jpg'}>
-        <List size={'Small Tray'}   price={'50'} url={''}/>
-          <List size={'Medium Tray'}  price={'70'} url={''}/>
-          <List size={'Large Tray'}   price={'100'} url={''}/>
-          <List size={'Small Cooler'} price={'300'} url={''}/>
-          <List size={'Large Cooler'} price={'500'} url={''}/>
-
+        <List size={'Small Tray'}   price={'50'} />
+          <List size={'Medium Tray'}  price={'70'}/>
+          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Small Cooler'} price={'300'}/>
+          <List size={'Large Cooler'} price={'500'}/>
         </CateringContainer>
 
 
