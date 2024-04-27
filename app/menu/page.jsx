@@ -51,9 +51,9 @@ const page = () => {
          alt='image'
          className='rounded-2xl'/>
        <div className='flex flex-col items-start text-center justify-center'>
-          <p className='text-xl text-slate-700 '>Large:20 3/4" x 12 3/4"  </p>
-          <p className='text-xl text-slate-700 '> Medium: 12 3/4" x 10 3/8"</p>
-          <p className='text-xl text-slate-700 '>Small: 12 3/4" x 6 7/8"</p>
+          <p className='text-xl text-slate-700 '>Large:20 3/4 x 12 3/4  </p>
+          <p className='text-xl text-slate-700 '> Medium: 12 3/4 x 10 3/8</p>
+          <p className='text-xl text-slate-700 '>Small: 12 3/4 x 6 7/8</p>
         </div> 
       </div>
       </div>
