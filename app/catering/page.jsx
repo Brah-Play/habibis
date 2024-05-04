@@ -3,6 +3,8 @@ import Header from '../components/Header'
 import CateringContainer from '../components/CateringContainer'
 import List from '../components/List'
 import Button from '../components/Button'
+import ServingInTraysOnly from '../components/ServingInTraysOnly'
+import TraySizes from '../components/TraySizes'
 
 const page = () => {
   return (
@@ -15,9 +17,6 @@ const page = () => {
       <h2 className='text-2xl capitalize text-slate-500 text-center pb-10'>
         experience the African taste
       </h2>
-      <div className='pb-10 flex items-center justify-center gap-2 text-2xl text-center text-slate-800'>View Tray Sizes
-        <Button txt={'Tray Sizes'} url={'/about'}  />
-      </div>
       </div>
       <div className='flex flex-wrap justify-center gap-10'>
         <CateringContainer food={'Jollof Rice'} url={'/jolc.jpg'}>
@@ -128,15 +127,9 @@ const page = () => {
           <List size={'Large Cooler'} price={'500'}/>
         </CateringContainer>
 
-
-
-
-
-
-
-
-
       </div>
+
+        <TraySizes/>
     </div>
     </>
 

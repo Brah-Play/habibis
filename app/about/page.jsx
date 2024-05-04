@@ -24,41 +24,9 @@ const page = () => {
 
       </section>
       <section className='md:w-[50%]'>
-        <h1 className='flex text-center justify-center px-9 text-4xl'>TRAY SIZES</h1>
-        <div className='flex flex-wrap gap-5 pt-16'>
-
-          <Image
-          src={'/tra.jpg'}
-          width={'250'}
-          height={'400'}
-          alt='image'
-          className='rounded-2xl'/>
-
-          <Image
-          src={'/tray.jpg'}
-          width={'250'}
-          height={'400'}
-          alt='image'
-          className='rounded-2xl'/>
-
-          <Image
-          src={'/t.jpg'}
-          width={'250'}
-          height={'400'}
-          alt='image'
-          className='rounded-2xl'/>
-    
-        <Image
-          src={'/tr.jpg'}
-          width={'250'}
-          height={'400'}
-          alt='image'
-          className='rounded-2xl'/>
-
-      </div>
-        
+       
+          Logo
       </section>
-      
       </section>
     </>
   )

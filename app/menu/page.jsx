@@ -3,6 +3,9 @@ import Header from '../components/Header'
 import MenuContainer from '../components/MenuContainer'
 import PopUp from '../components/PopUp'
 import Image from 'next/image'
+import ServingInTraysOnly from '../components/ServingInTraysOnly'
+import Button from '../components/Button'
+import TraySizes from '../components/TraySizes'
 
 const page = () => {
   return (
@@ -11,9 +14,13 @@ const page = () => {
       <div className='flex flex-col items-center md:px-10 pb-24 pt-14 px-5'>
 
       <h1 className='uppercase font-semibold pb-2 text-3xl text-center md:text-5xl text-slate-700'>it&apos;s African & Healthy</h1>
-      <h2 className='text-2xl capitalize text-slate-500 text-center pb-10'>
+      <h2 className='text-2xl capitalize text-slate-500 text-center pb-5'>
         experience the African taste
       </h2>
+      <div className='pb-10'>
+
+      <ServingInTraysOnly/>
+      </div>
       <div className='flex flex-wrap justify-center gap-10'>
         <MenuContainer name={'Jollof Rice & Chicken'} price={''} image={'/jonch.jpg'}/>
         <MenuContainer name={'Jollof Rice & Fish'} price={''} image={'/jnf.jpg'}/>
@@ -42,20 +49,8 @@ const page = () => {
       
 
       </div>
-      <div className='flex flex-col gap-5 items-center text-center justify-center pt-16'>
-        <h1 className='text-2xl text-slate-900 animate-pulse shadow-2xl'>Now Serving Only In Trays</h1>
-        <Image
-         src={'/t.jpg'}
-         width={350}
-         height={150}
-         alt='image'
-         className='rounded-2xl'/>
-       <div className='flex flex-col items-start text-center justify-center'>
-          <p className='text-xl text-slate-700 '>Large:20 3/4 x 12 3/4  </p>
-          <p className='text-xl text-slate-700 '> Medium: 12 3/4 x 10 3/8</p>
-          <p className='text-xl text-slate-700 '>Small: 12 3/4 x 6 7/8</p>
-        </div> 
-      </div>
+
+        <TraySizes/>
       </div>
 
     </>
