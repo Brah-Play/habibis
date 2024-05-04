@@ -7,7 +7,7 @@ import { usePathname } from 'next/navigation'
 const TraySizes = () => {
     const pathname = usePathname()
   return (
-    <div id='tray' className='flex flex-col gap-1 items-center text-center justify-center pt-16'>
+    <div id='tray' className='flex flex-col gap-1 items-center text-center justify-center pt-28 md:pt-16'>
     <h1 className='text-3xl text-slate-500 tracking-widest font-semibold'>Available Tray Size</h1>
     <div className='flex flex-wrap gap-5 justify-center items-center'>
     <Image
