@@ -22,7 +22,7 @@ const page = () => {
         <CateringContainer food={'Jollof Rice'} url={'/jolc.jpg'}>
           <List size={'Small Tray'}   price={'50'}/>
           <List size={'Medium Tray'}  price={'80'}/>
-          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Large Tray'}   price={'140'}/>
           <List size={'Small Cooler'} price={'300'}/>
           <List size={'Large Cooler'} price={'500'}/>
 
@@ -31,7 +31,7 @@ const page = () => {
         <CateringContainer food={'Fried Rice'} url={'/frd.jpg'}>
         <List size={'Small Tray'}   price={'50'} />
           <List size={'Medium Tray'}  price={'80'} />
-          <List size={'Large Tray'}   price={'100'} />
+          <List size={'Large Tray'}   price={'140'} />
           <List size={'Small Cooler'} price={'300'} />
           <List size={'Large Cooler'} price={'500'} />
 
@@ -40,7 +40,7 @@ const page = () => {
         <CateringContainer food={'Waakye'} url={'/waakye.jpg'}>
         <List size={'Small Tray'}   price={'50'} />
           <List size={'Medium Tray'}  price={'80'} />
-          <List size={'Large Tray'}   price={'100'} />
+          <List size={'Large Tray'}   price={'140'} />
           <List size={'Small Cooler'} price={'300'} />
           <List size={'Large Cooler'} price={'500'} />
 
@@ -49,7 +49,7 @@ const page = () => {
         <CateringContainer food={'Kooko'} url={'/kok.jpg'}>
           <List size={'Small Tray'}   price={'50'} />
           <List size={'Medium Tray'}  price={'80'} />
-          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Large Tray'}   price={'140'}/>
           <List size={'Small Cooler'} price={'300'}/>
           <List size={'Large Cooler'} price={'500'}/>
 
@@ -58,7 +58,7 @@ const page = () => {
         <CateringContainer food={'Rice & Stew'} url={'/rice.jpg'}>
           <List size={'Small Tray'}   price={'50'} />
           <List size={'Medium Tray'}  price={'80'} />
-          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Large Tray'}   price={'140'}/>
           <List size={'Small Cooler'} price={'300'}/>
           <List size={'Large Cooler'} price={'500'}/>
 
@@ -67,7 +67,7 @@ const page = () => {
         <CateringContainer food={'Fufu'} url={'/fnm.jpg'}>
         <List size={'Small Tray'}   price={'50'}/>
           <List size={'Medium Tray'}  price={'80'} />
-          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Large Tray'}   price={'140'}/>
           <List size={'Small Cooler'} price={'300'}/>
           <List size={'Large Cooler'} price={'500'}/>
 
@@ -76,7 +76,7 @@ const page = () => {
         <CateringContainer food={'Banku'} url={'/bnp.jpg'}>
         <List size={'Small Tray'}   price={'50'} />
           <List size={'Medium Tray'}  price={'80'}/>
-          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Large Tray'}   price={'140'}/>
           <List size={'Small Cooler'} price={'300'}/>
           <List size={'Large Cooler'} price={'500'}/>
 
@@ -86,7 +86,7 @@ const page = () => {
         <CateringContainer food={'Beans & Fried Plantain'} url={'/gb.jpg'}>
         <List size={'Small Tray'}   price={'50'} />
           <List size={'Medium Tray'}  price={'80'} />
-          <List size={'Large Tray'}   price={'100'} />
+          <List size={'Large Tray'}   price={'140'} />
           <List size={'Small Cooler'} price={'300'} />
           <List size={'Large Cooler'} price={'500'} />
 
@@ -95,7 +95,7 @@ const page = () => {
         <CateringContainer food={'Tuo Zaafi'} url={'/tuo.jpg'}>
         <List size={'Small Tray'}   price={'50'} />
           <List size={'Medium Tray'}  price={'80'} />
-          <List size={'Large Tray'}   price={'100'} />
+          <List size={'Large Tray'}   price={'140'} />
           <List size={'Small Cooler'} price={'300'} />
           <List size={'Large Cooler'} price={'500'} />
 
@@ -103,8 +103,8 @@ const page = () => {
 
         <CateringContainer food={'Pastries'} url={'/pbnc.jpg'}>
         <List size={'Small Tray'}   price={'50'}/>
-          <List size={'Medium Tray'}  price={'80'}/>
-          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Medium Tray'}  price={'80'}/4
+          <List size={'Large Tray'}   price={'140'}/>
           <List size={'Small Cooler'} price={'300'}/>
           <List size={'Large Cooler'} price={'500'}/>
 
@@ -113,7 +113,7 @@ const page = () => {
         <CateringContainer food={'Rice Balls'} url={'/emo.jpg'}>
         <List size={'Small Tray'}   price={'50'}/>
           <List size={'Medium Tray'}  price={'80'}/>
-          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Large Tray'}   price={'140'}/>
           <List size={'Small Cooler'} price={'300'}/>
           <List size={'Large Cooler'} price={'500'}/>
 
@@ -122,7 +122,7 @@ const page = () => {
         <CateringContainer food={'Kelewele'} url={'/kelewele.jpg'}>
         <List size={'Small Tray'}   price={'50'} />
           <List size={'Medium Tray'}  price={'80'}/>
-          <List size={'Large Tray'}   price={'100'}/>
+          <List size={'Large Tray'}   price={'140'}/>
           <List size={'Small Cooler'} price={'300'}/>
           <List size={'Large Cooler'} price={'500'}/>
         </CateringContainer>
