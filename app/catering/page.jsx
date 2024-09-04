@@ -103,7 +103,7 @@ const page = () => {
 
         <CateringContainer food={'Pastries'} url={'/pbnc.jpg'}>
         <List size={'Small Tray'}   price={'50'}/>
-          <List size={'Medium Tray'}  price={'80'}/4
+          <List size={'Medium Tray'}  price={'80'}/>
           <List size={'Large Tray'}   price={'140'}/>
           <List size={'Small Cooler'} price={'300'}/>
           <List size={'Large Cooler'} price={'500'}/>
