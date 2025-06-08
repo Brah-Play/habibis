@@ -39,7 +39,9 @@ return (
           height={50}
           alt="image"
         />
-        <h1 className="text-xl text-black font-bold font-mono">Habibis</h1>
+        <h1 className="text-xl text-black font-bold font-mono">
+          Hawa&apos;s GH Kitchen
+        </h1>
       </div>
       <ul className="hidden md:flex justify-between items-center gap-10 font-medium ">
         <li className="hover:text-red-600 uppercase">
