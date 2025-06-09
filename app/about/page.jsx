@@ -28,13 +28,17 @@ const page = () => {
           </div>
         </section>
         <section className="md:w-[50%]">
-          <Image
+          {/* <Image
             className="rounded-full items-center pl-20"
-            src={"/logo.jpg"}
+            src={"/hl.jpg"}
             width={450}
             height={350}
             alt="image"
-          />
+          /> */}
+          <video width="100%"  autoPlay muted loop>
+            <source src={'/lv.mp4'} type="video/mp4" />
+            Your browser does not support the video tag.
+          </video>
         </section>
       </section>
     </>

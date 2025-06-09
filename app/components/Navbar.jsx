@@ -33,8 +33,8 @@ return (
     >
       <div className="flex gap-4 items-center">
         <Image
-          className="rounded-2xl"
-          src={"/logo.jpg"}
+          className="rounded-full"
+          src={"/hl.jpg"}
           width={50}
           height={50}
           alt="image"

@@ -15,7 +15,7 @@ const Footer = () => {
         
             <Image
               className="rounded-full items-center"
-              src={"/logo.jpg"}
+              src={"/hl.jpg"}
               width={220}
               height={220}
               alt="image"
