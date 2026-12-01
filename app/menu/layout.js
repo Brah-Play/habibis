@@ -1,5 +1,5 @@
 export const metadata = {
-    title: "Habibis|Menu",
+    title: "Hawa's GH Kitchen | Menu",
     description: "",
   };
   
