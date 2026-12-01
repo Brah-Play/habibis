@@ -4,9 +4,11 @@ import { createContext, useCallback, useContext, useEffect, useMemo, useState } 
 
 const CartContext = createContext(null);
 const STORAGE_KEY = "hawas-gh-kitchen-cart-v1";
+const ORDERS_STORAGE_KEY = "hawas-gh-kitchen-orders-v1";
 
 export function CartProvider({ children }) {
   const [items, setItems] = useState([]);
+  const [previousOrders, setPreviousOrders] = useState([]);
   const [ready, setReady] = useState(false);
 
   useEffect(() => {
@@ -19,6 +21,15 @@ export function CartProvider({ children }) {
     } catch {
       setItems([]);
     }
+    try {
+      const savedOrders = window.localStorage.getItem(ORDERS_STORAGE_KEY);
+      if (savedOrders) {
+        const parsedOrders = JSON.parse(savedOrders);
+        if (Array.isArray(parsedOrders)) setPreviousOrders(parsedOrders);
+      }
+    } catch {
+      setPreviousOrders([]);
+    }
     setReady(true);
   }, []);
 
@@ -26,10 +37,11 @@ export function CartProvider({ children }) {
     if (!ready) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      window.localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(previousOrders));
     } catch {
       // Keep the in-memory order usable when browser storage is unavailable.
     }
-  }, [items, ready]);
+  }, [items, previousOrders, ready]);
 
   const addItem = useCallback((product) => {
     setItems((current) => {
@@ -52,20 +64,49 @@ export function CartProvider({ children }) {
   }, []);
 
   const removeItem = useCallback((id) => setItems((current) => current.filter((item) => item.id !== id)), []);
+  const removePreviousOrder = useCallback((id) => setPreviousOrders((current) => current.filter((order) => order.id !== id)), []);
+  const clearPreviousOrders = useCallback(() => setPreviousOrders([]), []);
   const clearCart = useCallback(() => setItems([]), []);
+  const recordSentOrder = useCallback((details = {}) => {
+    const orderedItems = Array.isArray(details.items) ? details.items : [];
+    if (orderedItems.length === 0) return null;
+    const order = {
+      id: `order-${Date.now()}-${Math.random().toString(36).slice(2, 7)}`,
+      createdAt: new Date().toISOString(),
+      items: orderedItems.map((item) => ({ ...item })),
+      count: orderedItems.reduce((total, item) => total + item.quantity, 0),
+      subtotal: orderedItems.reduce((total, item) => total + (item.price == null ? 0 : item.price * item.quantity), 0),
+      hasUnpricedItems: orderedItems.some((item) => item.price == null),
+      fulfilment: details.fulfilment ?? "Pickup",
+      customerName: details.customerName ?? "",
+      status: "sent",
+    };
+    setPreviousOrders((current) => [order, ...current]);
+    setItems((current) => current.flatMap((item) => {
+      const sentItem = orderedItems.find((ordered) => ordered.id === item.id);
+      if (!sentItem) return [item];
+      const remainingQuantity = item.quantity - sentItem.quantity;
+      return remainingQuantity > 0 ? [{ ...item, quantity: remainingQuantity }] : [];
+    }));
+    return order;
+  }, []);
 
   const value = useMemo(() => ({
     items,
+    previousOrders,
     ready,
     addItem,
     setQuantity,
     updateNotes,
     removeItem,
+    removePreviousOrder,
+    clearPreviousOrders,
     clearCart,
+    recordSentOrder,
     count: items.reduce((total, item) => total + item.quantity, 0),
     subtotal: items.reduce((total, item) => total + (item.price == null ? 0 : item.price * item.quantity), 0),
     hasUnpricedItems: items.some((item) => item.price == null),
-  }), [items, ready, addItem, setQuantity, updateNotes, removeItem, clearCart]);
+  }), [items, previousOrders, ready, addItem, setQuantity, updateNotes, removeItem, removePreviousOrder, clearPreviousOrders, clearCart, recordSentOrder]);
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
 }
