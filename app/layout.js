@@ -6,12 +6,14 @@ import { Context } from "./context";
 import Whatsapp from "./components/Whatsapp";
 import BackToTop from "./components/BackToTop";
 import Provider from "./components/Provider";
+import { CartProvider } from "./cart-context";
 
 const roboto = Roboto({ subsets: ["latin"], display:'swap', weight:'400' });
 
 export const metadata = {
-  title: "Habibis|Home",
-  description: "",
+  title: "Hawa's GH Kitchen | Ghanaian Food in Kitchener",
+  description:
+    "Enjoy Ghanaian Zongo-style cooking, Ghanaian favorites, and catering from Hawa's GH Kitchen in Kitchener, Ontario.",
 };
 
 export default function RootLayout({ children }) {
@@ -20,11 +22,13 @@ export default function RootLayout({ children }) {
       <Context>
       <body className={''}>
         <Provider>
+        <CartProvider>
       <Navbar/>
         {children}
         <Footer/>
         {/* <Whatsapp/> */}
         <BackToTop />
+        </CartProvider>
         </Provider>
       </body>
         </Context>

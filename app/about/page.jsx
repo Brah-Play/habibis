@@ -1,48 +1,116 @@
-import React from 'react'
-import Header from '../components/Header'
-import Button from '../components/Button'
-import Image from 'next/image'
+import Link from "next/link";
+import Image from "next/image";
+import { FaArrowRight, FaHeart, FaLeaf, FaUtensils } from "react-icons/fa6";
 
-const page = () => {
+const values = [
+  {
+    icon: FaLeaf,
+    title: "Simple, natural ingredients",
+    description: "African spices and familiar ingredients bring every dish to life.",
+  },
+  {
+    icon: FaHeart,
+    title: "Made with patience",
+    description: "We honor the time, care, and love at the heart of Ghanaian cooking.",
+  },
+  {
+    icon: FaUtensils,
+    title: "Food worth sharing",
+    description: "Comforting Ghanaian favorites for everyday meals and special gatherings.",
+  },
+];
+
+export default function AboutPage() {
   return (
-    <>
-      <div>
-        <Header text={"ABOUT US"} img={"/w.jpg"} color={"text-white"} />
-      </div>
-      <section className="flex flex-col md:flex-row md:px-16 px-7 justify-center gap-16 py-16 ">
-        <section className="md:w-[50%] text-center flex flex-col gap-4 items-center">
-          <div className="flex flex-col gap-2">
-            <h1 className="text-5xl uppercase text-slate-700">Welcome</h1>
-            <h2 className="text-lg text-slate-400">Who We Are</h2>
+    <main className="bg-[#fffaf5] text-slate-800">
+      <section className="relative isolate overflow-hidden px-5 pb-20 pt-28 sm:px-8 md:px-10 md:pb-28 md:pt-36">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 select-none overflow-hidden">
+          <span className="absolute left-[4%] top-36 -rotate-12 text-5xl opacity-[0.08] sm:left-[7%] sm:text-6xl">🍲</span>
+          <span className="absolute bottom-12 left-[38%] rotate-12 text-4xl opacity-[0.08] sm:text-5xl">🌶️</span>
+          <span className="absolute right-[2%] top-28 rotate-6 text-4xl opacity-[0.07] sm:right-[4%] sm:text-5xl">🍚</span>
+        </div>
+        <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
+          <div className="relative z-10">
+            <p className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#a83d37]">
+              <span className="h-2 w-2 rounded-full bg-[#c84e46]" aria-hidden="true" /> Our story · Kitchener, Ontario
+            </p>
+            <h1 className="mt-6 max-w-2xl font-serif text-5xl font-medium leading-[1.05] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
+              Ghanaian roots.<br />
+              <span className="italic text-[#b94c42]">Made to be shared.</span>
+            </h1>
+            <p className="mt-7 max-w-xl text-lg leading-8 text-slate-600">
+              At Hawa&apos;s GH Kitchen, food brings people together. Our cooking draws on Ghanaian Zongo-style traditions, bold African spices, and the patience that turns simple ingredients into something special.
+            </p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/menu" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c84e46] px-7 py-3 font-semibold text-white shadow-sm transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
+                Explore the menu <FaArrowRight aria-hidden="true" />
+              </Link>
+              <Link href="/catering" className="inline-flex min-h-12 items-center justify-center rounded-full border border-orange-200 bg-white px-7 py-3 font-semibold text-slate-800 transition hover:border-[#c84e46] hover:text-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
+                Ask about catering
+              </Link>
+            </div>
+            <div className="mt-10 flex items-center gap-4 border-t border-orange-200 pt-6">
+              <div className="flex -space-x-3" aria-hidden="true">
+                <Image src="/jonch.jpg" width={48} height={48} alt="" className="h-11 w-11 rounded-full border-2 border-[#fffaf5] object-cover" />
+                <Image src="/waakye.jpg" width={48} height={48} alt="" className="h-11 w-11 rounded-full border-2 border-[#fffaf5] object-cover" />
+                <Image src="/w.jpg" width={48} height={48} alt="" className="h-11 w-11 rounded-full border-2 border-[#fffaf5] object-cover" />
+              </div>
+              <p className="text-sm leading-5 text-slate-600"><span className="font-bold text-slate-900">Cooked with care</span><br />Rooted in Ghanaian flavor</p>
+            </div>
           </div>
-          <p className="text-slate-600 text-xl md:text-[1em]">
-            The cook, combines her passion for protein chemistry and food
-            science to create appetizing foods that please everyone&apos;s
-            palate. Here, we use simple natural African spices and ingredients
-            to elevate our cooking. Ghanaian cooking is slow with lots of
-            patience and love, and that&apos;s what we bring to our table so
-            enjoy and let us know how we did.{" "}
-          </p>
-          <div className="animate-bounce md:pt-5 pt-7">
-            <Button txt={"ORDER NOW"} url={"/catering"} />
+
+          <div className="relative mx-auto min-h-[430px] w-full max-w-2xl sm:min-h-[540px]">
+            <div className="absolute right-[7%] top-[4%] h-[78%] w-[72%] rotate-3 rounded-[2rem] bg-[#f1d5bd]" aria-hidden="true" />
+            <div className="absolute right-[11%] top-0 h-[78%] w-[72%] overflow-hidden rounded-[2rem] shadow-2xl">
+              <Image src="/waakye.jpg" width={900} height={1200} priority alt="A generous plate of Ghanaian waakye with traditional sides" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
+            </div>
+            <div className="absolute bottom-[1%] left-[2%] h-[48%] w-[47%] overflow-hidden rounded-[1.5rem] border-[6px] border-[#fffaf5] shadow-xl sm:bottom-0 sm:left-[4%]">
+              <Image src="/jonch.jpg" width={700} height={900} alt="Jollof rice and chicken prepared in the Hawa's GH Kitchen style" className="h-full w-full object-cover" />
+            </div>
+            <div className="absolute bottom-[7%] right-0 max-w-[185px] rounded-2xl bg-[#c84e46] p-4 text-white shadow-xl sm:bottom-[6%] sm:right-[2%] sm:max-w-[210px] sm:p-5">
+              <p className="font-serif text-2xl italic leading-tight">A taste of home.</p>
+              <p className="mt-2 text-xs leading-5 text-white/75">Ghanaian comfort food, here in Kitchener.</p>
+            </div>
+            <span className="absolute left-[7%] top-[7%] -rotate-12 font-serif text-4xl text-[#c84e46]" aria-hidden="true">✳</span>
           </div>
-        </section>
-        <section className="md:w-[50%]">
-          {/* <Image
-            className="rounded-full items-center pl-20"
-            src={"/hl.jpg"}
-            width={450}
-            height={350}
-            alt="image"
-          /> */}
-          <video width="100%"  autoPlay muted loop>
-            <source src={'/lv.mp4'} type="video/mp4" />
-            Your browser does not support the video tag.
-          </video>
-        </section>
+        </div>
       </section>
-    </>
+
+      <section className="bg-[#c84e46] px-5 py-16 text-white sm:px-8 md:px-10 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-10 flex flex-col gap-4 md:mb-12 md:flex-row md:items-end md:justify-between">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-orange-100">What matters to us</p>
+              <h2 className="mt-3 max-w-xl font-serif text-4xl font-medium leading-tight md:text-5xl">A good meal is never just a meal.</h2>
+            </div>
+            <p className="max-w-md leading-7 text-white/70">It carries tradition, care, and the joy of gathering around a table.</p>
+          </div>
+          <div className="grid gap-4 md:grid-cols-3">
+            {values.map(({ icon: Icon, title, description }) => (
+              <article key={title} className="rounded-2xl border border-white/15 bg-white/[0.06] p-7 transition-colors hover:bg-white/[0.1]">
+                <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-orange-100 text-xl text-[#a83d37]">
+                  <Icon aria-hidden="true" />
+                </span>
+                <h3 className="mt-5 text-xl font-bold text-white">{title}</h3>
+                <p className="mt-3 leading-7 text-white/70">{description}</p>
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 py-16 sm:px-8 md:px-10 md:py-20">
+        <div className="mx-auto flex max-w-7xl flex-col gap-6 rounded-[2rem] bg-[#f7e7d7] p-7 sm:p-10 md:flex-row md:items-center md:justify-between">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#a83d37]">Come hungry</p>
+            <h2 className="mt-2 text-3xl font-bold text-slate-900">There&apos;s a place for you at our table.</h2>
+            <p className="mt-3 leading-7 text-slate-600">Find a new favorite or let us bring Ghanaian comfort food to your next gathering.</p>
+          </div>
+          <Link href="/catering" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#c84e46] px-6 py-3 font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
+            Plan your order <FaArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
+    </main>
   );
 }
-
-export default page

@@ -1,73 +1,109 @@
-import Button from "./components/Button";
-import { GoArrowRight } from "react-icons/go";
-import {GiClockwork}from 'react-icons/gi'
 import Image from "next/image";
-import PopUp from "./components/PopUp";
+import Link from "next/link";
+import { FaArrowRight, FaClock, FaLocationDot, FaWhatsapp } from "react-icons/fa6";
 
+const featuredDishes = [
+  { name: "Jollof rice & chicken", image: "/jonch.jpg", alt: "Ghanaian jollof rice served with chicken" },
+  { name: "Waakye", image: "/waakye.jpg", alt: "A serving of Ghanaian waakye" },
+  { name: "Kelewele", image: "/kel.jpg", alt: "Spiced Ghanaian kelewele" },
+];
 
 export default function Home() {
   return (
-    <main className= ' md:px-10 px-5 pb-14 md:pt-20 pt-24 flex items-center justify-center' >
-      <section className='md:block flex text-center md:text-start items-center flex-col md:w-[60%]'>
+    <main className="bg-[#fffaf5] text-slate-800">
+      <section className="mx-auto grid max-w-7xl items-center gap-10 px-5 pb-16 pt-28 md:grid-cols-2 md:px-10 md:pb-24 md:pt-36">
+        <div className="order-2 md:order-1">
+          <p className="mb-4 text-sm font-bold uppercase tracking-[0.2em] text-[#c84e46]">
+            Hawa&apos;s GH Kitchen Â· Kitchener, Ontario
+          </p>
+          <h1 className="max-w-xl text-4xl font-bold leading-tight text-slate-900 md:text-6xl">
+            Ghanaian comfort food, made with care.
+          </h1>
+          <p className="mt-5 max-w-lg text-lg leading-8 text-slate-600">
+            Discover the bold, comforting flavors of Ghanaian Zongo-style cooking, made with African spices and ingredients.
+          </p>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Link
+              href="/menu"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl bg-[#c84e46] px-6 py-3 font-semibold text-white shadow-md transition hover:bg-[#a83d37] focus:outline-none focus:ring-2 focus:ring-[#c84e46] focus:ring-offset-2"
+            >
+              Explore the menu <FaArrowRight aria-hidden="true" />
+            </Link>
+            <Link
+              href="https://wa.me/15197254996"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-6 py-3 font-semibold text-slate-800 transition hover:border-[#c84e46] hover:text-[#a83d37] focus:outline-none focus:ring-2 focus:ring-[#c84e46] focus:ring-offset-2"
+            >
+              <FaWhatsapp aria-hidden="true" className="text-lg" /> Order or ask a question
+            </Link>
+          </div>
+          <div className="mt-8 flex flex-col gap-3 border-t border-orange-100 pt-5 text-sm text-slate-600 sm:flex-row sm:gap-8">
+            <p className="flex items-center gap-2"><FaClock className="text-[#c84e46]" aria-hidden="true" /> Hours: 8:00 AM&ndash;11:00 PM</p>
+            <p className="flex items-center gap-2"><FaLocationDot className="text-[#c84e46]" aria-hidden="true" /> Kitchener, Ontario</p>
+          </div>
+        </div>
 
-      <div className= 'textContainer flex gap-4 items-center'>
-        <div className= 'hidden md:block line'></div>
-        <div className= 'flex flex-col gap-2'>
-          <h1 className= 'text-3xl font-bold hidden md:block text-slate-600'>Experience The Taste Of</h1>
-          <h1 className= 'text-4xl font-bold hidden md:block text-slate-600'>Ghana</h1>
-          <h1 className="text-3xl font-bold md:hidden text-center text-slate-600'">Experience The Taste Of Ghana</h1>
-        <p className= 'md:text-xl text-2xl text-center md:w-80 md:text-left text-slate-800'>Bringing you the authentic Ghanaian Zongo style of cooking</p>
-        <div className=" px-7 md:hidden flex flex-col items-center w-full rotate-90">
+        <div className="relative order-1 mx-auto w-full max-w-xl md:order-2">
+          <div className="absolute -inset-3 rotate-2 rounded-[2rem] bg-[#f4c8a1]" aria-hidden="true" />
           <Image
-            className="rounded-2xl"
-            src={'/w.jpg'} 
-            width={350}
-            height={200}
-            alt="image"
+            className="relative aspect-[4/3] w-full rounded-[2rem] object-cover shadow-xl"
+            src="/jonch.jpg"
+            width={900}
+            height={675}
+            priority
+            alt="A hearty serving of Ghanaian jollof rice and chicken"
           />
+          <div className="absolute -bottom-5 left-5 rounded-xl bg-white px-5 py-3 shadow-lg sm:left-8">
+            <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">A taste of home</p>
+            <p className="font-bold text-slate-900">Ghanaian favorites &amp; catering</p>
+          </div>
         </div>
-        <p className= 'md:text-sm text-xl md:w-96 text-center md:text-justify text-slate-500'>Discover the rich flavors of Ghana with our authentic Zongo-style cooking. Experience the unique blend of flavors and spices that define Ghanaian cuisine, transporting you to the heart of this vibrant culture with every bite.</p>
-        </div>
-      </div>
-      
-      <div className= 'btnContainer pt-7 flex gap-7 '>
-      <div className= 'hidden md:block line-1'></div>
-          <Button txt= {'View Menu'} url={'/menu'}/>
-          <Button txt= {'Catering Services'} url={'/catering'}/>
-
-      </div>
-      <div className= ' py-5 flex gap-7 '>
-      <div className= 'hidden md:block line-2'></div>
-      <div>
-        <h3 className= 'text-xl font-bold text-slate-600'>Working Hours</h3>
-        <p className= 'text-md font-bold text-slate-600'>8:00am - 11:00pm</p>
-        </div>
-        <div>
-        <GiClockwork className= 'w-14 h-10 mt-2 text-[#fa6969] animate-bounce'/>
-        </div>
-
-      
-        <div>
-        
-        </div>
-      
-      </div>
       </section>
 
-      <section className= 'hidden md:block imgContainer w-[35%]'>
-        
-        <div className=" rotate-90 "> 
-          <Image
-            className="rounded-2xl"
-            src={'/w.jpg'} 
-            width={500}
-            height={500}
-            alt="image"
-          />
+      <section className="bg-white px-5 py-16 md:px-10 md:py-20">
+        <div className="mx-auto max-w-7xl">
+          <div className="mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#c84e46]">From our kitchen</p>
+              <h2 className="mt-2 text-3xl font-bold text-slate-900 md:text-4xl">A few favorites to start</h2>
+            </div>
+            <Link href="/menu" className="inline-flex items-center gap-2 font-semibold text-[#a83d37] hover:underline">
+              See the full menu <FaArrowRight aria-hidden="true" />
+            </Link>
+          </div>
+          <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+            {featuredDishes.map((dish) => (
+              <Link key={dish.name} href="/menu" className="group overflow-hidden rounded-2xl bg-[#fffaf5] shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <Image
+                  src={dish.image}
+                  width={700}
+                  height={500}
+                  alt={dish.alt}
+                  className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                />
+                <div className="flex items-center justify-between px-5 py-4">
+                  <h3 className="text-lg font-bold text-slate-900">{dish.name}</h3>
+                  <FaArrowRight className="text-[#c84e46]" aria-hidden="true" />
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
-  
 
+      <section className="px-5 py-16 md:px-10 md:py-20">
+        <div className="mx-auto flex max-w-5xl flex-col items-start justify-between gap-6 rounded-3xl bg-[#f7e7d7] p-7 md:flex-row md:items-center md:p-10">
+          <div className="max-w-2xl">
+            <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#a83d37]">Gather around</p>
+            <h2 className="mt-2 text-3xl font-bold text-slate-900">Planning a gathering?</h2>
+            <p className="mt-3 leading-7 text-slate-600">Explore our catering options and tray sizes, then get in touch to discuss your order.</p>
+          </div>
+          <Link href="/catering" className="inline-flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-xl bg-[#c84e46] px-6 py-3 font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus:ring-2 focus:ring-[#c84e46] focus:ring-offset-2">
+            Catering services <FaArrowRight aria-hidden="true" />
+          </Link>
+        </div>
+      </section>
     </main>
   );
 }
