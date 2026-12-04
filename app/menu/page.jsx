@@ -80,6 +80,14 @@ export default function MenuPage() {
                   <div className="flex min-h-[220px] flex-col p-5">
                     <h3 className="text-xl font-bold text-slate-900">{item.name}</h3>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
+                    {item.servedWith?.length > 0 && (
+                      <div className="mt-3">
+                        <p className="text-xs font-bold uppercase tracking-wider text-[#a83d37]">Served with</p>
+                        <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                          {item.servedWith.map((side) => <li key={side} className="rounded-full bg-[#fff0df] px-2.5 py-1 text-xs text-[#78352f]">{side}</li>)}
+                        </ul>
+                      </div>
+                    )}
                     <div className="mt-auto flex items-end justify-between gap-3 pt-5">
                       <p className="text-sm font-bold text-[#a83d37]">{formatPrice(null)}</p>
                       <button type="button" onClick={() => addToCart(item)} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#c84e46] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">

@@ -60,6 +60,15 @@ export default function CateringPage() {
                 </div>
                 <div className="p-5 sm:p-6">
                   <h2 className="text-xl font-bold text-slate-900">{food.name}</h2>
+                  {food.description && <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{food.description}</p>}
+                  {food.servedWith?.length > 0 && (
+                    <div className="mt-3">
+                      <p className="text-xs font-bold uppercase tracking-wider text-[#a83d37]">Served with</p>
+                      <ul className="mt-1.5 flex flex-wrap gap-1.5">
+                        {food.servedWith.map((side) => <li key={side} className="rounded-full bg-[#fff0df] px-2.5 py-1 text-xs text-[#78352f]">{side}</li>)}
+                      </ul>
+                    </div>
+                  )}
                   <label className="mt-5 block text-sm font-semibold text-slate-700" htmlFor={`tray-${food.id}`}>Choose a tray size</label>
                   <select id={`tray-${food.id}`} value={selectedSizes[food.id]} onChange={(event) => setSelectedSizes((current) => ({ ...current, [food.id]: event.target.value }))} className="mt-2 min-h-12 w-full rounded-xl border border-orange-200 bg-[#fffaf5] px-4 text-sm font-medium text-slate-800 outline-none focus:border-[#c84e46] focus:ring-2 focus:ring-[#c84e46]/20">
                     {trayOptions.map((tray) => <option key={tray.id} value={tray.id}>{tray.name} — {formatPrice(tray.price)}</option>)}

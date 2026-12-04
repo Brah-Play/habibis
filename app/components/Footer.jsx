@@ -4,7 +4,7 @@ import { FaArrowRight, FaEnvelope, FaLocationDot, FaPhone, FaWhatsapp } from "re
 
 const navigation = [
   { label: "Home", href: "/" },
-  { label: "Our story", href: "/about" },
+  { label: "Meet the chef", href: "/about" },
   { label: "Menu", href: "/menu" },
   { label: "Catering", href: "/catering" },
   { label: "Contact", href: "/contact" },
@@ -48,9 +48,9 @@ export default function Footer() {
           <address className="mt-5 not-italic">
             <ul className="space-y-4">
               <li>
-                <Link href="https://www.google.com/maps/search/?api=1&query=41+Brybeck+Crescent%2C+Kitchener%2C+ON+N2M+2C5" target="_blank" rel="noreferrer" className="flex items-start gap-3 text-sm leading-6 text-slate-700 transition hover:text-[#a83d37]">
+                <Link href="https://www.google.com/maps/search/?api=1&query=50+Ottawa+Street+S%2C+Unit+109%2C+Kitchener%2C+ON+N2G+3S7" target="_blank" rel="noreferrer" className="flex items-start gap-3 text-sm leading-6 text-slate-700 transition hover:text-[#a83d37]">
                   <FaLocationDot aria-hidden="true" className="mt-1 shrink-0 text-[#c84e46]" />
-                  <span>41 Brybeck Crescent<br />Kitchener, Ontario N2M 2C5</span>
+                  <span>50 Ottawa Street S, Unit 109<br />Kitchener, ON N2G 3S7</span>
                 </Link>
               </li>
               <li>
@@ -59,8 +59,8 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="mailto:Hawagyamfi@gmail.com" className="flex items-center gap-3 break-all text-sm text-slate-700 transition hover:text-[#a83d37]">
-                  <FaEnvelope aria-hidden="true" className="shrink-0 text-[#c84e46]" /> Hawagyamfi@gmail.com
+                <Link href="mailto:hawasghkitchen@gmail.com" className="flex items-center gap-3 break-all text-sm text-slate-700 transition hover:text-[#a83d37]">
+                  <FaEnvelope aria-hidden="true" className="shrink-0 text-[#c84e46]" /> hawasghkitchen@gmail.com
                 </Link>
               </li>
             </ul>

@@ -1,24 +1,21 @@
-'use client'
+"use client";
 
-import React from 'react'
-import { FaAngleDoubleUp } from 'react-icons/fa'
-import { FaAngleUp } from 'react-icons/fa6'
-import useScroll from './Scroll'
+import { FaArrowUp } from "react-icons/fa6";
+import useScroll from "./Scroll";
 
 const BackToTop = () => {
     const [top,setTop,Scrollup]= useScroll()
-  return (
-    <>
-    { top &&
-    <div className='fixed right-2 md:right-1 bottom-7 rounded-lg z-50 bg-[#f53b3b] cursor-pointer h-[40px] w-[40px] flex items-center justify-center hover:bg-red-700' onClick={Scrollup}
+  return top ? (
+    <button
+      type="button"
+      onClick={Scrollup}
+      aria-label="Scroll to top"
+      title="Scroll to top"
+      className="fixed bottom-4 right-4 z-40 flex h-12 w-12 items-center justify-center rounded-full border border-white/80 bg-[#78352f] text-white shadow-lg shadow-[#78352f]/25 transition duration-200 hover:-translate-y-0.5 hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2 active:translate-y-0 motion-reduce:transition-none"
     >
-        <FaAngleUp className='text-3xl text-slate-300 '/>
-
-    </div>
-
-    }
-    </>
-  )
+      <FaArrowUp aria-hidden="true" className="text-lg" />
+    </button>
+  ) : null;
 }
 
 export default BackToTop

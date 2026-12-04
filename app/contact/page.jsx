@@ -13,8 +13,8 @@ const contactOptions = [
   },
   {
     label: "Email us",
-    detail: "Hawagyamfi@gmail.com",
-    href: "mailto:Hawagyamfi@gmail.com",
+    detail: "hawasghkitchen@gmail.com",
+    href: "mailto:hawasghkitchen@gmail.com",
     action: "Send an email",
     icon: FaEnvelope,
     accent: "bg-[#fbe9e4] text-[#a83d37]",
@@ -83,10 +83,10 @@ export default function ContactPage() {
             <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-orange-100">Find us</p>
             <h2 className="mt-2 font-serif text-3xl font-medium">Come say hello.</h2>
             <p className="mt-4 max-w-sm leading-7 text-white/75">
-              41 Brybeck Crescent<br />Kitchener, Ontario N2M 2C5
+              50 Ottawa Street S, Unit 109<br />Kitchener, ON N2G 3S7
             </p>
             <Link
-              href="https://www.google.com/maps/search/?api=1&query=41+Brybeck+Crescent%2C+Kitchener%2C+ON+N2M+2C5"
+              href="https://www.google.com/maps/search/?api=1&query=50+Ottawa+Street+S%2C+Unit+109%2C+Kitchener%2C+ON+N2G+3S7"
               target="_blank"
               rel="noreferrer"
               className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"

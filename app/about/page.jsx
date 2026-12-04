@@ -32,14 +32,16 @@ export default function AboutPage() {
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[0.95fr_1.05fr] lg:gap-16">
           <div className="relative z-10">
             <p className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-white/80 px-4 py-2 text-xs font-bold uppercase tracking-[0.18em] text-[#a83d37]">
-              <span className="h-2 w-2 rounded-full bg-[#c84e46]" aria-hidden="true" /> Our story · Kitchener, Ontario
+              <span className="h-2 w-2 rounded-full bg-[#c84e46]" aria-hidden="true" /> Meet the chef · Kitchener, Ontario
             </p>
             <h1 className="mt-6 max-w-2xl font-serif text-5xl font-medium leading-[1.05] tracking-tight text-slate-900 sm:text-6xl lg:text-7xl">
-              Ghanaian roots.<br />
-              <span className="italic text-[#b94c42]">Made to be shared.</span>
+              Meet Dr. Hawa
             </h1>
             <p className="mt-7 max-w-xl text-lg leading-8 text-slate-600">
-              At Hawa&apos;s GH Kitchen, food brings people together. Our cooking draws on Ghanaian Zongo-style traditions, bold African spices, and the patience that turns simple ingredients into something special.
+              Dr. Hawa holds a PhD in biochemistry from the University of Waterloo and is a connoisseur of African cuisine who believes in telling cultural stories through food.
+            </p>
+            <p className="mt-4 max-w-xl text-lg leading-8 text-slate-600">
+              By day, she navigates the corporate world; by night, she brings traditional and halal Ghanaian flavors to the Kitchener-Waterloo community. She is currently deepening her expertise through her Precision Nutrition certification. Off the clock, you&apos;ll find her chatting with friends and exploring all things food and wellness.
             </p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/menu" className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c84e46] px-7 py-3 font-semibold text-white shadow-sm transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
