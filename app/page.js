@@ -3,9 +3,9 @@ import Link from "next/link";
 import { FaArrowRight, FaClock, FaLocationDot, FaWhatsapp } from "react-icons/fa6";
 
 const featuredDishes = [
-  { name: "Jollof rice & chicken", image: "/jonch.jpg", alt: "Ghanaian jollof rice served with chicken" },
-  { name: "Waakye", image: "/waakye.jpg", alt: "A serving of Ghanaian waakye" },
-  { name: "Kelewele", image: "/kel.jpg", alt: "Spiced Ghanaian kelewele" },
+  { id: "jollof-chicken", name: "Jollof rice & chicken", image: "/jonch.jpg", alt: "Ghanaian jollof rice served with chicken" },
+  { id: "assorted-waakye", name: "Waakye", image: "/waakye.jpg", alt: "A serving of Ghanaian waakye" },
+  { id: "kelewele", name: "Kelewele", image: "/kel.jpg", alt: "Spiced Ghanaian kelewele" },
 ];
 
 export default function Home() {
@@ -51,6 +51,7 @@ export default function Home() {
             src="/jonch.jpg"
             width={900}
             height={675}
+            sizes="(max-width: 768px) 100vw, 50vw"
             priority
             alt="A hearty serving of Ghanaian jollof rice and chicken"
           />
@@ -74,11 +75,12 @@ export default function Home() {
           </div>
           <div className="grid gap-6 sm:grid-cols-2 md:grid-cols-3">
             {featuredDishes.map((dish) => (
-              <Link key={dish.name} href="/menu" className="group overflow-hidden rounded-2xl bg-[#fffaf5] shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+              <Link key={dish.name} href={`/menu/${dish.id}`} className="group overflow-hidden rounded-2xl bg-[#fffaf5] shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
                 <Image
                   src={dish.image}
                   width={700}
                   height={500}
+                  sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
                   alt={dish.alt}
                   className="aspect-[4/3] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                 />

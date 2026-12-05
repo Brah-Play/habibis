@@ -64,10 +64,10 @@ export default function AboutPage() {
           <div className="relative mx-auto min-h-[430px] w-full max-w-2xl sm:min-h-[540px]">
             <div className="absolute right-[7%] top-[4%] h-[78%] w-[72%] rotate-3 rounded-[2rem] bg-[#f1d5bd]" aria-hidden="true" />
             <div className="absolute right-[11%] top-0 h-[78%] w-[72%] overflow-hidden rounded-[2rem] shadow-2xl">
-              <Image src="/waakye.jpg" width={900} height={1200} priority alt="A generous plate of Ghanaian waakye with traditional sides" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
+                <Image src="/waakye.jpg" width={900} height={1200} sizes="(max-width: 768px) 80vw, 50vw" priority alt="A generous plate of Ghanaian waakye with traditional sides" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
             </div>
             <div className="absolute bottom-[1%] left-[2%] h-[48%] w-[47%] overflow-hidden rounded-[1.5rem] border-[6px] border-[#fffaf5] shadow-xl sm:bottom-0 sm:left-[4%]">
-              <Image src="/jonch.jpg" width={700} height={900} alt="Jollof rice and chicken prepared in the Hawa's GH Kitchen style" className="h-full w-full object-cover" />
+                <Image src="/jonch.jpg" width={700} height={900} sizes="(max-width: 768px) 45vw, 25vw" alt="Jollof rice and chicken prepared in the Hawa's GH Kitchen style" className="h-full w-full object-cover" />
             </div>
             <div className="absolute bottom-[7%] right-0 max-w-[185px] rounded-2xl bg-[#c84e46] p-4 text-white shadow-xl sm:bottom-[6%] sm:right-[2%] sm:max-w-[210px] sm:p-5">
               <p className="font-serif text-2xl italic leading-tight">A taste of home.</p>

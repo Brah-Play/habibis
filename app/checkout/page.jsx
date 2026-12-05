@@ -8,6 +8,8 @@ import { useCart } from "../cart-context";
 import { formatPrice, whatsappNumber } from "../order-data";
 
 const money = (amount) => `CA$${amount.toFixed(2)}`;
+const CUSTOMER_DETAILS_STORAGE_KEY = "hawas-gh-kitchen-customer-details-v1";
+const emptyCustomerDetails = { name: "", phone: "", fulfilment: "Pickup", location: "", address: "", instructions: "" };
 
 export default function CheckoutPage() {
   const {
@@ -24,13 +26,50 @@ export default function CheckoutPage() {
     clearPreviousOrders,
     recordSentOrder,
   } = useCart();
-  const [fulfilment, setFulfilment] = useState("Pickup");
+  const [customerDetails, setCustomerDetails] = useState(emptyCustomerDetails);
+  const [customerDetailsLoaded, setCustomerDetailsLoaded] = useState(false);
   const [pendingOrder, setPendingOrder] = useState(null);
   const [whatsappFallbackUrl, setWhatsappFallbackUrl] = useState("");
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const confirmationRef = useRef(null);
   const confirmationButtonRef = useRef(null);
   const sentOrders = previousOrders.filter((order) => order.status === "sent");
+
+  const updateCustomerDetails = (field, value) => {
+    setCustomerDetails((current) => ({ ...current, [field]: value }));
+  };
+
+  useEffect(() => {
+    try {
+      const saved = window.localStorage.getItem(CUSTOMER_DETAILS_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") {
+          setCustomerDetails({
+            name: typeof parsed.name === "string" ? parsed.name : "",
+            phone: typeof parsed.phone === "string" ? parsed.phone : "",
+            fulfilment: parsed.fulfilment === "Delivery" ? "Delivery" : "Pickup",
+            location: typeof parsed.location === "string" ? parsed.location : "",
+            address: typeof parsed.address === "string" ? parsed.address : "",
+            instructions: typeof parsed.instructions === "string" ? parsed.instructions : "",
+          });
+        }
+      }
+    } catch {
+      // Ignore invalid or unavailable saved details and keep the form usable.
+    } finally {
+      setCustomerDetailsLoaded(true);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!customerDetailsLoaded) return;
+    try {
+      window.localStorage.setItem(CUSTOMER_DETAILS_STORAGE_KEY, JSON.stringify(customerDetails));
+    } catch {
+      // Keep checkout usable when local storage is unavailable.
+    }
+  }, [customerDetails, customerDetailsLoaded]);
 
   useEffect(() => {
     if (!pendingOrder) return undefined;
@@ -60,6 +99,7 @@ export default function CheckoutPage() {
     const form = new FormData(event.currentTarget);
     const name = String(form.get("name") || "").trim();
     const phone = String(form.get("phone") || "").trim();
+    const location = String(form.get("location") || "").trim();
     const address = String(form.get("address") || "").trim();
     const instructions = String(form.get("instructions") || "").trim();
     const lines = items.map((item) => {
@@ -79,8 +119,9 @@ export default function CheckoutPage() {
       "",
       `Name: ${name}`,
       `Phone: ${phone}`,
-      `Fulfilment: ${fulfilment}`,
-      ...(fulfilment === "Delivery" ? [`Delivery address: ${address}`] : []),
+      ...(location ? [`Location: ${location}`] : []),
+      `Fulfilment: ${customerDetails.fulfilment}`,
+      ...(customerDetails.fulfilment === "Delivery" ? [`Delivery address: ${address}`] : []),
       ...(instructions ? [`Additional instructions: ${instructions}`] : []),
     ].join("\n");
     const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -88,7 +129,7 @@ export default function CheckoutPage() {
     window.open(whatsappUrl, "_blank", "noopener,noreferrer");
     setPendingOrder({
       customerName: name,
-      fulfilment,
+      fulfilment: customerDetails.fulfilment,
       items: items.map((item) => ({ ...item })),
     });
     setWhatsappFallbackUrl(whatsappUrl);
@@ -196,29 +237,33 @@ export default function CheckoutPage() {
                     </div>
                     {hasUnpricedItems && <p className="mt-4 rounded-xl bg-[#fff0df] p-3 text-sm leading-6 text-[#78352f]">Some menu prices need confirmation. Hawa&apos;s GH Kitchen will confirm your final total on WhatsApp.</p>}
                     <form onSubmit={submitOrder} className="mt-5 space-y-4">
+                      <p className="text-xs leading-5 text-slate-500">Your contact and delivery details are saved on this device for your next order.</p>
                       <label className="block text-sm font-semibold text-slate-700">Your name
-                        <input required name="name" autoComplete="name" maxLength={100} className="mt-2 min-h-12 w-full rounded-xl border border-orange-200 px-4 outline-none focus:border-[#c84e46] focus:ring-2 focus:ring-[#c84e46]/20" />
+                        <input required name="name" autoComplete="name" maxLength={100} value={customerDetails.name} onChange={(event) => updateCustomerDetails("name", event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-orange-200 px-4 outline-none focus:border-[#c84e46] focus:ring-2 focus:ring-[#c84e46]/20" />
                       </label>
                       <label className="block text-sm font-semibold text-slate-700">Phone number
-                        <input required type="tel" name="phone" autoComplete="tel" maxLength={40} className="mt-2 min-h-12 w-full rounded-xl border border-orange-200 px-4 outline-none focus:border-[#c84e46] focus:ring-2 focus:ring-[#c84e46]/20" />
+                        <input required type="tel" name="phone" autoComplete="tel" maxLength={40} value={customerDetails.phone} onChange={(event) => updateCustomerDetails("phone", event.target.value)} className="mt-2 min-h-12 w-full rounded-xl border border-orange-200 px-4 outline-none focus:border-[#c84e46] focus:ring-2 focus:ring-[#c84e46]/20" />
+                      </label>
+                      <label className="block text-sm font-semibold text-slate-700">Your location <span className="font-normal text-slate-500">(city or neighbourhood)</span>
+                        <input name="location" autoComplete="address-level2" maxLength={120} value={customerDetails.location} onChange={(event) => updateCustomerDetails("location", event.target.value)} placeholder="e.g. Kitchener" className="mt-2 min-h-12 w-full rounded-xl border border-orange-200 px-4 outline-none focus:border-[#c84e46] focus:ring-2 focus:ring-[#c84e46]/20" />
                       </label>
                       <fieldset>
                         <legend className="text-sm font-semibold text-slate-700">Pickup or delivery</legend>
                         <div className="mt-2 grid grid-cols-2 gap-2">
                           {["Pickup", "Delivery"].map((option) => (
-                            <label key={option} className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold ${fulfilment === option ? "border-[#c84e46] bg-orange-50 text-[#a83d37]" : "border-orange-200 text-slate-700"}`}>
-                              <input type="radio" name="fulfilment" value={option} checked={fulfilment === option} onChange={() => setFulfilment(option)} className="accent-[#c84e46]" /> {option}
+                            <label key={option} className={`flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border px-3 text-sm font-semibold ${customerDetails.fulfilment === option ? "border-[#c84e46] bg-orange-50 text-[#a83d37]" : "border-orange-200 text-slate-700"}`}>
+                              <input type="radio" name="fulfilment" value={option} checked={customerDetails.fulfilment === option} onChange={() => updateCustomerDetails("fulfilment", option)} className="accent-[#c84e46]" /> {option}
                             </label>
                           ))}
                         </div>
                       </fieldset>
-                      {fulfilment === "Delivery" && (
+                      {customerDetails.fulfilment === "Delivery" && (
                         <label className="block text-sm font-semibold text-slate-700">Delivery address
-                          <textarea required name="address" autoComplete="street-address" rows={2} maxLength={250} className="mt-2 w-full rounded-xl border border-orange-200 px-4 py-3 outline-none focus:border-[#c84e46] focus:ring-2 focus:ring-[#c84e46]/20" />
+                          <textarea required name="address" autoComplete="street-address" rows={2} maxLength={250} value={customerDetails.address} onChange={(event) => updateCustomerDetails("address", event.target.value)} className="mt-2 w-full rounded-xl border border-orange-200 px-4 py-3 outline-none focus:border-[#c84e46] focus:ring-2 focus:ring-[#c84e46]/20" />
                         </label>
                       )}
                       <label className="block text-sm font-semibold text-slate-700">Additional instructions <span className="font-normal text-slate-500">(optional)</span>
-                        <textarea name="instructions" rows={3} maxLength={500} placeholder="Anything else we should know?" className="mt-2 w-full rounded-xl border border-orange-200 px-4 py-3 outline-none focus:border-[#c84e46] focus:ring-2 focus:ring-[#c84e46]/20" />
+                        <textarea name="instructions" rows={3} maxLength={500} placeholder="Anything else we should know?" value={customerDetails.instructions} onChange={(event) => updateCustomerDetails("instructions", event.target.value)} className="mt-2 w-full rounded-xl border border-orange-200 px-4 py-3 outline-none focus:border-[#c84e46] focus:ring-2 focus:ring-[#c84e46]/20" />
                       </label>
                       <p className="text-xs leading-5 text-slate-500">Prices are item subtotals only. Confirm the final total, availability, and any applicable delivery charges with us.</p>
                       <button type="submit" disabled={Boolean(pendingOrder)} className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#c84e46] px-5 py-3 font-bold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-60">

@@ -56,3 +56,11 @@ export const trayOptions = [
 
 export const formatPrice = (price) =>
   price == null ? "Ask for price" : `CA$${Number(price).toFixed(2)}`;
+
+export const menuItemPrice = 15;
+export const categorySlug = (category) => category.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+export const siteOrigin = () => {
+  const configured = process.env.NEXT_PUBLIC_SITE_URL;
+  const deployment = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
+  return configured || (deployment ? `https://${deployment}` : "http://localhost:3000");
+};

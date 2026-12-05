@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight, FaEnvelope, FaLocationDot, FaPhone, FaWhatsapp } from "react-icons/fa6";
+import { categorySlug, menuItems } from "../order-data";
 
 const navigation = [
   { label: "Home", href: "/" },
@@ -9,6 +10,7 @@ const navigation = [
   { label: "Catering", href: "/catering" },
   { label: "Contact", href: "/contact" },
 ];
+const categories = [...new Set(menuItems.map((item) => item.category))];
 
 export default function Footer() {
   const year = new Date().getFullYear();
@@ -40,6 +42,10 @@ export default function Footer() {
                 <Link href={href} className="text-sm font-medium text-slate-700 transition hover:text-[#a83d37] focus:outline-none focus-visible:underline">{label}</Link>
               </li>
             ))}
+          </ul>
+          <h3 className="mt-7 text-xs font-bold uppercase tracking-[0.18em] text-[#a83d37]">Menu categories</h3>
+          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
+            {categories.map((category) => <li key={category}><Link href={`/menu/category/${categorySlug(category)}`} className="text-sm font-medium text-slate-700 transition hover:text-[#a83d37] focus:outline-none focus-visible:underline">{category}</Link></li>)}
           </ul>
         </nav>
 

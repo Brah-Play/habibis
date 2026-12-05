@@ -2,15 +2,63 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
-import { FaArrowRight, FaCartPlus } from "react-icons/fa6";
+import { useEffect, useRef, useState } from "react";
+import { FaArrowRight, FaCartPlus, FaEye, FaXmark } from "react-icons/fa6";
 import { useCart } from "../cart-context";
 import { cateringFoods, formatPrice, trayOptions } from "../order-data";
 
 export default function CateringPage() {
   const { addItem, count } = useCart();
   const [selectedSizes, setSelectedSizes] = useState(() => Object.fromEntries(cateringFoods.map((food) => [food.id, trayOptions[0].id])));
+  const [openTrayId, setOpenTrayId] = useState(null);
+  const [isTrayModalOpen, setIsTrayModalOpen] = useState(false);
   const [notice, setNotice] = useState("");
+  const trayDialogRef = useRef(null);
+  const trayTriggerRefs = useRef({});
+  const trayOptionRefs = useRef({});
+  const trayContainerRefs = useRef({});
+
+  useEffect(() => {
+    if (!openTrayId) return;
+    trayOptionRefs.current[openTrayId]?.[selectedSizes[openTrayId]]?.focus();
+  }, [openTrayId, selectedSizes]);
+
+  useEffect(() => {
+    if (!openTrayId) return;
+    const closeOnOutsideClick = (event) => {
+      if (!trayContainerRefs.current[openTrayId]?.contains(event.target)) setOpenTrayId(null);
+    };
+    document.addEventListener("pointerdown", closeOnOutsideClick);
+    return () => document.removeEventListener("pointerdown", closeOnOutsideClick);
+  }, [openTrayId]);
+
+  useEffect(() => {
+    const dialog = trayDialogRef.current;
+    if (!dialog) return;
+    if (isTrayModalOpen && !dialog.open) dialog.showModal();
+    else if (!isTrayModalOpen && dialog.open) dialog.close();
+  }, [isTrayModalOpen]);
+
+  const closeTrayMenu = (foodId, restoreFocus = false) => {
+    setOpenTrayId(null);
+    if (restoreFocus) window.requestAnimationFrame(() => trayTriggerRefs.current[foodId]?.focus());
+  };
+
+  const moveTrayFocus = (event, foodId, currentIndex) => {
+    let nextIndex = currentIndex;
+    if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % trayOptions.length;
+    else if (event.key === "ArrowUp") nextIndex = (currentIndex - 1 + trayOptions.length) % trayOptions.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = trayOptions.length - 1;
+    else if (event.key === "Escape") {
+      event.preventDefault();
+      closeTrayMenu(foodId, true);
+      return;
+    } else return;
+
+    event.preventDefault();
+    trayOptionRefs.current[foodId]?.[trayOptions[nextIndex].id]?.focus();
+  };
 
   const addTray = (food) => {
     const tray = trayOptions.find((option) => option.id === selectedSizes[food.id]);
@@ -53,9 +101,9 @@ export default function CateringPage() {
           {cateringFoods.map((food) => {
             const selectedTray = trayOptions.find((tray) => tray.id === selectedSizes[food.id]) ?? trayOptions[0];
             return (
-              <article key={food.id} className="group overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
-                <div className="relative aspect-[16/10] overflow-hidden bg-orange-50">
-                  <Image src={food.image} alt={food.name} width={900} height={600} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+              <article key={food.id} className="group relative rounded-3xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+                <div className="relative aspect-[16/10] overflow-hidden rounded-t-3xl bg-orange-50">
+                  <Image src={food.image} alt={`${food.name}, a Ghanaian catering dish presented ready to serve`} width={900} height={600} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                   <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#a83d37] shadow-sm">Catering</span>
                 </div>
                 <div className="p-5 sm:p-6">
@@ -69,10 +117,75 @@ export default function CateringPage() {
                       </ul>
                     </div>
                   )}
-                  <label className="mt-5 block text-sm font-semibold text-slate-700" htmlFor={`tray-${food.id}`}>Choose a tray size</label>
-                  <select id={`tray-${food.id}`} value={selectedSizes[food.id]} onChange={(event) => setSelectedSizes((current) => ({ ...current, [food.id]: event.target.value }))} className="mt-2 min-h-12 w-full rounded-xl border border-orange-200 bg-[#fffaf5] px-4 text-sm font-medium text-slate-800 outline-none focus:border-[#c84e46] focus:ring-2 focus:ring-[#c84e46]/20">
-                    {trayOptions.map((tray) => <option key={tray.id} value={tray.id}>{tray.name} — {formatPrice(tray.price)}</option>)}
-                  </select>
+                  <button
+                    type="button"
+                    onClick={() => setIsTrayModalOpen(true)}
+                    className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-[#873a32] transition hover:border-[#c84e46] hover:bg-[#fffaf5] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2"
+                  >
+                    <FaEye aria-hidden="true" /> View tray sizes
+                  </button>
+                  <div
+                    ref={(element) => { trayContainerRefs.current[food.id] = element; }}
+                    className="relative z-20 mt-5"
+                    onBlur={(event) => {
+                      if (!event.currentTarget.contains(event.relatedTarget)) closeTrayMenu(food.id);
+                    }}
+                  >
+                    <label className="mb-2 block text-sm font-semibold text-slate-700" htmlFor={`tray-trigger-${food.id}`}>Choose a tray size</label>
+                    <button
+                      ref={(element) => { trayTriggerRefs.current[food.id] = element; }}
+                      id={`tray-trigger-${food.id}`}
+                      type="button"
+                      aria-haspopup="listbox"
+                      aria-expanded={openTrayId === food.id}
+                      aria-controls={`tray-options-${food.id}`}
+                      onClick={() => setOpenTrayId((current) => current === food.id ? null : food.id)}
+                      onKeyDown={(event) => {
+                        if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                          event.preventDefault();
+                          setOpenTrayId(food.id);
+                        }
+                      }}
+                      className="flex min-h-12 w-full items-center justify-between rounded-xl border border-orange-200 bg-[#fffaf5] px-4 text-left text-sm font-medium text-slate-800 shadow-sm outline-none transition hover:border-[#c84e46] focus-visible:ring-2 focus-visible:ring-[#c84e46]/30"
+                    >
+                      <span>{selectedTray.name} <span className="font-bold text-[#a83d37]">· {formatPrice(selectedTray.price)}</span></span>
+                      <span aria-hidden="true" className={`ml-3 text-xs text-[#a83d37] transition-transform ${openTrayId === food.id ? "rotate-180" : ""}`}>▼</span>
+                    </button>
+                    {openTrayId === food.id && (
+                      <div
+                        id={`tray-options-${food.id}`}
+                        role="listbox"
+                        aria-label={`Tray sizes for ${food.name}`}
+                        className="absolute left-0 right-0 top-full z-50 mt-2 max-h-60 overflow-y-auto rounded-2xl border border-orange-100 bg-white p-2 shadow-xl shadow-[#78352f]/15"
+                      >
+                        {trayOptions.map((tray, index) => {
+                          const selected = selectedSizes[food.id] === tray.id;
+                          return (
+                            <button
+                              key={tray.id}
+                              ref={(element) => {
+                                if (!trayOptionRefs.current[food.id]) trayOptionRefs.current[food.id] = {};
+                                trayOptionRefs.current[food.id][tray.id] = element;
+                              }}
+                              type="button"
+                              role="option"
+                              aria-selected={selected}
+                              tabIndex={selected ? 0 : -1}
+                              onKeyDown={(event) => moveTrayFocus(event, food.id, index)}
+                              onClick={() => {
+                                setSelectedSizes((current) => ({ ...current, [food.id]: tray.id }));
+                                closeTrayMenu(food.id, true);
+                              }}
+                              className={`flex min-h-11 w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] ${selected ? "bg-[#fff0df] font-bold text-[#78352f]" : "text-slate-700 hover:bg-[#fffaf5]"}`}
+                            >
+                              <span>{tray.name}</span>
+                              <span className="font-bold text-[#a83d37]">{formatPrice(tray.price)}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
                   <div className="mt-5 flex items-center justify-between gap-3 border-t border-orange-100 pt-4">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Selected size</p>
@@ -109,6 +222,38 @@ export default function CateringPage() {
           </div>
         </div>
       </section>
+      <dialog
+        ref={trayDialogRef}
+        aria-labelledby="tray-modal-title"
+        onClose={() => setIsTrayModalOpen(false)}
+        onClick={(event) => {
+          if (event.target === event.currentTarget) event.currentTarget.close();
+        }}
+        className="hide-scrollbar m-auto max-h-[90dvh] w-[min(94vw,960px)] max-w-none overflow-y-auto rounded-3xl border border-orange-100 bg-[#fffaf5] p-0 text-slate-800 shadow-2xl backdrop:bg-slate-950/65 backdrop:backdrop-blur-sm"
+      >
+        <div className="p-5 sm:p-8">
+          <div className="flex items-start justify-between gap-4">
+            <div>
+              <p className="text-xs font-bold uppercase tracking-[0.18em] text-[#a83d37]">Catering guide</p>
+              <h2 id="tray-modal-title" className="mt-2 font-serif text-2xl font-semibold text-slate-900 sm:text-3xl">Tray sizes &amp; examples</h2>
+              <p className="mt-2 text-sm leading-6 text-slate-600">View the tray photos and compare the listed dimensions before choosing a size.</p>
+            </div>
+            <button type="button" autoFocus onClick={() => trayDialogRef.current?.close()} aria-label="Close tray size details" className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-orange-200 bg-white text-slate-700 transition hover:bg-orange-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46]">
+              <FaXmark aria-hidden="true" />
+            </button>
+          </div>
+          <div className="mt-6 grid gap-3 sm:grid-cols-3">
+            <Image src="/t.jpg" alt="Catering tray example" width={600} height={600} className="aspect-square w-full rounded-2xl object-cover" />
+            <Image src="/tray.jpg" alt="Catering tray size example" width={600} height={600} className="aspect-square w-full rounded-2xl object-cover" />
+            <Image src="/tra.jpg" alt="Large catering tray size example" width={600} height={600} className="aspect-square w-full rounded-2xl object-cover" />
+          </div>
+          <dl className="mt-6 grid gap-3 sm:grid-cols-3">
+            <div className="rounded-2xl border border-orange-100 bg-white p-4"><dt className="text-sm font-bold text-slate-900">Small tray</dt><dd className="mt-1 text-sm text-slate-600">12 3/4 × 6 7/8 in</dd></div>
+            <div className="rounded-2xl border border-orange-100 bg-white p-4"><dt className="text-sm font-bold text-slate-900">Medium tray</dt><dd className="mt-1 text-sm text-slate-600">12 3/4 × 10 3/8 in</dd></div>
+            <div className="rounded-2xl border border-orange-100 bg-white p-4"><dt className="text-sm font-bold text-slate-900">Large tray</dt><dd className="mt-1 text-sm text-slate-600">20 3/4 × 12 3/4 in</dd></div>
+          </dl>
+        </div>
+      </dialog>
       {notice && <p role="status" aria-live="polite" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-xl">{notice}</p>}
     </main>
   );

@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { FaArrowRight, FaCartPlus, FaMagnifyingGlass } from "react-icons/fa6";
 import { useCart } from "../cart-context";
-import { formatPrice, menuItems } from "../order-data";
+import { categorySlug, formatPrice, menuItemPrice, menuItems } from "../order-data";
 
 const categories = ["All dishes", ...new Set(menuItems.map((item) => item.category))];
 
@@ -22,7 +22,7 @@ export default function MenuPage() {
   }), [activeCategory, query]);
 
   const addToCart = (item) => {
-    addItem({ ...item, price: null, type: "menu" });
+    addItem({ ...item, price: menuItemPrice, type: "menu" });
     setNotice(`${item.name} added to your order`);
     window.setTimeout(() => setNotice(""), 2200);
   };
@@ -74,11 +74,12 @@ export default function MenuPage() {
               {visibleItems.map((item) => (
                 <article key={item.id} className="group overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                   <div className="relative aspect-[4/3] overflow-hidden bg-orange-50">
-                    <Image src={item.image} alt={item.name} width={800} height={600} className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
+                    <Image src={item.image} alt={`${item.name}, a Ghanaian dish presented ready to serve`} width={800} height={600} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                     <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#a83d37] shadow-sm">{item.category}</span>
                   </div>
                   <div className="flex min-h-[220px] flex-col p-5">
                     <h3 className="text-xl font-bold text-slate-900">{item.name}</h3>
+                    <Link href={`/menu/${item.id}`} className="mt-1 w-fit text-xs font-semibold text-[#a83d37] underline-offset-2 hover:underline">View details</Link>
                     <p className="mt-2 text-sm leading-6 text-slate-600">{item.description}</p>
                     {item.servedWith?.length > 0 && (
                       <div className="mt-3">
@@ -89,7 +90,7 @@ export default function MenuPage() {
                       </div>
                     )}
                     <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-                      <p className="text-sm font-bold text-[#a83d37]">{formatPrice(null)}</p>
+                      <p className="text-sm font-bold text-[#a83d37]">{formatPrice(menuItemPrice)}</p>
                       <button type="button" onClick={() => addToCart(item)} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#c84e46] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
                         <FaCartPlus aria-hidden="true" /> Add
                       </button>
@@ -102,6 +103,9 @@ export default function MenuPage() {
             <div className="rounded-3xl border border-orange-100 bg-white px-6 py-14 text-center text-slate-600">No dishes match that search. Try another name or category.</div>
           )}
           <p className="mt-8 rounded-2xl bg-[#fff0df] p-5 text-sm leading-6 text-[#78352f]">Item prices and availability are confirmed directly with Hawa&apos;s GH Kitchen before your order is finalized.</p>
+          <nav aria-label="Menu categories" className="mt-8 flex flex-wrap gap-2">
+            {[...new Set(menuItems.map((item) => item.category))].map((category) => <Link key={category} href={`/menu/category/${categorySlug(category)}`} className="rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-[#873a32] hover:border-[#c84e46]">{category}</Link>)}
+          </nav>
         </div>
       </section>
       {notice && <p role="status" aria-live="polite" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-slate-900 px-5 py-3 text-sm font-semibold text-white shadow-xl">{notice}</p>}
