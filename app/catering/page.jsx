@@ -97,16 +97,16 @@ export default function CateringPage() {
       </section>
 
       <section className="px-5 pb-16 sm:px-8 md:px-10 md:pb-20">
-        <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-2 md:grid-cols-3">
+        <div className="mx-auto grid max-w-7xl items-stretch gap-5 sm:grid-cols-2 md:grid-cols-3">
           {cateringFoods.map((food) => {
             const selectedTray = trayOptions.find((tray) => tray.id === selectedSizes[food.id]) ?? trayOptions[0];
             return (
-              <article key={food.id} className="group relative rounded-3xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+              <article key={food.id} className="group relative flex h-full flex-col rounded-3xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-t-3xl bg-orange-50">
                   <Image src={food.image} alt={`${food.name}, a Ghanaian catering dish presented ready to serve`} width={900} height={600} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                   <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#a83d37] shadow-sm">Catering</span>
                 </div>
-                <div className="p-5 sm:p-6">
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <h2 className="text-xl font-bold text-slate-900">{food.name}</h2>
                   {food.description && <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{food.description}</p>}
                   {food.servedWith?.length > 0 && (
@@ -193,7 +193,7 @@ export default function CateringPage() {
                     </div>
                     <p className="text-lg font-bold text-[#a83d37]">{formatPrice(selectedTray.price)}</p>
                   </div>
-                  <button type="button" onClick={() => addTray(food)} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#c84e46] px-5 py-3 font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
+                  <button type="button" onClick={() => addTray(food)} className="mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#c84e46] px-5 py-3 font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
                     <FaCartPlus aria-hidden="true" /> Add tray to order
                   </button>
                 </div>
