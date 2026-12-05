@@ -1,6 +1,7 @@
 "use client";
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from "react";
+import { getMenuItemPrice, menuItems } from "./order-data";
 
 const CartContext = createContext(null);
 const STORAGE_KEY = "hawas-gh-kitchen-cart-v1";
@@ -16,7 +17,10 @@ export function CartProvider({ children }) {
       const saved = window.localStorage.getItem(STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved);
-        if (Array.isArray(parsed)) setItems(parsed);
+        if (Array.isArray(parsed)) setItems(parsed.map((item) => {
+          const menuItem = item.type === "menu" && menuItems.find((product) => product.id === item.id);
+          return menuItem ? { ...item, price: getMenuItemPrice(menuItem) } : item;
+        }));
       }
     } catch {
       setItems([]);

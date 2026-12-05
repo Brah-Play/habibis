@@ -1,6 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
-import { FaArrowRight, FaHeart, FaLeaf, FaUtensils } from "react-icons/fa6";
+import { FaArrowRight, FaFacebookF, FaHeart, FaLeaf, FaLinkedinIn, FaUtensils, FaWhatsapp } from "react-icons/fa6";
 
 const values = [
   {
@@ -51,6 +51,17 @@ export default function AboutPage() {
                 Ask about catering
               </Link>
             </div>
+            <nav aria-label="Dr. Hawa's profiles and catalogue" className="mt-5 flex flex-wrap gap-3">
+              <a href="https://www.linkedin.com/in/hawa-gyamfi-phd-msc" target="_blank" rel="noopener noreferrer" aria-label="View Dr. Hawa's LinkedIn profile (opens in a new tab)" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#0a66c2] hover:text-[#0a66c2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0a66c2] focus-visible:ring-offset-2">
+                <FaLinkedinIn aria-hidden="true" /> Dr. Hawa on LinkedIn
+              </a>
+              <a href="https://www.facebook.com/share/1JMmS39dDq/" target="_blank" rel="noopener noreferrer" aria-label="Visit Hawa's GH Kitchen on Facebook (opens in a new tab)" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#1877f2] hover:text-[#1877f2] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#1877f2] focus-visible:ring-offset-2">
+                <FaFacebookF aria-hidden="true" /> Facebook
+              </a>
+              <a href="https://wa.me/c/15197254996" target="_blank" rel="noopener noreferrer" aria-label="Browse the Hawa's GH Kitchen WhatsApp catalogue (opens in a new tab)" className="inline-flex min-h-11 items-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 transition hover:border-[#128c7e] hover:text-[#128c7e] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#128c7e] focus-visible:ring-offset-2">
+                <FaWhatsapp aria-hidden="true" /> WhatsApp catalogue
+              </a>
+            </nav>
             <div className="mt-10 flex items-center gap-4 border-t border-orange-200 pt-6">
               <div className="flex -space-x-3" aria-hidden="true">
                 <Image src="/jonch.jpg" width={48} height={48} alt="" className="h-11 w-11 rounded-full border-2 border-[#fffaf5] object-cover" />
@@ -62,9 +73,9 @@ export default function AboutPage() {
           </div>
 
           <div className="relative mx-auto min-h-[430px] w-full max-w-2xl sm:min-h-[540px]">
-            <div className="absolute right-[7%] top-[4%] h-[78%] w-[72%] rotate-3 rounded-[2rem] bg-[#f1d5bd]" aria-hidden="true" />
-            <div className="absolute right-[11%] top-0 h-[78%] w-[72%] overflow-hidden rounded-[2rem] shadow-2xl">
-                <Image src="/waakye.jpg" width={900} height={1200} sizes="(max-width: 768px) 80vw, 50vw" priority alt="A generous plate of Ghanaian waakye with traditional sides" className="h-full w-full object-cover transition duration-700 hover:scale-105" />
+            <div className="absolute right-[7%] top-[4%] h-[88%] w-[72%] rotate-3 rounded-[2rem] bg-[#f1d5bd]" aria-hidden="true" />
+            <div className="absolute right-[11%] top-0 h-[88%] w-[72%] overflow-hidden rounded-[2rem] shadow-2xl">
+                <Image src="/chef-hawa.jpeg" width={900} height={1200} sizes="(max-width: 768px) 80vw, 50vw" priority quality={90} alt="Dr. Hawa speaking about African food at a presentation" className="h-full w-full object-cover object-top transition duration-700 hover:scale-105" />
             </div>
             <div className="absolute bottom-[1%] left-[2%] h-[48%] w-[47%] overflow-hidden rounded-[1.5rem] border-[6px] border-[#fffaf5] shadow-xl sm:bottom-0 sm:left-[4%]">
                 <Image src="/jonch.jpg" width={700} height={900} sizes="(max-width: 768px) 45vw, 25vw" alt="Jollof rice and chicken prepared in the Hawa's GH Kitchen style" className="h-full w-full object-cover" />

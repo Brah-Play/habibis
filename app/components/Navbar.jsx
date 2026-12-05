@@ -9,7 +9,7 @@ import { useCart } from "../cart-context";
 
 const links = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/about" },
+  { label: "Meet the chef", href: "/about" },
   { label: "Menu", href: "/menu" },
   { label: "Catering", href: "/catering" },
   { label: "Contact", href: "/contact" },
@@ -81,8 +81,8 @@ export default function Navbar() {
             <FaCartShopping aria-hidden="true" className="text-lg" />
             {count > 0 && <span className="absolute -right-1 -top-1 inline-flex min-h-5 min-w-5 items-center justify-center rounded-full bg-[#c84e46] px-1 text-[10px] font-bold text-white">{count}</span>}
           </Link>
-          <Link href="https://wa.me/15197254996" target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#c84e46] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
-            <FaWhatsapp aria-hidden="true" className="text-base" /> Order / inquire
+          <Link href="https://wa.me/15197254996" target="_blank" rel="noopener noreferrer" aria-label="Order or ask Hawa's GH Kitchen a question on WhatsApp (opens in a new tab)" className="inline-flex items-center gap-2 rounded-full bg-[#c84e46] px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
+            <FaWhatsapp aria-hidden="true" className="text-base" /> Order on WhatsApp
           </Link>
         </div>
 
@@ -132,6 +132,9 @@ export default function Navbar() {
           <Link href="/checkout" tabIndex={isOpen ? 0 : -1} className="mt-2 flex min-h-14 items-center justify-between rounded-xl border border-orange-200 bg-[#fffaf5] px-4 text-lg font-semibold text-slate-800 hover:border-[#c84e46]">
             <span className="flex items-center gap-3"><FaCartShopping aria-hidden="true" className="text-[#a83d37]" />My order</span>
             <span className="rounded-full bg-[#c84e46] px-3 py-1 text-sm text-white">{count}</span>
+          </Link>
+          <Link href="https://wa.me/15197254996" target="_blank" rel="noopener noreferrer" tabIndex={isOpen ? 0 : -1} className="mt-3 flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c84e46] px-5 py-3 font-semibold text-white shadow-sm transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
+            <FaWhatsapp aria-hidden="true" /> Order or inquire on WhatsApp
           </Link>
           <div className="mt-6 border-t border-slate-200 pt-6">
             <div className="flex items-center gap-3">

@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaArrowRight, FaWhatsapp } from "react-icons/fa6";
-import { categorySlug, formatPrice, menuItemPrice, menuItems, siteOrigin, whatsappNumber } from "../../order-data";
+import { categorySlug, formatPrice, getMenuItemPrice, menuItems, siteOrigin, whatsappNumber } from "../../order-data";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -29,8 +29,12 @@ export default function MenuProductPage({ params }) {
   const item = menuItems.find(({ id }) => id === params.slug);
   if (!item) notFound();
 
+  const price = getMenuItemPrice(item);
   const canonicalUrl = new URL(`/menu/${item.id}`, siteOrigin()).toString();
-  const message = `Hello Hawa's GH Kitchen, I would like to order ${item.name} for ${formatPrice(menuItemPrice)}. Product details: ${canonicalUrl}`;
+  const orderDescription = item.variants?.length
+    ? `I would like one drink, either ${item.variants.map(({ name }) => name).join(" or ")}. I will confirm my choice in the chat.`
+    : `I would like to order ${item.name}`;
+  const message = `Hello Hawa's GH Kitchen, ${orderDescription} ${formatPrice(price)}. Product details: ${canonicalUrl}`;
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
   const categoryUrl = `/menu/category/${categorySlug(item.category)}`;
   const related = menuItems.filter((food) => food.id !== item.id && food.category === item.category).slice(0, 3);
@@ -41,7 +45,7 @@ export default function MenuProductPage({ params }) {
     description: item.description,
     image: new URL(item.image, siteOrigin()).toString(),
     brand: { "@type": "Brand", name: "Hawa's GH Kitchen" },
-    offers: { "@type": "Offer", price: menuItemPrice, priceCurrency: "CAD", url: canonicalUrl, seller: { "@type": "Organization", name: "Hawa's GH Kitchen" } },
+    offers: { "@type": "Offer", price, priceCurrency: "CAD", url: canonicalUrl, seller: { "@type": "Organization", name: "Hawa's GH Kitchen" } },
   };
 
   return (
@@ -62,20 +66,21 @@ export default function MenuProductPage({ params }) {
           <div className="flex flex-col p-6 sm:p-10">
             <Link href={categoryUrl} className="w-fit rounded-full bg-[#fff0df] px-3 py-1 text-xs font-bold text-[#873a32] hover:underline">{item.category}</Link>
             <h1 className="mt-4 font-serif text-4xl font-semibold text-slate-900 sm:text-5xl">{item.name}</h1>
-            <p className="mt-4 text-2xl font-bold text-[#a83d37]">{formatPrice(menuItemPrice)}</p>
+            <p className="mt-4 text-2xl font-bold text-[#a83d37]">{formatPrice(price)}</p>
             <p className="mt-5 leading-7 text-slate-600">{item.description}</p>
+            {item.variants?.length > 0 && <div className="mt-5 rounded-2xl bg-[#fff0df] p-4"><h2 className="text-sm font-bold text-slate-900">Choose one · {formatPrice(price)} each</h2><ul className="mt-2 space-y-1 text-sm text-slate-700">{item.variants.map((variant) => <li key={variant.id}><span className="font-semibold">{variant.name}:</span> {variant.description}</li>)}</ul></div>}
             {item.servedWith?.length > 0 && <div className="mt-5"><h2 className="text-sm font-bold text-slate-900">Served with</h2><ul className="mt-2 flex flex-wrap gap-2">{item.servedWith.map((side) => <li key={side} className="rounded-full bg-[#fff0df] px-3 py-1.5 text-xs text-[#78352f]">{side}</li>)}</ul></div>}
             <dl className="mt-6 space-y-3 border-t border-orange-100 pt-5 text-sm">
               <div><dt className="font-semibold text-slate-900">Availability</dt><dd className="mt-1 text-slate-600">Please confirm availability when ordering.</dd></div>
               <div><dt className="font-semibold text-slate-900">Service area</dt><dd className="mt-1 text-slate-600">Kitchener-Waterloo, Ontario. Ask us to confirm delivery coverage and timing.</dd></div>
             </dl>
-            <Link href={whatsappUrl} target="_blank" rel="noopener" aria-label={`Order ${item.name} for ${formatPrice(menuItemPrice)} via WhatsApp`} className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c84e46] px-6 py-3 font-bold text-white shadow-sm transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2"><FaWhatsapp aria-hidden="true" /> Order on WhatsApp <FaArrowRight aria-hidden="true" className="text-xs" /></Link>
+            <Link href={whatsappUrl} target="_blank" rel="noopener" aria-label={`Order ${item.name} for ${formatPrice(price)} via WhatsApp`} className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c84e46] px-6 py-3 font-bold text-white shadow-sm transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2"><FaWhatsapp aria-hidden="true" /> Order on WhatsApp <FaArrowRight aria-hidden="true" className="text-xs" /></Link>
           </div>
         </article>
         {related.length > 0 && <section className="mt-14"><h2 className="font-serif text-3xl font-semibold text-slate-900">More from {item.category}</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3">{related.map((food) => <Link key={food.id} href={`/menu/${food.id}`} className="group overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"><Image src={food.image} alt={`${food.name}, Ghanaian food from Hawa's GH Kitchen`} width={600} height={420} sizes="(max-width: 768px) 100vw, 33vw" className="aspect-[4/3] w-full object-cover" /><span className="block p-4 font-bold text-slate-900 group-hover:text-[#a83d37]">{food.name}</span></Link>)}</div></section>}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       </div>
-      <Link href={whatsappUrl} target="_blank" rel="noopener" aria-label={`Order ${item.name} via WhatsApp`} className="fixed inset-x-4 bottom-4 z-40 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c84e46] px-6 py-3 font-bold text-white shadow-lg lg:hidden"><FaWhatsapp aria-hidden="true" /> Order {item.name} · {formatPrice(menuItemPrice)}</Link>
+      <Link href={whatsappUrl} target="_blank" rel="noopener" aria-label={`Order ${item.name} via WhatsApp`} className="fixed inset-x-4 bottom-4 z-40 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c84e46] px-6 py-3 font-bold text-white shadow-lg lg:hidden"><FaWhatsapp aria-hidden="true" /> Order {item.name} · {formatPrice(price)}</Link>
     </main>
   );
 }

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { categorySlug, formatPrice, menuItemPrice, menuItems, siteOrigin } from "../../../order-data";
+import { categorySlug, formatPrice, getMenuItemPrice, menuItems, siteOrigin } from "../../../order-data";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -39,7 +39,7 @@ export default function MenuCategoryPage({ params }) {
         <h1 className="font-serif text-4xl font-semibold text-slate-900 sm:text-5xl">{category}</h1>
         <p className="mt-3 max-w-2xl leading-7 text-slate-600">Explore Ghanaian dishes in {category}, with descriptions and links to serving details and ordering.</p>
         <div className="mt-8 grid gap-5 sm:grid-cols-2 md:grid-cols-3">
-          {products.map((item) => <Link key={item.id} href={`/menu/${item.id}`} className="group overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><Image src={item.image} alt={`${item.name}, Ghanaian food from Hawa's GH Kitchen`} width={800} height={600} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="aspect-[4/3] w-full object-cover" /><div className="p-5"><h2 className="text-xl font-bold text-slate-900 group-hover:text-[#a83d37]">{item.name}</h2><p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{item.description}</p><p className="mt-4 font-bold text-[#a83d37]">{formatPrice(menuItemPrice)}</p></div></Link>)}
+          {products.map((item) => <Link key={item.id} href={`/menu/${item.id}`} className="group overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><Image src={item.image} alt={`${item.name}, Ghanaian food from Hawa's GH Kitchen`} width={800} height={600} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="aspect-[4/3] w-full object-cover" /><div className="p-5"><h2 className="text-xl font-bold text-slate-900 group-hover:text-[#a83d37]">{item.name}</h2><p className="mt-2 line-clamp-3 text-sm leading-6 text-slate-600">{item.description}</p><p className="mt-4 font-bold text-[#a83d37]">{formatPrice(getMenuItemPrice(item))}</p></div></Link>)}
         </div>
         <Link href="/menu" className="mt-8 inline-flex text-sm font-semibold text-[#a83d37] hover:underline">View the full menu</Link>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />

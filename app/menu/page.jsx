@@ -5,9 +5,18 @@ import Link from "next/link";
 import { useMemo, useState } from "react";
 import { FaArrowRight, FaCartPlus, FaMagnifyingGlass } from "react-icons/fa6";
 import { useCart } from "../cart-context";
-import { categorySlug, formatPrice, menuItemPrice, menuItems } from "../order-data";
+import { categorySlug, formatPrice, getMenuItemPrice, menuItems } from "../order-data";
 
-const categories = ["All dishes", ...new Set(menuItems.map((item) => item.category))];
+const menuCategories = [
+  "Rice & mains",
+  "Soups & stews",
+  "Vegetarian dishes",
+  "Summer grill",
+  "Breakfast & snacks",
+  "Snacks & sides",
+  "Drinks",
+];
+const categories = ["All dishes", ...menuCategories];
 
 export default function MenuPage() {
   const { addItem, count } = useCart();
@@ -21,11 +30,18 @@ export default function MenuPage() {
     return categoryMatch && queryMatch;
   }), [activeCategory, query]);
 
-  const addToCart = (item) => {
-    addItem({ ...item, price: menuItemPrice, type: "menu" });
-    setNotice(`${item.name} added to your order`);
+  const addToCart = (item, variant) => {
+    const cartItem = variant
+      ? { ...item, id: `${item.id}-${variant.id}`, name: variant.name, description: variant.description }
+      : item;
+    addItem({ ...cartItem, price: getMenuItemPrice(item), type: "menu" });
+    setNotice(`${cartItem.name} added to your order`);
     window.setTimeout(() => setNotice(""), 2200);
   };
+
+  const groups = activeCategory === "All dishes"
+    ? menuCategories.map((category) => ({ category, items: visibleItems.filter((item) => item.category === category) })).filter((group) => group.items.length > 0)
+    : [{ category: activeCategory, items: visibleItems }];
 
   return (
     <main className="min-h-screen bg-[#fffaf5] text-slate-800">
@@ -38,7 +54,7 @@ export default function MenuPage() {
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#a83d37]">From our kitchen · Kitchener, Ontario</p>
             <h1 className="mt-3 font-serif text-5xl font-medium leading-tight text-slate-900 sm:text-6xl">The menu</h1>
-            <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">Explore Ghanaian favorites and add them to your order. Menu prices are confirmed with us on WhatsApp.</p>
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">Explore Ghanaian favorites and add them to your order. Main dishes are CA$15, while snacks and drinks are CA$7.</p>
           </div>
           <Link href="/checkout" className="inline-flex min-h-12 items-center justify-center gap-3 self-start rounded-full bg-[#c84e46] px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2 lg:self-auto">
             <FaCartPlus aria-hidden="true" /> View order <span className="rounded-full bg-white/20 px-2.5 py-0.5 text-sm">{count}</span> <FaArrowRight aria-hidden="true" className="text-xs" />
@@ -67,11 +83,14 @@ export default function MenuPage() {
         <div className="mx-auto max-w-7xl">
           <div className="mb-6 flex items-end justify-between gap-4">
             <h2 className="text-2xl font-bold text-slate-900">{activeCategory}</h2>
-            <p className="text-sm text-slate-500">{visibleItems.length} {visibleItems.length === 1 ? "dish" : "dishes"}</p>
+            <p className="text-sm text-slate-500">{visibleItems.length} {visibleItems.length === 1 ? "item" : "items"}</p>
           </div>
           {visibleItems.length ? (
-            <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
-              {visibleItems.map((item) => (
+            <div className="space-y-10">
+              {groups.map((group) => <section key={group.category} aria-label={group.category}>
+                {activeCategory === "All dishes" && <h3 className="mb-4 border-b border-orange-200 pb-3 font-serif text-2xl font-semibold text-slate-900">{group.category}</h3>}
+                <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
+              {group.items.map((item) => (
                 <article key={item.id} className="group overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                   <div className="relative aspect-[4/3] overflow-hidden bg-orange-50">
                     <Image src={item.image} alt={`${item.name}, a Ghanaian dish presented ready to serve`} width={800} height={600} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
@@ -89,22 +108,22 @@ export default function MenuPage() {
                         </ul>
                       </div>
                     )}
-                    <div className="mt-auto flex items-end justify-between gap-3 pt-5">
-                      <p className="text-sm font-bold text-[#a83d37]">{formatPrice(menuItemPrice)}</p>
-                      <button type="button" onClick={() => addToCart(item)} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#c84e46] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
-                        <FaCartPlus aria-hidden="true" /> Add
-                      </button>
+                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5">
+                      <p className="text-sm font-bold text-[#a83d37]">{formatPrice(getMenuItemPrice(item))}</p>
+                      {item.variants?.length ? <div className="flex flex-wrap gap-2">{item.variants.map((variant) => <button key={variant.id} type="button" onClick={() => addToCart(item, variant)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#c84e46] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2"><FaCartPlus aria-hidden="true" /> Add {variant.name}</button>)}</div> : <button type="button" onClick={() => addToCart(item)} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#c84e46] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2"><FaCartPlus aria-hidden="true" /> Add</button>}
                     </div>
                   </div>
                 </article>
               ))}
+                </div>
+              </section>)}
             </div>
           ) : (
             <div className="rounded-3xl border border-orange-100 bg-white px-6 py-14 text-center text-slate-600">No dishes match that search. Try another name or category.</div>
           )}
           <p className="mt-8 rounded-2xl bg-[#fff0df] p-5 text-sm leading-6 text-[#78352f]">Item prices and availability are confirmed directly with Hawa&apos;s GH Kitchen before your order is finalized.</p>
           <nav aria-label="Menu categories" className="mt-8 flex flex-wrap gap-2">
-            {[...new Set(menuItems.map((item) => item.category))].map((category) => <Link key={category} href={`/menu/category/${categorySlug(category)}`} className="rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-[#873a32] hover:border-[#c84e46]">{category}</Link>)}
+            {menuCategories.map((category) => <Link key={category} href={`/menu/category/${categorySlug(category)}`} className="rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-[#873a32] hover:border-[#c84e46]">{category}</Link>)}
           </nav>
         </div>
       </section>
