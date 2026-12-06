@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaArrowRight, FaEnvelope, FaLocationDot, FaPhone, FaWhatsapp } from "react-icons/fa6";
+import { FaArrowRight, FaEnvelope, FaPhone, FaWhatsapp } from "react-icons/fa6";
 import { categorySlug, menuItems } from "../order-data";
 
 const navigation = [
@@ -54,9 +54,9 @@ export default function Footer() {
           <address className="mt-5 not-italic">
             <ul className="space-y-4">
               <li>
-                <Link href="https://www.google.com/maps/search/?api=1&query=50+Ottawa+Street+S%2C+Unit+109%2C+Kitchener%2C+ON+N2G+3S7" target="_blank" rel="noreferrer" className="flex items-start gap-3 text-sm leading-6 text-slate-700 transition hover:text-[#a83d37]">
-                  <FaLocationDot aria-hidden="true" className="mt-1 shrink-0 text-[#c84e46]" />
-                  <span>50 Ottawa Street S, Unit 109<br />Kitchener, ON N2G 3S7</span>
+                <Link href="https://wa.me/15197254996" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hawa's GH Kitchen (opens in a new tab)" className="flex items-center gap-3 text-sm leading-6 text-slate-700 transition hover:text-[#a83d37]">
+                  <FaWhatsapp aria-hidden="true" className="shrink-0 text-[#c84e46]" />
+                  <span>WhatsApp us</span>
                 </Link>
               </li>
               <li>

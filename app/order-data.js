@@ -2,12 +2,12 @@ export const whatsappNumber = "15197254996";
 
 export const menuItems = [
   { id: "jollof-chicken", name: "Jollof Rice & Chicken", image: "/j.jpg", category: "Rice & mains", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fried chicken", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
-  { id: "jollof-fish", name: "Jollof Rice & Fish", image: "/jnf.jpg", category: "Rice & mains", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fish", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
+  { id: "jollof-fish", name: "Jollof Rice & Fish", image: "/jlo.jpeg", category: "Rice & mains", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fish", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
   { id: "assorted-waakye", name: "Waakye", image: "/wky.jpeg", category: "Rice & mains", description: "A beloved Ghanaian rice-and-beans classic, served with a flavorful selection of traditional sides.", servedWith: ["Rice and beans", "Fried plantain", "Gari", "Spaghetti", "Boiled egg", "Meat or chicken", "Shito", "Fresh salad"] },
   { id: "fried-rice", name: "Fried Rice", image: "/fr.jpg", category: "Rice & mains", description: "Savory, aromatic vegetable fried rice tossed with vegetables and seasonings, served with fresh sides.", servedWith: ["Fried Rice ", "Chicken or Meat", "Mixed vegetables", "Boiled egg", "Fresh salad", "House sauce"] },
   { id: "rice-stew", name: "Rice & Stew", image: "/rice.jpg", category: "Rice & mains", description: "A comforting plate served with rice, Ghanaian tomato stew, and your choice of meat or fish.", servedWith: ["Plain rice", "Tomato stew", "Meat or fish", "Mixed vegetables"] },
   { id: "beans-plantain", name: "Beans & Fried Plantain", image: "/ggb.jpg", category: "Rice & mains", description: "A Ghanaian comfort-food pairing of savory bean stew and sweet fried ripe plantain.", servedWith: ["Beans", "Plantains", "Fish"] },
-  { id: "banku-okro", name: "Banku & Okro", image: "/bno.jpg", category: "Rice & mains", description: "Soft fermented corn-and-cassava dough served with okro soup.", servedWith: ["Banku", "Okro soup", "Meat", "Fish"] },
+  { id: "banku-okro", name: "Banku & Okro", image: "/bof.jpeg", category: "Rice & mains", description: "Soft fermented corn-and-cassava dough served with okro soup.", servedWith: ["Banku", "Okro soup", "Meat", "Fish"] },
   { id: "banku-tilapia", name: "Banku & Pepper with Tilapia", image: "/bnp.jpg", category: "Rice & mains", description: "Soft fermented corn-and-cassava dough served with traditional Ghanaian accompaniments.", servedWith: ["Banku", "Tilapia", "Pepper", "Pickled vegetables or coleslaw", "Shito"] },
   { id: "fufu-chicken", name: "Fufu & Chicken", image: "/fufu-chicken.jpg", category: "Rice & mains", description: "Smooth plantain or yam fufu paired with Ghanaian light soup.", servedWith: ["Fufu", "Light soup", "Chicken", "Fresh pepper"] },
   { id: "fufu-meat", name: "Fufu & Meat", image: "/fnm.jpg", category: "Rice & mains", description: "Smooth plantain or yam fufu paired with a traditional Ghanaian soup.", servedWith: ["Fufu", "Light, palm-nut, or groundnut soup", "Goat, beef, chicken, fish, or assorted meat", "Fresh pepper"] },
@@ -34,7 +34,7 @@ export const menuItems = [
   { id: "stewed-turkey", name: "Stewed Turkey", image: "/chat-stewed-turkey.jpg", category: "Rice & mains", description: "Turkey simmered until tender in a rich, savoury stew." },
   { id: "kenkey", name: "Kenkey", image: "/chat-kenkey.jpg", category: "Rice & mains", description: "A Ghanaian staple made from fermented corn dough, commonly enjoyed with pepper and fish. Ask us which accompaniments are available." },
   { id: "emutuo-abenkwan", name: "Emutuo & Abenkwan", image: "/chat-emutuo-abenkwan.jpg", category: "Soups & stews", description: "Ghanaian rice balls served with abenkwan, a traditional palm-nut soup.", servedWith: ["Emutuo (rice balls)", "Abenkwan (palm-nut soup)"] },
-  { id: "vegetarian-bowl", name: "Vegetarian Bowl", image: "/chat-vegetarian-bowl.jpg", category: "Vegetarian dishes", description: "A vegetarian bowl with tofu, cauliflower, a choice of vegetable fried rice or baked potato, lentil soup, and naan.", servedWith: ["Tofu", "Cauliflower", "Vegetable fried rice or baked potato", "Lentil soup", "Naan"] },
+  { id: "vegetarian-bowl", name: "Vegetarian Bowl", image: "/v.jpeg", category: "Vegetarian dishes", description: "A vegetarian bowl with tofu, cauliflower, a choice of vegetable fried rice or baked potato, lentil soup, and naan.", servedWith: ["Tofu", "Cauliflower", "Vegetable fried rice or baked potato", "Lentil soup", "Naan"] },
   { id: "veggie-pies-spring-rolls-soup", name: "Veggie Pies & Spring Rolls with Veggie Dumpling Soup", image: "/chat-vegetarian-pies-soup.jpg", category: "Vegetarian dishes", description: "Vegetable pies and spring rolls served with vegetarian dumpling soup.", servedWith: ["Vegetable pies", "Spring rolls", "Vegetarian dumpling soup"] },
   { id: "coleslaw", name: "Coleslaw", image: "/cole.jpeg", category: "Snacks & sides", description: "A fresh, crunchy cabbage side to enjoy with your meal." },
   { id: "dege", name: "Dege", image: "/dg.jpg", category: "Drinks", description: "A chilled fermented millet-and-milk drink. Ask us about ingredients in the current batch." },
@@ -47,8 +47,8 @@ export const menuItems = [
   { id: "ateke", name: "Akyeke", image: "/chat-ateke.jpg", category: "Rice & mains", description: "Akyeke is a Western Ghanaian cassava dish made from fermented grated cassava, dried and steamed. It is often served with fish, pepper, and fresh vegetables; this plate is shown with its pictured accompaniments." },
   { id: "plantain-egg-sauce", name: "Plantain & Egg Sauce", image: "/chat-plantain-egg-sauce.jpg", category: "Rice & mains", description: "Plantain served with egg sauce." },
   { id: "koko-bofrot", name: "Koko & Bofrot", image: "/chat-koko-bofrot.jpg", category: "Breakfast & snacks", description: "Ghanaian koko served with bofrot, a soft, fluffy fried dough." },
-  { id: "grilled-skewers", name: "Grilled Skewers", image: "/chat-grilled-skewers.jpg", category: "Summer grill", description: "Seasoned pieces grilled on skewers for the summer grill menu." },
-  { id: "peppered-eggs", name: "Peppered Eggs", image: "/pepe.jpeg", category: "Snacks & sides", description: "Eggs coated in a savory, peppery sauce." },
+  { id: "grilled-skewers", name: "Suya (Khebab)", image: "/chat-grilled-skewers.jpg", category: "Summer grill", description: "Seasoned pieces grilled on skewers for the summer grill menu." },
+  { id: "peppered-eggs", name: "Peppered Eggs", image: "/pepe.jpeg", category: "Soups & stews", description: "Eggs coated in a savory, peppery sauce." },
   { id: "fura", name: "Fura", image: "/fu.jpg", category: "Drinks", description: "A traditional millet-based drink, commonly served blended with fresh milk and sweetened to taste." },
 ];
 
@@ -66,6 +66,12 @@ const newCateringMainItemIds = new Set([
 ]);
 
 // These tray prices are the amounts already displayed on the existing catering page.
+const pepperedEggsTrayOptions = [
+  { id: "small-tray", name: "Small Tray", price: 30 },
+  { id: "medium-tray", name: "Medium Tray", price: 50 },
+  { id: "large-tray", name: "Large Tray", price: 80 },
+];
+
 export const cateringFoods = [
   { id: "catering-jollof", name: "Jollof Rice", image: "/WhatsApp Image 2026-12-05 at 2.35.42 PM.jpeg", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fried chicken or meat", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
   { id: "catering-fried-rice", name: "Fried Rice", image: "/cfr.jpeg", description: "Savory, aromatic fried rice tossed with vegetables and seasonings, paired with protein and fresh sides.", servedWith: ["Fried chicken or meat", "Mixed vegetables", "Boiled egg", "Fresh salad", "House sauce"] },
@@ -83,6 +89,7 @@ export const cateringFoods = [
       ...food,
       image: food.id === "vegetarian-bowl" ? "/ve.jpeg" : food.image,
       id: `catering-${food.id}`,
+      trayOptions: food.id === "peppered-eggs" ? pepperedEggsTrayOptions : undefined,
     })),
 ];
 

@@ -13,6 +13,14 @@ const roboto = Roboto({ subsets: ["latin"], display:'swap', weight:'400' });
 
 export const metadata = {
   metadataBase: new URL(siteOrigin()),
+  icons: {
+    icon: [
+      { url: "/icon.png", type: "image/png", sizes: "1024x1024" },
+      { url: "/favicon.ico", type: "image/x-icon" },
+    ],
+    shortcut: "/icon.png",
+    apple: "/icon.png",
+  },
   title: "Hawa's GH Kitchen | Ghanaian & African Food in Canada",
   description:
     "Enjoy Ghanaian food in Canada at Hawa's GH Kitchen in Kitchener, Ontario. Discover Ghana jollof, local Ghanaian foods, African cuisine, and catering for gatherings across Kitchener-Waterloo.",

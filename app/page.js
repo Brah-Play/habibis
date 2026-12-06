@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaArrowRight, FaClock, FaLocationDot } from "react-icons/fa6";
+import { FaArrowRight, FaClock, FaWhatsapp } from "react-icons/fa6";
 import OpeningStatus from "./components/OpeningStatus";
 import { menuItems } from "./order-data";
 
@@ -41,8 +41,8 @@ export default function Home() {
                 <p className="flex items-center gap-2"><FaClock className="shrink-0 text-[#c84e46]" aria-hidden="true" />Working hours: 8:00 AM–11:00 PM</p>
                 <OpeningStatus />
               </div>
-              <a href="https://www.google.com/maps/search/?api=1&query=50+Ottawa+Street+S%2C+Unit+109%2C+Kitchener%2C+ON+N2G+3S7" target="_blank" rel="noopener noreferrer" aria-label="View Hawa's GH Kitchen location on Google Maps (opens in a new tab)" className="inline-flex w-fit items-center gap-2 font-semibold text-[#a83d37] hover:underline">
-                <FaLocationDot aria-hidden="true" /> 50 Ottawa Street S, Unit 109, Kitchener, ON N2G 3S7
+              <a href="https://wa.me/15197254996" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hawa's GH Kitchen (opens in a new tab)" className="inline-flex min-h-11 w-fit shrink-0 flex-nowrap items-center justify-center gap-2 whitespace-nowrap rounded-full border border-orange-200 bg-white px-4 py-2 font-semibold text-[#a83d37] shadow-sm transition hover:-translate-y-0.5 hover:border-[#c84e46] hover:bg-[#fff0df] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2 md:min-w-[190px] md:px-5">
+                <FaWhatsapp aria-hidden="true" className="shrink-0 text-lg" /> <span className="whitespace-nowrap">WhatsApp us</span> <FaArrowRight aria-hidden="true" className="shrink-0 text-xs" />
               </a>
             </div>
           </div>
@@ -51,13 +51,13 @@ export default function Home() {
             <div className="absolute -inset-3 rotate-2 rounded-[2rem] bg-[#f1d5bd]" aria-hidden="true" />
             <div className="relative overflow-hidden rounded-[2rem] bg-orange-100 shadow-2xl">
               <Image
-                src="/jonch.jpg"
+                src="/jjj.jpeg"
                 width={1000}
                 height={800}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 priority
-                alt="Ghanaian jollof rice and chicken prepared by Hawa's GH Kitchen"
-                className="aspect-[4/3] w-full object-cover"
+                alt="Ghanaian jollof rice with chicken, salad, and sauce served with a drink"
+                className="aspect-square w-full object-cover object-[center_78%]"
               />
             </div>
             <Link href="/about" className="absolute -bottom-1 left-4 right-4 flex items-center justify-between gap-3 rounded-2xl border border-orange-100 bg-white/95 px-5 py-4 shadow-lg backdrop-blur transition hover:-translate-y-1 sm:left-8 sm:right-8">

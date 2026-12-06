@@ -10,6 +10,11 @@ box-sizing: border-box;
 
 html{
     scroll-behavior: smooth;
+    scrollbar-color: #c84e46 #fff0e5;
+    scrollbar-width: thin;
+}
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
 }
 @keyframes mobile-cart-pop {
     0% { opacity: 0; transform: translateY(12px) scale(0.78); }
@@ -40,19 +45,27 @@ body{
     background-color: #fa6969;
 }
 ::-webkit-scrollbar{
-    width: 10px;
-    padding: 2px;
-    border-radius: 10px;
-    
+    width: 12px;
+    height: 12px;
+}
+::-webkit-scrollbar-track{
+    background: #fff0e5;
 }
 ::-webkit-scrollbar-thumb{
-    width: 10px;
-    padding: 2px;
-    border-radius: 10px;
-    background-color: #fa6969;
+    border: 3px solid #fff0e5;
+    border-radius: 999px;
+    background: #c84e46;
 }
 ::-webkit-scrollbar-thumb:hover{
-    background-color: #ee1919;
+    background: #a83d37;
+}
+#nprogress .bar{
+    background: linear-gradient(90deg, #a83d37 0%, #c84e46 68%, #e8a05c 100%) !important;
+    border-radius: 0 999px 999px 0;
+    box-shadow: 0 1px 8px rgb(168 61 55 / 28%);
+}
+@media (prefers-reduced-motion: reduce) {
+    #nprogress .bar { transition: none !important; }
 }
 .hide-scrollbar {
     scrollbar-width: none;

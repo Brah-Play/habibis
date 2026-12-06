@@ -78,7 +78,7 @@ export default function AboutPage() {
                 <Image src="/chef-hawa.jpeg" width={900} height={1200} sizes="(max-width: 768px) 80vw, 50vw" priority quality={90} alt="Dr. Hawa speaking about African food at a presentation" className="h-full w-full object-cover object-top transition duration-700 hover:scale-105" />
             </div>
             <div className="absolute bottom-[1%] left-[2%] h-[48%] w-[47%] overflow-hidden rounded-[1.5rem] border-[6px] border-[#fffaf5] shadow-xl sm:bottom-0 sm:left-[4%]">
-                <Image src="/jonch.jpg" width={700} height={900} sizes="(max-width: 768px) 45vw, 25vw" alt="Jollof rice and chicken prepared in the Hawa's GH Kitchen style" className="h-full w-full object-cover" />
+                <Image src="/jlo.jpeg" width={700} height={900} sizes="(max-width: 768px) 45vw, 25vw" alt="A plate of Ghanaian jollof rice, chicken, salad, and sauce with a drink" className="h-full w-full object-cover" />
             </div>
             <div className="absolute bottom-[7%] right-0 max-w-[185px] rounded-2xl bg-[#c84e46] p-4 text-white shadow-xl sm:bottom-[6%] sm:right-[2%] sm:max-w-[210px] sm:p-5">
               <p className="font-serif text-2xl italic leading-tight">A taste of home.</p>

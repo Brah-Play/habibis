@@ -7,9 +7,11 @@ import { FaArrowRight, FaCartPlus, FaEye, FaXmark } from "react-icons/fa6";
 import { useCart } from "../cart-context";
 import { cateringFoods, formatPrice, trayOptions } from "../order-data";
 
+const getFoodTrayOptions = (food) => food.trayOptions ?? trayOptions;
+
 export default function CateringPage() {
   const { addItem, count } = useCart();
-  const [selectedSizes, setSelectedSizes] = useState(() => Object.fromEntries(cateringFoods.map((food) => [food.id, trayOptions[0].id])));
+  const [selectedSizes, setSelectedSizes] = useState(() => Object.fromEntries(cateringFoods.map((food) => [food.id, getFoodTrayOptions(food)[0].id])));
   const [openTrayId, setOpenTrayId] = useState(null);
   const [isTrayModalOpen, setIsTrayModalOpen] = useState(false);
   const [notice, setNotice] = useState("");
@@ -45,11 +47,13 @@ export default function CateringPage() {
   };
 
   const moveTrayFocus = (event, foodId, currentIndex) => {
+    const food = cateringFoods.find((item) => item.id === foodId);
+    const foodTrayOptions = food ? getFoodTrayOptions(food) : trayOptions;
     let nextIndex = currentIndex;
-    if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % trayOptions.length;
-    else if (event.key === "ArrowUp") nextIndex = (currentIndex - 1 + trayOptions.length) % trayOptions.length;
+    if (event.key === "ArrowDown") nextIndex = (currentIndex + 1) % foodTrayOptions.length;
+    else if (event.key === "ArrowUp") nextIndex = (currentIndex - 1 + foodTrayOptions.length) % foodTrayOptions.length;
     else if (event.key === "Home") nextIndex = 0;
-    else if (event.key === "End") nextIndex = trayOptions.length - 1;
+    else if (event.key === "End") nextIndex = foodTrayOptions.length - 1;
     else if (event.key === "Escape") {
       event.preventDefault();
       closeTrayMenu(foodId, true);
@@ -57,11 +61,11 @@ export default function CateringPage() {
     } else return;
 
     event.preventDefault();
-    trayOptionRefs.current[foodId]?.[trayOptions[nextIndex].id]?.focus();
+    trayOptionRefs.current[foodId]?.[foodTrayOptions[nextIndex].id]?.focus();
   };
 
   const addTray = (food) => {
-    const tray = trayOptions.find((option) => option.id === selectedSizes[food.id]);
+    const tray = getFoodTrayOptions(food).find((option) => option.id === selectedSizes[food.id]);
     if (!tray) return;
     addItem({
       id: `${food.id}-${tray.id}`,
@@ -87,7 +91,7 @@ export default function CateringPage() {
           <div>
             <p className="text-sm font-bold uppercase tracking-[0.2em] text-[#a83d37]">Gather around · Kitchener, Ontario</p>
             <h1 className="mt-3 font-serif text-5xl font-medium leading-tight text-slate-900 sm:text-6xl">Catering, made easy.</h1>
-            <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">Choose a dish and tray size, build your order, then send the details to us on WhatsApp to confirm.</p>
+            <p className="mt-4 max-w-2xl text-lg leading-8 text-slate-600">We offer catering for weddings, parties, BBQs, corporate lunches and breakfasts, funerals, and other gatherings. Choose your dishes and tray sizes, then send your order to us on WhatsApp.</p>
             <p className="mt-3 inline-flex rounded-full bg-[#fff0df] px-4 py-2 text-sm font-semibold text-[#873a32]">Tray sizes and prices shown are from our current catering menu.</p>
           </div>
           <Link href="/checkout" className="inline-flex min-h-12 items-center justify-center gap-3 self-start rounded-full bg-[#c84e46] px-6 py-3 font-semibold text-white shadow-sm transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2 lg:self-auto">
@@ -99,14 +103,15 @@ export default function CateringPage() {
       <section className="px-5 pb-16 sm:px-8 md:px-10 md:pb-20">
         <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-2 md:grid-cols-3">
           {cateringFoods.map((food) => {
-            const selectedTray = trayOptions.find((tray) => tray.id === selectedSizes[food.id]) ?? trayOptions[0];
+            const foodTrayOptions = getFoodTrayOptions(food);
+            const selectedTray = foodTrayOptions.find((tray) => tray.id === selectedSizes[food.id]) ?? foodTrayOptions[0];
             return (
-              <article key={food.id} className="group relative rounded-3xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+              <article key={food.id} className="group relative flex h-full flex-col rounded-3xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-t-3xl bg-orange-50">
                   <Image src={food.image} alt={`${food.name}, a Ghanaian catering dish presented ready to serve`} width={900} height={600} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                   <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#a83d37] shadow-sm">Catering</span>
                 </div>
-                <div className="p-5 sm:p-6">
+                <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <h2 className="text-xl font-bold text-slate-900">{food.name}</h2>
                   {food.description && <p className="mt-2 min-h-12 text-sm leading-6 text-slate-600">{food.description}</p>}
                   {food.servedWith?.length > 0 && (
@@ -158,7 +163,7 @@ export default function CateringPage() {
                         aria-label={`Tray sizes for ${food.name}`}
                         className="absolute left-0 right-0 top-full z-50 mt-2 max-h-60 overflow-y-auto rounded-2xl border border-orange-100 bg-white p-2 shadow-xl shadow-[#78352f]/15"
                       >
-                        {trayOptions.map((tray, index) => {
+                        {foodTrayOptions.map((tray, index) => {
                           const selected = selectedSizes[food.id] === tray.id;
                           return (
                             <button
@@ -193,7 +198,7 @@ export default function CateringPage() {
                     </div>
                     <p className="text-lg font-bold text-[#a83d37]">{formatPrice(selectedTray.price)}</p>
                   </div>
-                  <button type="button" onClick={() => addTray(food)} className="mt-5 inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#c84e46] px-5 py-3 font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
+                  <button type="button" onClick={() => addTray(food)} className="mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#c84e46] px-5 py-3 font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
                     <FaCartPlus aria-hidden="true" /> Add tray to order
                   </button>
                 </div>
