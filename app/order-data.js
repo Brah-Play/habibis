@@ -106,6 +106,5 @@ export const getMenuItemPrice = (item) =>
 export const categorySlug = (category) => category.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const siteOrigin = () => {
   const configured = process.env.NEXT_PUBLIC_SITE_URL;
-  const deployment = process.env.VERCEL_PROJECT_PRODUCTION_URL || process.env.VERCEL_URL;
-  return configured || (deployment ? `https://${deployment}` : "http://localhost:3000");
+  return configured || "https://hawasghkitchen.com";
 };

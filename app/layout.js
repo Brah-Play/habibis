@@ -13,20 +13,32 @@ const roboto = Roboto({ subsets: ["latin"], display:'swap', weight:'400' });
 
 export const metadata = {
   metadataBase: new URL(siteOrigin()),
-  title: "Hawa's GH Kitchen | Ghanaian Food in Kitchener",
+  title: "Hawa's GH Kitchen | Ghanaian & African Food in Canada",
   description:
-    "Enjoy traditional Ghanaian food and catering from Hawa's GH Kitchen in Kitchener, Ontario. Order Ghanaian favourites and catering trays via WhatsApp.",
+    "Enjoy Ghanaian food in Canada at Hawa's GH Kitchen in Kitchener, Ontario. Discover Ghana jollof, local Ghanaian foods, African cuisine, and catering for gatherings across Kitchener-Waterloo.",
+  keywords: [
+    "Ghanaian food in Canada",
+    "Hawa's Kitchen",
+    "Hawa's Catering",
+    "Food Catering In Canada",
+    "Ghana Jollof in Canada",
+    "African Foods in Canada",
+    "African Cuisine in Canada",
+    "Hawa Kitchen",
+    "Best African foods in Canada",
+    "Local Ghanaian Foods in Canada",
+  ],
   alternates: { canonical: "/" },
   openGraph: {
-    title: "Hawa's GH Kitchen | Ghanaian Food in Kitchener",
-    description: "Traditional Ghanaian food and catering in Kitchener-Waterloo, Ontario, Canada.",
+    title: "Hawa's GH Kitchen | Ghanaian & African Food in Canada",
+    description: "Traditional Ghanaian food, Ghana jollof, African cuisine, and catering in Kitchener-Waterloo, Ontario, Canada.",
     url: "/",
     siteName: "Hawa's GH Kitchen",
     locale: "en_CA",
     type: "website",
     images: [{ url: "/lgo.png", width: 512, height: 512, alt: "Hawa's GH Kitchen logo" }],
   },
-  twitter: { card: "summary_large_image", title: "Hawa's GH Kitchen", description: "Traditional Ghanaian food and catering in Kitchener-Waterloo, Ontario, Canada.", images: ["/lgo.png"] },
+  twitter: { card: "summary_large_image", title: "Hawa's GH Kitchen", description: "Traditional Ghanaian food, Ghana jollof, African cuisine, and catering in Kitchener-Waterloo, Ontario, Canada.", images: ["/lgo.png"] },
   robots: process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production"
     ? { index: false, follow: false, googleBot: { index: false, follow: false } }
     : { index: true, follow: true },
