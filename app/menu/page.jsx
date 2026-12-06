@@ -64,7 +64,7 @@ export default function MenuPage() {
 
       <section className="sticky top-[76px] z-30 border-y border-orange-100 bg-[#fffaf5]/95 px-5 py-4 backdrop-blur sm:px-8 md:px-10">
         <div className="mx-auto max-w-7xl">
-          <div className="flex gap-2 overflow-x-auto pb-1" aria-label="Filter menu by category">
+          <div className="flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center md:overflow-visible" aria-label="Filter menu by category">
             {categories.map((category) => (
               <button key={category} type="button" onClick={() => setActiveCategory(category)} aria-pressed={activeCategory === category} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] ${activeCategory === category ? "bg-[#c84e46] text-white" : "border border-orange-200 bg-white text-slate-700 hover:border-[#c84e46] hover:text-[#a83d37]"}`}>
                 {category}
@@ -74,9 +74,9 @@ export default function MenuPage() {
         </div>
       </section>
 
-      <section className="px-5 py-10 sm:px-8 md:px-10 md:py-14">
+      <section className="px-5 pb-10 pt-4 sm:px-8 md:px-10 md:pb-14 md:pt-5">
         <div className="mx-auto max-w-7xl">
-          <div className="mb-8 flex justify-end">
+          <div className="mb-8 flex justify-center">
             <label className="relative block w-full sm:max-w-sm">
               <span className="sr-only">Search menu</span>
               <FaMagnifyingGlass aria-hidden="true" className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />

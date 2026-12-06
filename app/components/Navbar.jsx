@@ -146,7 +146,7 @@ export default function Navbar() {
             </div>
             <div className="mt-4 flex flex-col gap-2 pl-[60px] text-sm font-medium">
               <Link href="tel:+15197254996" tabIndex={isOpen ? 0 : -1} className="w-fit text-slate-700 hover:text-[#a83d37]">+1 (519) 725-4996</Link>
-              <Link href="mailto:Hawagyamfi@gmail.com" tabIndex={isOpen ? 0 : -1} className="w-fit break-all text-slate-700 hover:text-[#a83d37]">Hawagyamfi@gmail.com</Link>
+              <Link href="mailto:hawasghkitchen@gmail.com" tabIndex={isOpen ? 0 : -1} className="w-fit break-all text-slate-700 hover:text-[#a83d37]">hawasghkitchen@gmail.com</Link>
             </div>
           </div>
         </div>

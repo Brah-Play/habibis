@@ -17,7 +17,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-[#fff0e5] text-slate-800">
-      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 md:px-10 md:py-16 lg:grid-cols-[1.35fr_0.7fr_1fr] lg:gap-14">
+      <div className="mx-auto grid max-w-7xl gap-10 px-5 py-14 sm:px-8 md:grid-cols-2 md:px-10 md:py-16 lg:grid-cols-4 lg:gap-12">
         <section>
           <Link href="/" aria-label="Hawa's GH Kitchen home" className="inline-flex items-center gap-4 rounded-xl focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-4">
             <Image src="/lgo.png" width={72} height={72} alt="" className="h-16 w-16 rounded-full object-cover ring-4 ring-white shadow-sm" />
@@ -36,15 +36,18 @@ export default function Footer() {
 
         <nav aria-label="Footer navigation">
           <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#a83d37]">Explore</h2>
-          <ul className="mt-5 grid grid-cols-2 gap-x-5 gap-y-3 md:grid-cols-1">
+          <ul className="mt-5 grid gap-y-3">
             {navigation.map(({ label, href }) => (
               <li key={href}>
                 <Link href={href} className="text-sm font-medium text-slate-700 transition hover:text-[#a83d37] focus:outline-none focus-visible:underline">{label}</Link>
               </li>
             ))}
           </ul>
-          <h3 className="mt-7 text-xs font-bold uppercase tracking-[0.18em] text-[#a83d37]">Menu categories</h3>
-          <ul className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3">
+        </nav>
+
+        <nav aria-label="Menu categories">
+          <h2 className="text-xs font-bold uppercase tracking-[0.18em] text-[#a83d37]">Menu categories</h2>
+          <ul className="mt-5 grid gap-y-3">
             {categories.map((category) => <li key={category}><Link href={`/menu/category/${categorySlug(category)}`} className="text-sm font-medium text-slate-700 transition hover:text-[#a83d37] focus:outline-none focus-visible:underline">{category}</Link></li>)}
           </ul>
         </nav>
