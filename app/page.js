@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { FaArrowRight, FaClock, FaWhatsapp } from "react-icons/fa6";
+import { FaArrowRight, FaClock, FaLocationDot } from "react-icons/fa6";
 import OpeningStatus from "./components/OpeningStatus";
 import { menuItems } from "./order-data";
 
@@ -38,12 +38,18 @@ export default function Home() {
             </div>
             <div className="mt-8 flex flex-col gap-3 border-t border-orange-200 pt-5 text-sm text-slate-600 sm:flex-row sm:items-center sm:gap-8">
               <div className="flex flex-wrap items-center gap-3">
-                <p className="flex items-center gap-2"><FaClock className="shrink-0 text-[#c84e46]" aria-hidden="true" />Working hours: 8:00 AM–11:00 PM</p>
+                <p className="flex items-start gap-2">
+                  <FaClock className="mt-0.5 shrink-0 text-[#c84e46]" aria-hidden="true" />
+                  <span className="flex flex-col leading-5">
+                    <span>Monday–Friday: 6:00–9:00 PM</span>
+                    <span>Saturday–Sunday: 10:00 AM–9:00 PM</span>
+                  </span>
+                </p>
                 <OpeningStatus />
               </div>
-              <a href="https://wa.me/15197254996" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp Hawa's GH Kitchen (opens in a new tab)" className="inline-flex min-h-11 w-fit shrink-0 flex-nowrap items-center justify-center gap-2 whitespace-nowrap rounded-full border border-orange-200 bg-white px-4 py-2 font-semibold text-[#a83d37] shadow-sm transition hover:-translate-y-0.5 hover:border-[#c84e46] hover:bg-[#fff0df] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2 md:min-w-[190px] md:px-5">
-                <FaWhatsapp aria-hidden="true" className="shrink-0 text-lg" /> <span className="whitespace-nowrap">WhatsApp us</span> <FaArrowRight aria-hidden="true" className="shrink-0 text-xs" />
-              </a>
+              <p className="inline-flex min-h-11 w-fit items-center gap-2 whitespace-nowrap font-semibold text-[#a83d37]">
+                <FaLocationDot aria-hidden="true" className="shrink-0" /> Kitchener, Ontario
+              </p>
             </div>
           </div>
 

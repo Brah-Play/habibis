@@ -78,7 +78,7 @@ export default function RootLayout({ children }) {
         />
         {children}
         <Footer/>
-        {/* <Whatsapp/> */}
+        <Whatsapp />
         <BackToTop />
         </CartProvider>
         </Provider>

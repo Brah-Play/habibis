@@ -1,8 +1,8 @@
 export const whatsappNumber = "15197254996";
 
 export const menuItems = [
-  { id: "jollof-chicken", name: "Jollof Rice & Chicken", image: "/j.jpg", category: "Rice & mains", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fried chicken", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
-  { id: "jollof-fish", name: "Jollof Rice & Fish", image: "/jlo.jpeg", category: "Rice & mains", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fish", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
+  { id: "jollof-chicken", name: "Ghana Jollof & Chicken", image: "/j.jpg", category: "Rice & mains", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fried chicken", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
+  { id: "jollof-fish", name: "Ghana Jollof & Fish", image: "/jlo.jpeg", category: "Rice & mains", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fish", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
   { id: "assorted-waakye", name: "Waakye", image: "/wky.jpeg", category: "Rice & mains", description: "A beloved Ghanaian rice-and-beans classic, served with a flavorful selection of traditional sides.", servedWith: ["Rice and beans", "Fried plantain", "Gari", "Spaghetti", "Boiled egg", "Meat or chicken", "Shito", "Fresh salad"] },
   { id: "fried-rice", name: "Fried Rice", image: "/fr.jpg", category: "Rice & mains", description: "Savory, aromatic vegetable fried rice tossed with vegetables and seasonings, served with fresh sides.", servedWith: ["Fried Rice ", "Chicken or Meat", "Mixed vegetables", "Boiled egg", "Fresh salad", "House sauce"] },
   { id: "rice-stew", name: "Rice & Stew", image: "/rice.jpg", category: "Rice & mains", description: "A comforting plate served with rice, Ghanaian tomato stew, and your choice of meat or fish.", servedWith: ["Plain rice", "Tomato stew", "Meat or fish", "Mixed vegetables"] },
@@ -47,7 +47,7 @@ export const menuItems = [
   { id: "ateke", name: "Akyeke", image: "/chat-ateke.jpg", category: "Rice & mains", description: "Akyeke is a Western Ghanaian cassava dish made from fermented grated cassava, dried and steamed. It is often served with fish, pepper, and fresh vegetables; this plate is shown with its pictured accompaniments." },
   { id: "plantain-egg-sauce", name: "Plantain & Egg Sauce", image: "/chat-plantain-egg-sauce.jpg", category: "Rice & mains", description: "Plantain served with egg sauce." },
   { id: "koko-bofrot", name: "Koko & Bofrot", image: "/chat-koko-bofrot.jpg", category: "Breakfast & snacks", description: "Ghanaian koko served with bofrot, a soft, fluffy fried dough." },
-  { id: "grilled-skewers", name: "Suya (Khebab)", image: "/chat-grilled-skewers.jpg", category: "Summer grill", description: "Seasoned pieces grilled on skewers for the summer grill menu." },
+  { id: "grilled-skewers", name: "Suya (Khebab)", image: "/kbc.jpg", category: "Summer grill", description: "Seasoned pieces grilled on skewers for the summer grill menu." },
   { id: "peppered-eggs", name: "Peppered Eggs", image: "/pepe.jpeg", category: "Soups & stews", description: "Eggs coated in a savory, peppery sauce." },
   { id: "fura", name: "Fura", image: "/fu.jpg", category: "Drinks", description: "A traditional millet-based drink, commonly served blended with fresh milk and sweetened to taste." },
 ];
@@ -73,7 +73,7 @@ const pepperedEggsTrayOptions = [
 ];
 
 export const cateringFoods = [
-  { id: "catering-jollof", name: "Jollof Rice", image: "/WhatsApp Image 2026-12-05 at 2.35.42 PM.jpeg", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fried chicken or meat", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
+  { id: "catering-jollof", name: "Ghana Jollof", image: "/WhatsApp Image 2026-12-05 at 2.35.42 PM.jpeg", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fried chicken or meat", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
   { id: "catering-fried-rice", name: "Fried Rice", image: "/cfr.jpeg", description: "Savory, aromatic fried rice tossed with vegetables and seasonings, paired with protein and fresh sides.", servedWith: ["Fried chicken or meat", "Mixed vegetables", "Boiled egg", "Fresh salad", "House sauce"] },
   { id: "catering-waakye", name: "Waakye", image: "/wc.jpeg", description: "A beloved Ghanaian rice-and-beans classic, served with a flavorful selection of traditional sides.", servedWith: ["Fried plantain", "Gari", "Spaghetti", "Boiled egg", "Meat or chicken", "Shito", "Fresh salad"] },
   { id: "catering-rice-stew", name: "Rice & Stew", image: "/rice.jpg", description: "A comforting plate served with rice, Ghanaian tomato stew, and your choice of meat or fish.", servedWith: ["Rice", "Plain rice", "Tomato stew", "Meat or fish", "Mixed vegetables"] },
