@@ -17,6 +17,19 @@ const menuCategories = [
   "Drinks",
 ];
 const categories = ["All dishes", ...menuCategories];
+const allDishesPriority = [
+  "jollof-chicken",
+  "assorted-waakye",
+  "tuo-zaafi",
+  "kenkey",
+  "banku-tilapia",
+  "banku-okro",
+  "grilled-skewers",
+  "beef-suya",
+  "fried-rice",
+  "fufu-chicken",
+  "fufu-meat",
+];
 
 export default function MenuPage() {
   const { addItem, count } = useCart();
@@ -39,9 +52,17 @@ export default function MenuPage() {
     window.setTimeout(() => setNotice(""), 2200);
   };
 
-  const groups = activeCategory === "All dishes"
-    ? menuCategories.map((category) => ({ category, items: visibleItems.filter((item) => item.category === category) })).filter((group) => group.items.length > 0)
-    : [{ category: activeCategory, items: visibleItems }];
+  const allDishes = useMemo(() => {
+    if (activeCategory !== "All dishes") return visibleItems;
+    const priority = new Map(allDishesPriority.map((id, index) => [id, index]));
+    return [...visibleItems].sort((a, b) => {
+      const aPriority = priority.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+      const bPriority = priority.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+      return aPriority - bPriority || menuItems.indexOf(a) - menuItems.indexOf(b);
+    });
+  }, [activeCategory, visibleItems]);
+
+  const groups = [{ category: activeCategory, items: allDishes }];
 
   return (
     <main className="min-h-screen bg-[#fffaf5] text-slate-800">
@@ -90,7 +111,6 @@ export default function MenuPage() {
           {visibleItems.length ? (
             <div className="space-y-10">
               {groups.map((group) => <section key={group.category} aria-label={group.category}>
-                {activeCategory === "All dishes" && <h3 className="mb-4 border-b border-orange-200 pb-3 font-serif text-2xl font-semibold text-slate-900">{group.category}</h3>}
                 <div className="grid gap-5 sm:grid-cols-2 md:grid-cols-3">
               {group.items.map((item) => (
                 <article key={item.id} className="group flex h-full flex-col overflow-hidden rounded-3xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">

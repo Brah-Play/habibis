@@ -5,12 +5,30 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { FaArrowRight, FaCartPlus, FaEye, FaXmark } from "react-icons/fa6";
 import { useCart } from "../cart-context";
-import { cateringFoods, formatPrice, trayOptions } from "../order-data";
+import { cateringFoods, formatPrice, trayOptions, whatsappNumber } from "../order-data";
 
 const getFoodTrayOptions = (food) => food.trayOptions ?? trayOptions;
+const allDishesPriority = [
+  "catering-jollof",
+  "catering-waakye",
+  "catering-tuo-zaafi",
+  "catering-kenkey",
+  "catering-banku",
+  "catering-charcoal-grilled-kebabs",
+  "catering-fried-rice",
+  "catering-baked-chicken",
+  "catering-stewed-chicken",
+  "catering-stewed-turkey",
+  "catering-lamb-chops",
+  "catering-charcoal-grilled-chicken",
+  "catering-barbecue-chicken-wings",
+  "catering-peppered-eggs",
+  "catering-fufu",
+];
 
 export default function CateringPage() {
   const { addItem, count } = useCart();
+  const [activeCategory, setActiveCategory] = useState("All dishes");
   const [selectedSizes, setSelectedSizes] = useState(() => Object.fromEntries(cateringFoods.map((food) => [food.id, getFoodTrayOptions(food)[0].id])));
   const [openTrayId, setOpenTrayId] = useState(null);
   const [isTrayModalOpen, setIsTrayModalOpen] = useState(false);
@@ -19,6 +37,14 @@ export default function CateringPage() {
   const trayTriggerRefs = useRef({});
   const trayOptionRefs = useRef({});
   const trayContainerRefs = useRef({});
+  const visibleFoods = activeCategory === "All dishes"
+    ? [...cateringFoods].sort((a, b) => {
+      const priority = new Map(allDishesPriority.map((id, index) => [id, index]));
+      const aPriority = priority.get(a.id) ?? Number.MAX_SAFE_INTEGER;
+      const bPriority = priority.get(b.id) ?? Number.MAX_SAFE_INTEGER;
+      return aPriority - bPriority || cateringFoods.indexOf(a) - cateringFoods.indexOf(b);
+    })
+    : cateringFoods.filter((food) => food.category === activeCategory);
 
   useEffect(() => {
     if (!openTrayId) return;
@@ -100,16 +126,28 @@ export default function CateringPage() {
         </div>
       </section>
 
-      <section className="px-5 pb-16 sm:px-8 md:px-10 md:pb-20">
+      <section className="sticky top-[76px] z-30 border-y border-orange-100 bg-[#fffaf5]/95 px-5 py-4 backdrop-blur sm:px-8 md:px-10">
+        <div className="mx-auto max-w-7xl">
+          <div className="flex gap-2 overflow-x-auto pb-1 md:flex-wrap md:justify-center md:overflow-visible" aria-label="Filter catering by category">
+            {["All dishes", "Meats / Proteins"].map((category) => (
+              <button key={category} type="button" onClick={() => setActiveCategory(category)} aria-pressed={activeCategory === category} className={`shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] ${activeCategory === category ? "bg-[#c84e46] text-white" : "border border-orange-200 bg-white text-slate-700 hover:border-[#c84e46] hover:text-[#a83d37]"}`}>
+                {category}
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="px-5 pb-16 pt-8 sm:px-8 md:px-10 md:pb-20">
         <div className="mx-auto grid max-w-7xl gap-5 sm:grid-cols-2 md:grid-cols-3">
-          {cateringFoods.map((food) => {
+          {visibleFoods.map((food) => {
             const foodTrayOptions = getFoodTrayOptions(food);
             const selectedTray = foodTrayOptions.find((tray) => tray.id === selectedSizes[food.id]) ?? foodTrayOptions[0];
             return (
               <article key={food.id} className="group relative flex h-full flex-col rounded-3xl border border-orange-100 bg-white shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
                 <div className="relative aspect-[16/10] overflow-hidden rounded-t-3xl bg-orange-50">
                   <Image src={food.image} alt={`${food.name}, a Ghanaian catering dish presented ready to serve`} width={900} height={600} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
-                  <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#a83d37] shadow-sm">Catering</span>
+                  <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#a83d37] shadow-sm">{food.category ?? "Catering"}</span>
                 </div>
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <h2 className="text-xl font-bold text-slate-900">{food.name}</h2>
@@ -129,7 +167,7 @@ export default function CateringPage() {
                   >
                     <FaEye aria-hidden="true" /> View tray sizes
                   </button>
-                  <div
+                  {!food.pricingPending && <div
                     ref={(element) => { trayContainerRefs.current[food.id] = element; }}
                     className="relative z-20 mt-5"
                     onBlur={(event) => {
@@ -190,7 +228,13 @@ export default function CateringPage() {
                         })}
                       </div>
                     )}
-                  </div>
+                  </div>}
+                  {food.pricingPending ? (
+                    <div className="mt-5 rounded-2xl border border-orange-100 bg-[#fffaf5] p-4">
+                      <p className="text-sm font-semibold text-slate-800">Price and tray options coming soon</p>
+                      <a href={`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(`Hello, I would like to ask about catering prices for ${food.name}.`)}`} target="_blank" rel="noopener noreferrer" aria-label={`Ask about ${food.name} catering prices on WhatsApp`} className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-[#c84e46] px-5 py-3 font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">Ask for a quote on WhatsApp</a>
+                    </div>
+                  ) : <>
                   <div className="mt-5 flex items-center justify-between gap-3 border-t border-orange-100 pt-4">
                     <div>
                       <p className="text-xs font-semibold uppercase tracking-wider text-slate-500">Selected size</p>
@@ -201,6 +245,7 @@ export default function CateringPage() {
                   <button type="button" onClick={() => addTray(food)} className="mt-auto inline-flex min-h-11 w-full items-center justify-center gap-2 rounded-full bg-[#c84e46] px-5 py-3 font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2">
                     <FaCartPlus aria-hidden="true" /> Add tray to order
                   </button>
+                  </>}
                 </div>
               </article>
             );

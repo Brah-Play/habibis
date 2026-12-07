@@ -2,7 +2,6 @@ export const whatsappNumber = "15197254996";
 
 export const menuItems = [
   { id: "jollof-chicken", name: "Ghana Jollof & Chicken", image: "/j.jpg", category: "Rice & mains", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fried chicken", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
-  { id: "jollof-fish", name: "Ghana Jollof & Fish", image: "/jlo.jpeg", category: "Rice & mains", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fish", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
   { id: "assorted-waakye", name: "Waakye", image: "/wky.jpeg", category: "Rice & mains", description: "A beloved Ghanaian rice-and-beans classic, served with a flavorful selection of traditional sides.", servedWith: ["Rice and beans", "Fried plantain", "Gari", "Spaghetti", "Boiled egg", "Meat or chicken", "Shito", "Fresh salad"] },
   { id: "fried-rice", name: "Fried Rice", image: "/fr.jpg", category: "Rice & mains", description: "Savory, aromatic vegetable fried rice tossed with vegetables and seasonings, served with fresh sides.", servedWith: ["Fried Rice ", "Chicken or Meat", "Mixed vegetables", "Boiled egg", "Fresh salad", "House sauce"] },
   { id: "rice-stew", name: "Rice & Stew", image: "/rice.jpg", category: "Rice & mains", description: "A comforting plate served with rice, Ghanaian tomato stew, and your choice of meat or fish.", servedWith: ["Plain rice", "Tomato stew", "Meat or fish", "Mixed vegetables"] },
@@ -13,7 +12,7 @@ export const menuItems = [
   { id: "fufu-meat", name: "Fufu & Meat", image: "/fnm.jpg", category: "Rice & mains", description: "Smooth plantain or yam fufu paired with a traditional Ghanaian soup.", servedWith: ["Fufu", "Light, palm-nut, or groundnut soup", "Goat, beef, chicken, fish, or assorted meat", "Fresh pepper"] },
   { id: "rice-balls-peanut-soup", name: "Rice Balls with Peanut Soup", image: "/mut.jpg", category: "Rice & mains", description: "Rice balls served with rich Ghanaian peanut soup and your choice of protein.", servedWith: ["Rice balls", "Peanut soup", "Beef, goat, lamb, or fish"] },
   { id: "palm-nut-soup", name: "Palm Nut Soup", image: "/pnso.jpg", category: "Soups & stews", description: "A traditional Ghanaian soup made from palm fruit, enjoyed with a choice of accompaniment and protein." },
-  { id: "tuo-zaafi", name: "Tuo Zaafi", image: "/tzz.jpg", category: "Rice & mains", description: "Soft, smooth tuo zaafi served with traditional green soup and savory protein.", servedWith: ["Tuo zaafi", "Ayoyo/green soup", "Meat or chicken", "Traditional pepper sauce"] },
+  { id: "tuo-zaafi", name: "Tuo Zaafi", image: "/tzn.jpeg", category: "Rice & mains", description: "Soft, smooth tuo zaafi served with traditional green soup and savory protein.", servedWith: ["Tuo zaafi", "Ayoyo/green soup", "Meat or chicken", "Traditional pepper sauce"] },
   { id: "nkotomoire-stew", name: "Nkotomire Stew", image: "/nks.jpg", category: "Soups & stews", description: "A Ghanaian cocoyam-leaf stew, commonly prepared with tomato, onion, palm oil, and fish." },
   { id: "kelewele", name: "Kelewele", image: "/kel.jpg", category: "Snacks & sides", description: "Ripe plantain pieces seasoned with ginger and pepper, then fried until golden." },
   { id: "kooko", name: "Kooko", image: "/kooko.jpg", category: "Breakfast & snacks", description: "A smooth, gently tangy Ghanaian fermented cereal porridge, commonly enjoyed for breakfast." },
@@ -22,14 +21,13 @@ export const menuItems = [
   { id: "koose", name: "Koose", image: "/koose.jpg", category: "Breakfast & snacks", description: "A Ghanaian savory fritter made from seasoned cowpeas, often enjoyed with porridge." },
   { id: "maasa", name: "Maasa", image: "/maasa.jpg", category: "Breakfast & snacks", description: "A traditional Ghanaian fried, fermented millet dough snack with a soft center." },
   { id: "meat-pie", name: "Meat Pie", image: "/pie.jpg", category: "Breakfast & snacks", description: "A golden savoury pastry filled with a seasoned meat mixture." },
-  { id: "chips", name: "Chips", image: "/chips.jpg", category: "Snacks & sides", description: "A crisp, savory snack served as a side or on its own." },
+  { id: "chips", name: "Chips", image: "/chpp.jpeg", category: "Snacks & sides", description: "A crisp, savory snack served as a side or on its own." },
   { id: "shito", name: "Shito", image: "/shito.jpg", category: "Snacks & sides", description: "A bold Ghanaian hot pepper sauce served as a condiment alongside meals." },
   { id: "pie-bofloat", name: "Pie & Bofloat", image: "/pp.jpg", category: "Breakfast & snacks", description: "A savory pie paired with bofrot, Ghanaian fried dough with a soft, fluffy center." },
   { id: "tomato-stew", name: "Tomato Stew", image: "/tst.jpg", category: "Soups & stews", description: "A richly seasoned Ghanaian tomato-based stew, served with a choice of staple or protein." },
   { id: "stir-fried-noodles", name: "Stir-fried Noodles", image: "/stn.jpeg", category: "Rice & mains", description: "Noodles tossed in a hot-pan stir-fry with vegetables; chicken or beef are common protein pairings. Ask us which options are available." },
   { id: "shrimp-fried-rice", name: "Shrimp Fried Rice", image: "/shrf.jpeg", category: "Rice & mains", description: "Fried rice tossed with shrimp, vegetables, and savoury seasoning." },
   { id: "assorted-fried-rice", name: "Assorted Fried Rice", image: "/chat-assorted-fried-rice.jpg", category: "Rice & mains", description: "Fried rice with a mix of vegetables and assorted accompaniments." },
-  { id: "barbecue-chicken-wings", name: "Barbecue Chicken Wings", image: "/bcw.jpeg", category: "Summer grill", description: "Chicken wings grilled and finished with a smoky barbecue-style flavour." },
   { id: "baked-tilapia", name: "Baked Tilapia", image: "/til.jpeg", category: "Rice & mains", description: "Tilapia seasoned and baked until tender. Ask us about available sides." },
   { id: "stewed-turkey", name: "Stewed Turkey", image: "/chat-stewed-turkey.jpg", category: "Rice & mains", description: "Turkey simmered until tender in a rich, savoury stew." },
   { id: "kenkey", name: "Kenkey", image: "/chat-kenkey.jpg", category: "Rice & mains", description: "A Ghanaian staple made from fermented corn dough, commonly enjoyed with pepper and fish. Ask us which accompaniments are available." },
@@ -47,7 +45,10 @@ export const menuItems = [
   { id: "ateke", name: "Akyeke", image: "/chat-ateke.jpg", category: "Rice & mains", description: "Akyeke is a Western Ghanaian cassava dish made from fermented grated cassava, dried and steamed. It is often served with fish, pepper, and fresh vegetables; this plate is shown with its pictured accompaniments." },
   { id: "plantain-egg-sauce", name: "Plantain & Egg Sauce", image: "/chat-plantain-egg-sauce.jpg", category: "Rice & mains", description: "Plantain served with egg sauce." },
   { id: "koko-bofrot", name: "Koko & Bofrot", image: "/chat-koko-bofrot.jpg", category: "Breakfast & snacks", description: "Ghanaian koko served with bofrot, a soft, fluffy fried dough." },
-  { id: "grilled-skewers", name: "Suya (Khebab)", image: "/kbc.jpg", category: "Summer grill", description: "Seasoned pieces grilled on skewers for the summer grill menu." },
+  { id: "grilled-skewers", name: "Chicken Suya", image: "/cs.jpeg", category: "Summer grill", description: "Seasoned pieces grilled on skewers for the summer grill menu." },
+  { id: "beef-suya", name: "Beef Suya", image: "/bs.jpeg", category: "Summer grill", description: "Beef pieces seasoned with suya spices and grilled on skewers." },
+  { id: "lamb-chops", name: "Lamb Chops", image: "/lch.jpeg", category: "Summer grill", description: "Seasoned lamb chops grilled for a savoury, smoky finish." },
+  { id: "barbecue-chicken-wings", name: "Barbecue Chicken Wings", image: "/bcw.jpeg", category: "Summer grill", description: "Chicken wings grilled and finished with a smoky barbecue-style flavour." },
   { id: "peppered-eggs", name: "Peppered Eggs", image: "/pepe.jpeg", category: "Soups & stews", description: "Eggs coated in a savory, peppery sauce." },
   { id: "fura", name: "Fura", image: "/fu.jpg", category: "Drinks", description: "A traditional millet-based drink, commonly served blended with fresh milk and sweetened to taste." },
 ];
@@ -84,13 +85,21 @@ export const cateringFoods = [
   { id: "catering-rice-balls", name: "Rice Balls", image: "/mut.jpg", description: "Rice balls paired with Ghanaian soup and your choice of protein.", servedWith: ["Peanut or palm-nut soup", "Beef, goat, lamb, or fish"] },
   { id: "catering-pastries", name: "Pastries", image: "/pasc.jpeg", description: "An assorted pastry and snack selection for sharing. Ask us about the current options." },
   ...menuItems
-    .filter((food) => newCateringMainItemIds.has(food.id))
+    .filter((food) => newCateringMainItemIds.has(food.id) && !["barbecue-chicken-wings", "stewed-turkey", "peppered-eggs"].includes(food.id))
     .map((food) => ({
       ...food,
       image: food.id === "vegetarian-bowl" ? "/ve.jpeg" : food.image,
       id: `catering-${food.id}`,
       trayOptions: food.id === "peppered-eggs" ? pepperedEggsTrayOptions : undefined,
     })),
+  { id: "catering-baked-chicken", name: "Baked Chicken", image: "/chk.jpeg", category: "Meats / Proteins", description: "Chicken baked with savoury seasoning until tender.", trayOptions: [{ id: "large-tray", name: "Large Tray (24–30 pieces)", price: 100 }] },
+  { id: "catering-stewed-chicken", name: "Stewed Chicken", image: "/stec.jpeg", category: "Meats / Proteins", description: "Chicken simmered until tender in a richly seasoned stew.", trayOptions: [{ id: "large-tray", name: "Large Tray (24–30 pieces)", price: 115 }] },
+  { id: "catering-stewed-turkey", name: "Stewed Turkey", image: "/chat-stewed-turkey.jpg", category: "Meats / Proteins", description: "Turkey simmered until tender in a rich, savoury stew.", trayOptions: [{ id: "large-tray", name: "Large Tray (24–30 pieces)", price: 125 }] },
+  { id: "catering-lamb-chops", name: "Lamb Chops", image: "/lch.jpeg", category: "Meats / Proteins", description: "Seasoned lamb chops grilled for a savoury, smoky finish.", trayOptions: [{ id: "large-tray", name: "Large Tray (24–30 pieces)", price: 140 }] },
+  { id: "catering-charcoal-grilled-chicken", name: "Charcoal Grilled Chicken", image: "/chgc.jpeg", category: "Meats / Proteins", description: "Chicken grilled over charcoal for a smoky, savoury flavour.", trayOptions: [{ id: "large-tray", name: "Large Tray (24–30 pieces)", price: 115 }] },
+  { id: "catering-charcoal-grilled-kebabs", name: "Charcoal Grilled Kebabs", image: "/bs.jpeg", category: "Meats / Proteins", description: "Seasoned kebabs grilled over charcoal for a smoky finish.", trayOptions: [{ id: "kebab-skewer", name: "Per skewer (minimum 10)", price: 8 }] },
+  { id: "catering-barbecue-chicken-wings", name: "Barbecue Chicken Wings", image: "/bqcw.jpeg", category: "Meats / Proteins", description: "Chicken wings grilled and finished with a smoky barbecue-style flavour.", trayOptions: [{ id: "large-tray", name: "Large Tray (55–70 split wings)", price: 130 }] },
+  { id: "catering-peppered-eggs", name: "Peppered Eggs", image: "/pepe.jpeg", category: "Meats / Proteins", description: "Eggs coated in a savoury, peppery sauce.", trayOptions: pepperedEggsTrayOptions },
 ];
 
 export const trayOptions = [
