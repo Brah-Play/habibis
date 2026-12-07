@@ -45,7 +45,7 @@ export const menuItems = [
   { id: "ateke", name: "Akyeke", image: "/chat-ateke.jpg", category: "Rice & mains", description: "Akyeke is a Western Ghanaian cassava dish made from fermented grated cassava, dried and steamed. It is often served with fish, pepper, and fresh vegetables; this plate is shown with its pictured accompaniments." },
   { id: "plantain-egg-sauce", name: "Plantain & Egg Sauce", image: "/chat-plantain-egg-sauce.jpg", category: "Rice & mains", description: "Plantain served with egg sauce." },
   { id: "koko-bofrot", name: "Koko & Bofrot", image: "/chat-koko-bofrot.jpg", category: "Breakfast & snacks", description: "Ghanaian koko served with bofrot, a soft, fluffy fried dough." },
-  { id: "grilled-skewers", name: "Chicken Suya", image: "/cs.jpeg", category: "Summer grill", description: "Seasoned pieces grilled on skewers for the summer grill menu." },
+  { id: "grilled-skewers", name: "Chicken Suya", image: "/chs.jpeg", category: "Summer grill", description: "Seasoned pieces grilled on skewers for the summer grill menu." },
   { id: "beef-suya", name: "Beef Suya", image: "/bs.jpeg", category: "Summer grill", description: "Beef pieces seasoned with suya spices and grilled on skewers." },
   { id: "lamb-chops", name: "Lamb Chops", image: "/lch.jpeg", category: "Summer grill", description: "Seasoned lamb chops grilled for a savoury, smoky finish." },
   { id: "barbecue-chicken-wings", name: "Barbecue Chicken Wings", image: "/bcw.jpeg", category: "Summer grill", description: "Chicken wings grilled and finished with a smoky barbecue-style flavour." },
