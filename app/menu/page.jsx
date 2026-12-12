@@ -45,9 +45,9 @@ export default function MenuPage() {
 
   const addToCart = (item, variant) => {
     const cartItem = variant
-      ? { ...item, id: `${item.id}-${variant.id}`, name: variant.name, description: variant.description }
+      ? { ...item, id: `${item.id}-${variant.id}`, name: `${item.name} — ${variant.name}` }
       : item;
-    addItem({ ...cartItem, price: getMenuItemPrice(item), type: "menu" });
+    addItem({ ...cartItem, price: variant?.price ?? getMenuItemPrice(item), type: "menu" });
     setNotice(`${cartItem.name} added to your order`);
     window.setTimeout(() => setNotice(""), 2200);
   };
@@ -130,10 +130,24 @@ export default function MenuPage() {
                         </ul>
                       </div>
                     )}
-                    <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5">
-                      <p className="text-sm font-bold text-[#a83d37]">{formatPrice(getMenuItemPrice(item))}</p>
-                      {item.variants?.length ? <div className="flex flex-wrap gap-2">{item.variants.map((variant) => <button key={variant.id} type="button" onClick={() => addToCart(item, variant)} className="inline-flex min-h-10 items-center gap-1.5 rounded-full bg-[#c84e46] px-3 py-2 text-xs font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2"><FaCartPlus aria-hidden="true" /> Add {variant.name}</button>)}</div> : <button type="button" onClick={() => addToCart(item)} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#c84e46] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2"><FaCartPlus aria-hidden="true" /> Add</button>}
-                    </div>
+                    {item.variants?.length ? (
+                      <div className="mt-auto space-y-2 pt-5">
+                        {item.variants.map((variant) => (
+                          <div key={variant.id} className="flex items-center justify-between gap-3 border-t border-orange-100 pt-3">
+                            <div className="min-w-0">
+                              <p className="text-sm font-semibold text-slate-800">{variant.name}</p>
+                              <p className="mt-0.5 text-sm font-bold text-[#a83d37]">{formatPrice(variant.price)}</p>
+                            </div>
+                            <button type="button" onClick={() => addToCart(item, variant)} aria-label={`Add ${variant.name} of ${item.name} to your order`} className="inline-flex min-h-10 shrink-0 items-center gap-2 rounded-full bg-[#c84e46] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2"><FaCartPlus aria-hidden="true" /> Add</button>
+                          </div>
+                        ))}
+                      </div>
+                    ) : (
+                      <div className="mt-auto flex flex-wrap items-center justify-between gap-2 pt-5">
+                        <p className="text-sm font-bold text-[#a83d37]">{item.servingSize && <span>{item.servingSize} · </span>}{formatPrice(getMenuItemPrice(item))}</p>
+                        <button type="button" onClick={() => addToCart(item)} className="inline-flex min-h-10 items-center gap-2 rounded-full bg-[#c84e46] px-4 py-2 text-sm font-semibold text-white transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2"><FaCartPlus aria-hidden="true" /> Add</button>
+                      </div>
+                    )}
                   </div>
                 </article>
               ))}

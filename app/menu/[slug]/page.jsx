@@ -32,7 +32,7 @@ export default function MenuProductPage({ params }) {
   const price = getMenuItemPrice(item);
   const canonicalUrl = new URL(`/menu/${item.id}`, siteOrigin()).toString();
   const orderDescription = item.variants?.length
-    ? `I would like one drink, either ${item.variants.map(({ name }) => name).join(" or ")}. I will confirm my choice in the chat.`
+    ? `I would like to order ${item.name}. Please confirm the size I want: ${item.variants.map(({ name, price: variantPrice }) => `${name} (${formatPrice(variantPrice)})`).join(" or ")}.`
     : `I would like to order ${item.name}`;
   const message = `Hello Hawa's GH Kitchen, ${orderDescription} ${formatPrice(price)}. Product details: ${canonicalUrl}`;
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
@@ -66,9 +66,9 @@ export default function MenuProductPage({ params }) {
           <div className="flex flex-col p-6 sm:p-10">
             <Link href={categoryUrl} className="w-fit rounded-full bg-[#fff0df] px-3 py-1 text-xs font-bold text-[#873a32] hover:underline">{item.category}</Link>
             <h1 className="mt-4 font-serif text-4xl font-semibold text-slate-900 sm:text-5xl">{item.name}</h1>
-            <p className="mt-4 text-2xl font-bold text-[#a83d37]">{formatPrice(price)}</p>
+            <p className="mt-4 text-2xl font-bold text-[#a83d37]">{item.variants?.length ? `From ${formatPrice(price)}` : <>{item.servingSize && <span>{item.servingSize} · </span>}{formatPrice(price)}</>}</p>
             <p className="mt-5 leading-7 text-slate-600">{item.description}</p>
-            {item.variants?.length > 0 && <div className="mt-5 rounded-2xl bg-[#fff0df] p-4"><h2 className="text-sm font-bold text-slate-900">Choose one · {formatPrice(price)} each</h2><ul className="mt-2 space-y-1 text-sm text-slate-700">{item.variants.map((variant) => <li key={variant.id}><span className="font-semibold">{variant.name}:</span> {variant.description}</li>)}</ul></div>}
+            {item.variants?.length > 0 && <div className="mt-5 rounded-2xl bg-[#fff0df] p-4"><h2 className="text-sm font-bold text-slate-900">Available sizes</h2><ul className="mt-2 space-y-1 text-sm text-slate-700">{item.variants.map((variant) => <li key={variant.id} className="flex justify-between gap-4"><span className="font-semibold">{variant.name}</span><span>{formatPrice(variant.price)}</span></li>)}</ul></div>}
             {item.servedWith?.length > 0 && <div className="mt-5"><h2 className="text-sm font-bold text-slate-900">Served with</h2><ul className="mt-2 flex flex-wrap gap-2">{item.servedWith.map((side) => <li key={side} className="rounded-full bg-[#fff0df] px-3 py-1.5 text-xs text-[#78352f]">{side}</li>)}</ul></div>}
             <dl className="mt-6 space-y-3 border-t border-orange-100 pt-5 text-sm">
               <div><dt className="font-semibold text-slate-900">Availability</dt><dd className="mt-1 text-slate-600">Please confirm availability when ordering.</dd></div>

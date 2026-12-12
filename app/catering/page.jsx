@@ -16,6 +16,7 @@ const allDishesPriority = [
   "catering-banku",
   "catering-charcoal-grilled-kebabs",
   "catering-fried-rice",
+  "catering-stir-fried-noodles",
   "catering-baked-chicken",
   "catering-stewed-chicken",
   "catering-stewed-turkey",

@@ -18,14 +18,15 @@ export const menuItems = [
   { id: "kooko", name: "Kooko", image: "/kooko.jpg", category: "Breakfast & snacks", description: "A smooth, gently tangy Ghanaian fermented cereal porridge, commonly enjoyed for breakfast." },
   { id: "kooko-pinkaaso", name: "Kooko & Pinkaaso", image: "/konp.jpg", category: "Breakfast & snacks", description: "A warm bowl of Ghanaian koko paired with pinkaaso for a satisfying breakfast." },
   { id: "kooko-koose", name: "Kooko & Koose", image: "/kok.jpg", category: "Breakfast & snacks", description: "Ghanaian fermented porridge served with koose, a crisp, savory cowpea fritter." },
+  { id: "koko-bofrot", name: "Koko & Bofrot (Puff Puff)", image: "/chat-koko-bofrot.jpg", category: "Breakfast & snacks", description: "One serving of Ghanaian koko with one dozen Bofrot (Puff Puff)." },
   { id: "koose", name: "Koose", image: "/koose.jpg", category: "Breakfast & snacks", description: "A Ghanaian savory fritter made from seasoned cowpeas, often enjoyed with porridge." },
   { id: "maasa", name: "Maasa", image: "/maasa.jpg", category: "Breakfast & snacks", description: "A traditional Ghanaian fried, fermented millet dough snack with a soft center." },
   { id: "meat-pie", name: "Meat Pie", image: "/pie.jpg", category: "Breakfast & snacks", description: "A golden savoury pastry filled with a seasoned meat mixture." },
   { id: "chips", name: "Chips", image: "/chpp.jpeg", category: "Snacks & sides", description: "A crisp, savory snack served as a side or on its own." },
   { id: "shito", name: "Shito", image: "/shito.jpg", category: "Snacks & sides", description: "A bold Ghanaian hot pepper sauce served as a condiment alongside meals." },
-  { id: "pie-bofloat", name: "Pie & Bofloat", image: "/pp.jpg", category: "Breakfast & snacks", description: "A savory pie paired with bofrot, Ghanaian fried dough with a soft, fluffy center." },
-  { id: "tomato-stew", name: "Tomato Stew", image: "/tst.jpg", category: "Soups & stews", description: "A richly seasoned Ghanaian tomato-based stew, served with a choice of staple or protein." },
-  { id: "stir-fried-noodles", name: "Stir-fried Noodles", image: "/stn.jpeg", category: "Rice & mains", description: "Noodles tossed in a hot-pan stir-fry with vegetables; chicken or beef are common protein pairings. Ask us which options are available." },
+  { id: "pie-bofloat", name: "Pies, Spring Rolls & Bofrot (Puff Puff)", image: "/pp.jpg", category: "Breakfast & snacks", description: "Choose from Ghanaian bofrot (puff puff), savoury spring rolls, and pies.", variants: [{ id: "bofrot-one-dozen", name: "1 dozen Bofrot (Puff Puff)", price: 10 }, { id: "bofrot-two-and-half-dozen", name: "2.5 dozen Bofrot (Puff Puff)", price: 20 }, { id: "spring-roll-one-dozen", name: "1 dozen Spring Rolls", price: 15 }, { id: "pies-five", name: "5 Pies", price: 20 }, { id: "pies-one-dozen", name: "1 dozen Pies", price: 40 }] },
+  { id: "puff-puff", name: "Bofrot (Puff Puff)", image: "/bbf.jpeg", category: "Breakfast & snacks", description: "Soft, fluffy Ghanaian fried dough, golden on the outside.", variants: [{ id: "one-dozen", name: "1 dozen", price: 10 }, { id: "two-and-half-dozen", name: "2.5 dozen", price: 20 }] },
+  { id: "tomato-stew", name: "Tomato Stew", image: "/tst.jpg", category: "Soups & stews", description: "A richly seasoned Ghanaian tomato-based stew, served with a choice of staple or protein.", servingSize: "1.2 L" },
   { id: "shrimp-fried-rice", name: "Shrimp Fried Rice", image: "/shrf.jpeg", category: "Rice & mains", description: "Fried rice tossed with shrimp, vegetables, and savoury seasoning." },
   { id: "assorted-fried-rice", name: "Assorted Fried Rice", image: "/chat-assorted-fried-rice.jpg", category: "Rice & mains", description: "Fried rice with a mix of vegetables and assorted accompaniments." },
   { id: "baked-tilapia", name: "Baked Tilapia", image: "/til.jpeg", category: "Rice & mains", description: "Tilapia seasoned and baked until tender. Ask us about available sides." },
@@ -44,12 +45,11 @@ export const menuItems = [
   { id: "single-serve-tilapia", name: "Single-Serve Tilapia", image: "/til.jpeg", category: "Rice & mains", description: "A single portion of tilapia served as a Ghanaian meal." },
   { id: "ateke", name: "Akyeke", image: "/chat-ateke.jpg", category: "Rice & mains", description: "Akyeke is a Western Ghanaian cassava dish made from fermented grated cassava, dried and steamed. It is often served with fish, pepper, and fresh vegetables; this plate is shown with its pictured accompaniments." },
   { id: "plantain-egg-sauce", name: "Plantain & Egg Sauce", image: "/chat-plantain-egg-sauce.jpg", category: "Rice & mains", description: "Plantain served with egg sauce." },
-  { id: "koko-bofrot", name: "Koko & Bofrot", image: "/chat-koko-bofrot.jpg", category: "Breakfast & snacks", description: "Ghanaian koko served with bofrot, a soft, fluffy fried dough." },
   { id: "grilled-skewers", name: "Chicken Suya", image: "/chs.jpeg", category: "Summer grill", description: "Seasoned pieces grilled on skewers for the summer grill menu." },
   { id: "beef-suya", name: "Beef Suya", image: "/bs.jpeg", category: "Summer grill", description: "Beef pieces seasoned with suya spices and grilled on skewers." },
   { id: "lamb-chops", name: "Lamb Chops", image: "/lch.jpeg", category: "Summer grill", description: "Seasoned lamb chops grilled for a savoury, smoky finish." },
   { id: "barbecue-chicken-wings", name: "Barbecue Chicken Wings", image: "/bcw.jpeg", category: "Summer grill", description: "Chicken wings grilled and finished with a smoky barbecue-style flavour." },
-  { id: "peppered-eggs", name: "Peppered Eggs", image: "/pepe.jpeg", category: "Soups & stews", description: "Eggs coated in a savory, peppery sauce." },
+  { id: "peppered-eggs", name: "Peppered Eggs", image: "/pepe.jpeg", category: "Soups & stews", description: "Eggs coated in a savory, peppery sauce.", servingSize: "30 eggs" },
   { id: "fura", name: "Fura", image: "/fu.jpg", category: "Drinks", description: "A traditional millet-based drink, commonly served blended with fresh milk and sweetened to taste." },
 ];
 
@@ -64,6 +64,7 @@ const newCateringMainItemIds = new Set([
   "vegetarian-bowl",
   "ateke",
   "peppered-eggs",
+  "puff-puff",
 ]);
 
 // These tray prices are the amounts already displayed on the existing catering page.
@@ -72,12 +73,19 @@ const pepperedEggsTrayOptions = [
   { id: "medium-tray", name: "Medium Tray", price: 50 },
   { id: "large-tray", name: "Large Tray", price: 80 },
 ];
+const puffPuffTrayOptions = [
+  { id: "small-tray", name: "Small Tray", price: 30 },
+  { id: "medium-tray", name: "Medium Tray", price: 50 },
+  { id: "large-tray", name: "Large Tray", price: 80 },
+];
 
 export const cateringFoods = [
   { id: "catering-jollof", name: "Ghana Jollof", image: "/WhatsApp Image 2026-12-05 at 2.35.42 PM.jpeg", description: "Rich Ghana-style jollof cooked in a deeply seasoned tomato-and-pepper base.", servedWith: ["Fried chicken or meat", "Fried plantain", "Boiled egg", "Fresh salad", "Shito"] },
   { id: "catering-fried-rice", name: "Fried Rice", image: "/cfr.jpeg", description: "Savory, aromatic fried rice tossed with vegetables and seasonings, paired with protein and fresh sides.", servedWith: ["Fried chicken or meat", "Mixed vegetables", "Boiled egg", "Fresh salad", "House sauce"] },
+  { id: "catering-stir-fried-noodles", name: "Stir-fried Noodles", image: "/stn.jpeg", description: "Noodles tossed in a hot-pan stir-fry with vegetables; chicken or beef are common protein pairings.", trayOptions: [{ id: "small-tray", name: "Small Tray", price: 45 }, { id: "medium-tray", name: "Medium Tray", price: 80 }, { id: "large-tray", name: "Large Tray", price: 140 }] },
   { id: "catering-waakye", name: "Waakye", image: "/wc.jpeg", description: "A beloved Ghanaian rice-and-beans classic, served with a flavorful selection of traditional sides.", servedWith: ["Fried plantain", "Gari", "Spaghetti", "Boiled egg", "Meat or chicken", "Shito", "Fresh salad"] },
   { id: "catering-rice-stew", name: "Rice & Stew", image: "/rice.jpg", description: "A comforting plate served with rice, Ghanaian tomato stew, and your choice of meat or fish.", servedWith: ["Rice", "Plain rice", "Tomato stew", "Meat or fish", "Mixed vegetables"] },
+  { id: "catering-tomato-stew", name: "Tomato Stew", image: "/tst.jpg", description: "A richly seasoned Ghanaian tomato-based stew.", trayOptions: [{ id: "1-2-litre", name: "1.2 L", price: 30 }] },
   { id: "catering-fufu", name: "Fufu", image: "/fnm.jpg", description: "Smooth plantain or yam fufu paired with Ghanaian soup.", servedWith: ["Light, palm-nut, or groundnut soup", "Goat, beef, chicken, fish, or assorted meat", "Fresh pepper"] },
   { id: "catering-banku", name: "Banku", image: "/bnp.jpg", description: "Soft fermented corn-and-cassava dough served with traditional Ghanaian accompaniments.", servedWith: ["Tilapia", "Pepper", "Pickled vegetables or coleslaw", "Shito", "Or okro soup with meat and fish"] },
   { id: "catering-beans-plantain", name: "Beans & Fried Plantain", image: "/ggb.jpg", description: "A Ghanaian comfort-food pairing of savory bean stew and sweet fried ripe plantain.", servedWith: ["Beans", "Plantains", "Fish"] },
@@ -90,7 +98,7 @@ export const cateringFoods = [
       ...food,
       image: food.id === "vegetarian-bowl" ? "/ve.jpeg" : food.image,
       id: `catering-${food.id}`,
-      trayOptions: food.id === "peppered-eggs" ? pepperedEggsTrayOptions : undefined,
+      trayOptions: food.id === "peppered-eggs" ? pepperedEggsTrayOptions : food.id === "puff-puff" ? puffPuffTrayOptions : undefined,
     })),
   { id: "catering-baked-chicken", name: "Baked Chicken", image: "/chk.jpeg", category: "Meats / Proteins", description: "Chicken baked with savoury seasoning until tender.", trayOptions: [{ id: "large-tray", name: "Large Tray (24–30 pieces)", price: 100 }] },
   { id: "catering-stewed-chicken", name: "Stewed Chicken", image: "/stec.jpeg", category: "Meats / Proteins", description: "Chicken simmered until tender in a richly seasoned stew.", trayOptions: [{ id: "large-tray", name: "Large Tray (24–30 pieces)", price: 115 }] },
@@ -98,7 +106,7 @@ export const cateringFoods = [
   { id: "catering-lamb-chops", name: "Lamb Chops", image: "/lch.jpeg", category: "Meats / Proteins", description: "Seasoned lamb chops grilled for a savoury, smoky finish.", trayOptions: [{ id: "large-tray", name: "Large Tray (24–30 pieces)", price: 140 }] },
   { id: "catering-charcoal-grilled-chicken", name: "Charcoal Grilled Chicken", image: "/chgc.jpeg", category: "Meats / Proteins", description: "Chicken grilled over charcoal for a smoky, savoury flavour.", trayOptions: [{ id: "large-tray", name: "Large Tray (24–30 pieces)", price: 115 }] },
   { id: "catering-charcoal-grilled-kebabs", name: "Charcoal Grilled Kebabs", image: "/bs.jpeg", category: "Meats / Proteins", description: "Seasoned kebabs grilled over charcoal for a smoky finish.", trayOptions: [{ id: "kebab-skewer", name: "Per skewer (minimum 10)", price: 8 }] },
-  { id: "catering-barbecue-chicken-wings", name: "Barbecue Chicken Wings", image: "/bqcw.jpeg", category: "Meats / Proteins", description: "Chicken wings grilled and finished with a smoky barbecue-style flavour.", trayOptions: [{ id: "large-tray", name: "Large Tray (55–70 split wings)", price: 130 }] },
+  { id: "catering-barbecue-chicken-wings", name: "Barbecue Chicken Wings", image: "/bqcw.jpeg", category: "Meats / Proteins", description: "Chicken wings grilled and finished with a smoky barbecue-style flavour.", trayOptions: [{ id: "large-tray", name: "Large Tray (55–70 split wings)", price: 100 }] },
   { id: "catering-peppered-eggs", name: "Peppered Eggs", image: "/pepe.jpeg", category: "Meats / Proteins", description: "Eggs coated in a savoury, peppery sauce.", trayOptions: pepperedEggsTrayOptions },
 ];
 
@@ -115,10 +123,14 @@ export const formatPrice = (price) =>
 
 export const menuItemPrice = 15;
 export const snackAndDrinkPrice = 7;
-export const getMenuItemPrice = (item) =>
-  item?.category === "Drinks" || item?.category === "Snacks & sides" || item?.category === "Breakfast & snacks"
+const customMenuItemPrices = { "tomato-stew": 30, "peppered-eggs": 30, "stewed-turkey": 25, chips: 10, "koko-bofrot": 15 };
+export const getMenuItemPrice = (item) => {
+  if (item?.variants?.length) return Math.min(...item.variants.map((variant) => variant.price));
+  if (customMenuItemPrices[item?.id] != null) return customMenuItemPrices[item.id];
+  return item?.category === "Drinks" || item?.category === "Snacks & sides" || item?.category === "Breakfast & snacks"
     ? snackAndDrinkPrice
     : menuItemPrice;
+};
 export const categorySlug = (category) => category.toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 export const siteOrigin = () => {
   const configured = process.env.NEXT_PUBLIC_SITE_URL;
