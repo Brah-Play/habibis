@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { FaBars, FaCartShopping, FaWhatsapp, FaXmark } from "react-icons/fa6";
 import { useCart } from "../cart-context";
+import GlobalSearch from "./GlobalSearch";
 
 const links = [
   { label: "Home", href: "/" },
@@ -85,6 +86,8 @@ export default function Navbar() {
             <FaWhatsapp aria-hidden="true" className="text-base" /> Order on WhatsApp
           </Link>
         </div>
+
+        <GlobalSearch />
 
         <div className="flex shrink-0 items-center gap-1 lg:hidden">
           <button

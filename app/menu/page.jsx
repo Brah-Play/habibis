@@ -6,6 +6,7 @@ import { useMemo, useState } from "react";
 import { FaArrowRight, FaCartPlus, FaMagnifyingGlass } from "react-icons/fa6";
 import { useCart } from "../cart-context";
 import { categorySlug, formatPrice, getMenuItemPrice, menuItems } from "../order-data";
+import ShareButton from "../components/ShareButton";
 
 const menuCategories = [
   "Rice & mains",
@@ -117,6 +118,7 @@ export default function MenuPage() {
                   <div className="relative aspect-[4/3] overflow-hidden bg-orange-50">
                     <Image src={item.image} alt={`${item.name}, a Ghanaian dish presented ready to serve`} width={800} height={600} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                     <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#a83d37] shadow-sm">{item.category}</span>
+                    <ShareButton title={item.name} path={`/menu/${item.id}`} className="absolute right-4 top-4 z-10" />
                   </div>
                   <div className="flex min-h-[220px] flex-1 flex-col p-5">
                     <h3 className="text-xl font-bold text-slate-900">{item.name}</h3>

@@ -16,15 +16,15 @@ export const menuItems = [
   { id: "nkotomoire-stew", name: "Nkotomire Stew", image: "/nks.jpg", category: "Soups & stews", description: "A Ghanaian cocoyam-leaf stew, commonly prepared with tomato, onion, palm oil, and fish." },
   { id: "kelewele", name: "Kelewele", image: "/kel.jpg", category: "Snacks & sides", description: "Ripe plantain pieces seasoned with ginger and pepper, then fried until golden." },
   { id: "kooko", name: "Kooko", image: "/kooko.jpg", category: "Breakfast & snacks", description: "A smooth, gently tangy Ghanaian fermented cereal porridge, commonly enjoyed for breakfast." },
-  { id: "kooko-pinkaaso", name: "Kooko & Pinkaaso", image: "/konp.jpg", category: "Breakfast & snacks", description: "A warm bowl of Ghanaian koko paired with pinkaaso for a satisfying breakfast." },
+  { id: "kooko-pinkaaso", name: "Kooko & Pinkaaso", image: "/konp.jpg", category: "Breakfast & snacks", description: "One serving of Kooko with one dozen Pinkaaso." },
   { id: "kooko-koose", name: "Kooko & Koose", image: "/kok.jpg", category: "Breakfast & snacks", description: "Ghanaian fermented porridge served with koose, a crisp, savory cowpea fritter." },
   { id: "koko-bofrot", name: "Koko & Bofrot (Puff Puff)", image: "/chat-koko-bofrot.jpg", category: "Breakfast & snacks", description: "One serving of Ghanaian koko with one dozen Bofrot (Puff Puff)." },
-  { id: "koose", name: "Koose", image: "/koose.jpg", category: "Breakfast & snacks", description: "A Ghanaian savory fritter made from seasoned cowpeas, often enjoyed with porridge." },
-  { id: "maasa", name: "Maasa", image: "/maasa.jpg", category: "Breakfast & snacks", description: "A traditional Ghanaian fried, fermented millet dough snack with a soft center." },
-  { id: "meat-pie", name: "Meat Pie", image: "/pie.jpg", category: "Breakfast & snacks", description: "A golden savoury pastry filled with a seasoned meat mixture." },
-  { id: "chips", name: "Chips", image: "/chpp.jpeg", category: "Snacks & sides", description: "A crisp, savory snack served as a side or on its own." },
+  { id: "koose", name: "Koose", image: "/koose.jpg", category: "Breakfast & snacks", description: "A Ghanaian savory fritter made from seasoned cowpeas, often enjoyed with porridge.", servingSize: "2 dozen" },
+  { id: "maasa", name: "Maasa", image: "/maasa.jpg", category: "Breakfast & snacks", description: "A traditional Ghanaian fried, fermented millet dough snack with a soft center.", servingSize: "1 dozen" },
+  { id: "chips", name: "Chinchin (Chips)", image: "/chpp.jpeg", category: "Snacks & sides", description: "A crisp, savory snack served as a side or on its own." },
+  { id: "meat-pie", name: "Meat Pie", image: "/pie.jpg", category: "Breakfast & snacks", description: "Choose a dozen savoury meat pies or veggie pies.", variants: [{ id: "pies-one-dozen", name: "1 dozen Meat Pies", price: 40 }, { id: "veggie-pies-one-dozen", name: "1 dozen Veggie Pies", price: 35 }] },
   { id: "shito", name: "Shito", image: "/shito.jpg", category: "Snacks & sides", description: "A bold Ghanaian hot pepper sauce served as a condiment alongside meals." },
-  { id: "pie-bofloat", name: "Pies, Spring Rolls & Bofrot (Puff Puff)", image: "/pp.jpg", category: "Breakfast & snacks", description: "Choose from Ghanaian bofrot (puff puff), savoury spring rolls, and pies.", variants: [{ id: "bofrot-one-dozen", name: "1 dozen Bofrot (Puff Puff)", price: 10 }, { id: "bofrot-two-and-half-dozen", name: "2.5 dozen Bofrot (Puff Puff)", price: 20 }, { id: "spring-roll-one-dozen", name: "1 dozen Spring Rolls", price: 15 }, { id: "pies-five", name: "5 Pies", price: 20 }, { id: "pies-one-dozen", name: "1 dozen Pies", price: 40 }] },
+  { id: "pie-bofloat", name: "Spring Rolls & Bofrot (Puff Puff)", image: "/pp.jpg", category: "Breakfast & snacks", description: "Choose from Ghanaian bofrot (puff puff) or savoury spring rolls.", variants: [{ id: "bofrot-one-dozen", name: "1 dozen Bofrot (Puff Puff)", price: 10 }, { id: "bofrot-two-and-half-dozen", name: "2.5 dozen Bofrot (Puff Puff)", price: 20 }, { id: "spring-roll-one-dozen", name: "1 dozen Spring Rolls", price: 15 }] },
   { id: "puff-puff", name: "Bofrot (Puff Puff)", image: "/bbf.jpeg", category: "Breakfast & snacks", description: "Soft, fluffy Ghanaian fried dough, golden on the outside.", variants: [{ id: "one-dozen", name: "1 dozen", price: 10 }, { id: "two-and-half-dozen", name: "2.5 dozen", price: 20 }] },
   { id: "tomato-stew", name: "Tomato Stew", image: "/tst.jpg", category: "Soups & stews", description: "A richly seasoned Ghanaian tomato-based stew, served with a choice of staple or protein.", servingSize: "1.2 L" },
   { id: "shrimp-fried-rice", name: "Shrimp Fried Rice", image: "/shrf.jpeg", category: "Rice & mains", description: "Fried rice tossed with shrimp, vegetables, and savoury seasoning." },
@@ -123,7 +123,7 @@ export const formatPrice = (price) =>
 
 export const menuItemPrice = 15;
 export const snackAndDrinkPrice = 7;
-const customMenuItemPrices = { "tomato-stew": 30, "peppered-eggs": 30, "stewed-turkey": 25, chips: 10, "koko-bofrot": 15 };
+const customMenuItemPrices = { "tomato-stew": 30, "peppered-eggs": 30, "stewed-turkey": 25, chips: 10, kelewele: 15, kooko: 5, "kooko-pinkaaso": 15, koose: 20, maasa: 12, "koko-bofrot": 15 };
 export const getMenuItemPrice = (item) => {
   if (item?.variants?.length) return Math.min(...item.variants.map((variant) => variant.price));
   if (customMenuItemPrices[item?.id] != null) return customMenuItemPrices[item.id];

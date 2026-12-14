@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FaArrowRight, FaClock, FaLocationDot } from "react-icons/fa6";
 import OpeningStatus from "./components/OpeningStatus";
+import ShareButton from "./components/ShareButton";
 import { menuItems } from "./order-data";
 
 const featuredIds = ["jollof-chicken", "vegetarian-bowl", "sobolo", "tamarind-juice"];
@@ -85,7 +86,9 @@ export default function Home() {
           </div>
           <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             {featuredDishes.map((dish) => (
-              <Link key={dish.id} href={`/menu/${dish.id}`} className="group overflow-hidden rounded-3xl border border-orange-100 bg-[#fffaf5] shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+              <article key={dish.id} className="group relative overflow-hidden rounded-3xl border border-orange-100 bg-[#fffaf5] shadow-sm transition duration-200 hover:-translate-y-1 hover:shadow-lg">
+                <ShareButton title={dish.name} path={`/menu/${dish.id}`} className="absolute right-3 top-3 z-10" />
+                <Link href={`/menu/${dish.id}`} className="block">
                 <div className="relative overflow-hidden bg-orange-50">
                   <Image
                     src={dish.image}
@@ -104,7 +107,8 @@ export default function Home() {
                     <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-[#fff0df] text-[#a83d37] transition group-hover:bg-[#c84e46] group-hover:text-white"><FaArrowRight aria-hidden="true" /></span>
                   </div>
                 </div>
-              </Link>
+                </Link>
+              </article>
             ))}
           </div>
         </div>

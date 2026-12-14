@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { FaArrowRight, FaWhatsapp } from "react-icons/fa6";
 import { categorySlug, formatPrice, getMenuItemPrice, menuItems, siteOrigin, whatsappNumber } from "../../order-data";
+import ShareButton from "../../components/ShareButton";
 
 export const revalidate = 3600;
 export const dynamicParams = false;
@@ -74,10 +75,13 @@ export default function MenuProductPage({ params }) {
               <div><dt className="font-semibold text-slate-900">Availability</dt><dd className="mt-1 text-slate-600">Please confirm availability when ordering.</dd></div>
               <div><dt className="font-semibold text-slate-900">Service area</dt><dd className="mt-1 text-slate-600">Kitchener-Waterloo, Ontario. Ask us to confirm delivery coverage and timing.</dd></div>
             </dl>
-            <Link href={whatsappUrl} target="_blank" rel="noopener" aria-label={`Order ${item.name} for ${formatPrice(price)} via WhatsApp`} className="mt-7 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c84e46] px-6 py-3 font-bold text-white shadow-sm transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2"><FaWhatsapp aria-hidden="true" /> Order on WhatsApp <FaArrowRight aria-hidden="true" className="text-xs" /></Link>
+            <div className="mt-7 flex flex-wrap gap-3">
+              <Link href={whatsappUrl} target="_blank" rel="noopener" aria-label={`Order ${item.name} for ${formatPrice(price)} via WhatsApp`} className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c84e46] px-6 py-3 font-bold text-white shadow-sm transition hover:bg-[#a83d37] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c84e46] focus-visible:ring-offset-2"><FaWhatsapp aria-hidden="true" /> Order on WhatsApp <FaArrowRight aria-hidden="true" className="text-xs" /></Link>
+              <ShareButton title={item.name} path={`/menu/${item.id}`} />
+            </div>
           </div>
         </article>
-        {related.length > 0 && <section className="mt-14"><h2 className="font-serif text-3xl font-semibold text-slate-900">More from {item.category}</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3">{related.map((food) => <Link key={food.id} href={`/menu/${food.id}`} className="group overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"><Image src={food.image} alt={`${food.name}, Ghanaian food from Hawa's GH Kitchen`} width={600} height={420} sizes="(max-width: 768px) 100vw, 33vw" className="aspect-[4/3] w-full object-cover" /><span className="block p-4 font-bold text-slate-900 group-hover:text-[#a83d37]">{food.name}</span></Link>)}</div></section>}
+        {related.length > 0 && <section className="mt-14"><h2 className="font-serif text-3xl font-semibold text-slate-900">More from {item.category}</h2><div className="mt-5 grid gap-4 sm:grid-cols-2 md:grid-cols-3">{related.map((food) => <article key={food.id} className="group relative overflow-hidden rounded-2xl border border-orange-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"><ShareButton title={food.name} path={`/menu/${food.id}`} className="absolute right-3 top-3 z-10" /><Link href={`/menu/${food.id}`} className="block"><Image src={food.image} alt={`${food.name}, Ghanaian food from Hawa's GH Kitchen`} width={600} height={420} sizes="(max-width: 768px) 100vw, 33vw" className="aspect-[4/3] w-full object-cover" /><span className="block p-4 font-bold text-slate-900 group-hover:text-[#a83d37]">{food.name}</span></Link></article>)}</div></section>}
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       </div>
       <Link href={whatsappUrl} target="_blank" rel="noopener" aria-label={`Order ${item.name} via WhatsApp`} className="fixed inset-x-4 bottom-4 z-40 inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-[#c84e46] px-6 py-3 font-bold text-white shadow-lg lg:hidden"><FaWhatsapp aria-hidden="true" /> Order {item.name} · {formatPrice(price)}</Link>
