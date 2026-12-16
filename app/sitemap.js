@@ -2,7 +2,7 @@ import { categorySlug, menuItems, siteOrigin } from "./order-data";
 
 export default function sitemap() {
   const origin = siteOrigin();
-  const mainRoutes = ["/", "/menu", "/catering", "/about", "/contact"];
+  const mainRoutes = ["/", "/menu", "/catering", "/about", "/contact", "/gallery"];
   const categoryRoutes = [...new Set(menuItems.map((item) => item.category))]
     .map((category) => `/menu/category/${categorySlug(category)}`);
   const productRoutes = menuItems.map((item) => `/menu/${item.id}`);

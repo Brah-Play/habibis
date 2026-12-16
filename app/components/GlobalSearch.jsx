@@ -10,6 +10,7 @@ const pages = [
   { title: "Meet the chef", href: "/about", type: "Page", text: "About Dr Hawa story Ghana cooking halal ingredients kitchen" },
   { title: "Menu", href: "/menu", type: "Page", text: "Browse food dishes Ghanaian favourites order meals prices" },
   { title: "Catering", href: "/catering", type: "Page", text: "Catering trays parties weddings gatherings events group orders" },
+  { title: "Gallery", href: "/gallery", type: "Page", text: "Photos videos food menus flyers documents social media" },
   { title: "Contact", href: "/contact", type: "Page", text: "Contact address location phone call email WhatsApp hours" },
   { title: "My order", href: "/checkout", type: "Page", text: "Cart checkout order items delivery pickup WhatsApp" },
 ];
