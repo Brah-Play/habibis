@@ -132,7 +132,7 @@ export const formatPrice = (price) =>
 
 export const menuItemPrice = 15;
 export const snackAndDrinkPrice = 7;
-const customMenuItemPrices = { "palm-nut-soup": 35, "light-soup": 35, "tz-soup": 35, "lentil-soup": 35, "peanut-soup": 35, "tomato-stew": 30, "peppered-eggs": 30, "stewed-turkey": 25, "large-snack-tray": 160, "small-snack-tray": 50, shito: 15, chips: 10, kelewele: 15, kooko: 5, "kooko-pinkaaso": 15, koose: 20, maasa: 12, "koko-bofrot": 15 };
+const customMenuItemPrices = { "palm-nut-soup": 35, "light-soup": 35, "tz-soup": 35, "lentil-soup": 15, "peanut-soup": 35, "tomato-stew": 30, "peppered-eggs": 30, "stewed-turkey": 25, "large-snack-tray": 160, "small-snack-tray": 50, shito: 15, chips: 10, kelewele: 15, kooko: 5, "kooko-pinkaaso": 15, koose: 20, maasa: 12, "koko-bofrot": 15 };
 export const getMenuItemPrice = (item) => {
   if (item?.variants?.length) return Math.min(...item.variants.map((variant) => variant.price));
   if (customMenuItemPrices[item?.id] != null) return customMenuItemPrices[item.id];

@@ -52,7 +52,7 @@ export default function ContactPage() {
             </div>
             <div className="hidden rounded-2xl border border-orange-200 bg-[#fff0df] px-6 py-5 text-[#78352f] md:block">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a83d37]">Serving</p>
-              <p className="mt-1 text-xl font-bold">Ontario, Canada</p>
+              <p className="mt-1 text-xl font-bold">Kitchener, ON, Canada</p>
             </div>
           </div>
 
@@ -80,7 +80,7 @@ export default function ContactPage() {
               <FaLocationDot aria-hidden="true" />
             </span>
             <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-orange-100">Service area</p>
-            <h2 className="mt-2 font-serif text-3xl font-medium">Ontario, Canada</h2>
+            <h2 className="mt-2 font-serif text-3xl font-medium">Kitchener, ON, Canada</h2>
           </div>
         </div>
       </section>
