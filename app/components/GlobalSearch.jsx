@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { createPortal } from "react-dom";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FaArrowRight, FaMagnifyingGlass, FaXmark } from "react-icons/fa6";
 import { cateringFoods, categorySlug, menuItems } from "../order-data";
@@ -102,8 +103,8 @@ export default function GlobalSearch() {
         <span className="hidden text-sm font-semibold lg:inline">Search</span>
       </button>
 
-      {open && (
-        <div className="fixed inset-0 z-[100] flex items-start justify-center overflow-y-auto bg-slate-950/55 px-4 pb-8 pt-[max(5rem,12vh)] backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
+      {open && typeof document !== "undefined" && createPortal(
+        <div className="fixed inset-0 z-[9999] flex items-start justify-center overflow-y-auto bg-slate-950/55 px-4 pb-8 pt-[max(5rem,12vh)] backdrop-blur-sm" onMouseDown={(event) => { if (event.target === event.currentTarget) close(); }}>
           <section role="dialog" aria-modal="true" aria-labelledby="global-search-title" className="w-full max-w-2xl overflow-hidden rounded-3xl border border-orange-100 bg-[#fffaf5] shadow-2xl">
             <h2 id="global-search-title" className="sr-only">Search Hawa&apos;s GH Kitchen</h2>
             <div className="flex items-center gap-3 border-b border-orange-100 bg-white px-5">
@@ -144,7 +145,8 @@ export default function GlobalSearch() {
               <span>Press <kbd className="rounded border border-slate-200 bg-white px-1.5 py-0.5 font-semibold text-slate-600">Esc</kbd> to close</span>
             </div>
           </section>
-        </div>
+        </div>,
+        document.body,
       )}
     </>
   );
