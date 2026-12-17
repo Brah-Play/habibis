@@ -16,13 +16,14 @@ export async function generateMetadata({ params }) {
   const item = menuItems.find(({ id }) => id === params.slug);
   if (!item) return { title: "Dish not found | Hawa's GH Kitchen", robots: { index: false, follow: false } };
   const url = new URL(`/menu/${item.id}`, siteOrigin());
+  const image = new URL(item.image, siteOrigin());
   const description = `${item.description} From Hawa's GH Kitchen in Kitchener, Ontario.`;
   return {
     title: `${item.name} in Kitchener, ON | Hawa's GH Kitchen`,
     description,
     alternates: { canonical: url },
-    openGraph: { title: `${item.name} | Hawa's GH Kitchen`, description, url, siteName: "Hawa's GH Kitchen", locale: "en_CA", type: "website", images: [{ url: item.image, alt: `${item.name}, Ghanaian food from Hawa's GH Kitchen` }] },
-    twitter: { card: "summary_large_image", title: `${item.name} | Hawa's GH Kitchen`, description, images: [item.image] },
+    openGraph: { title: `${item.name} | Hawa's GH Kitchen`, description, url, siteName: "Hawa's GH Kitchen", locale: "en_CA", type: "website", images: [{ url: image, alt: `${item.name}, Ghanaian food from Hawa's GH Kitchen` }] },
+    twitter: { card: "summary_large_image", title: `${item.name} | Hawa's GH Kitchen`, description, images: [image] },
   };
 }
 

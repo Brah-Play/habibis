@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { FaArrowRight, FaEnvelope, FaLocationDot, FaPhone, FaWhatsapp } from "react-icons/fa6";
-import Map from "../components/Map";
 
 const contactOptions = [
   {
@@ -53,7 +52,7 @@ export default function ContactPage() {
             </div>
             <div className="hidden rounded-2xl border border-orange-200 bg-[#fff0df] px-6 py-5 text-[#78352f] md:block">
               <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#a83d37]">Serving</p>
-              <p className="mt-1 text-xl font-bold">Kitchener, Ontario</p>
+              <p className="mt-1 text-xl font-bold">Ontario, Canada</p>
             </div>
           </div>
 
@@ -75,27 +74,13 @@ export default function ContactPage() {
       </section>
 
       <section className="px-5 pb-16 sm:px-8 md:px-10 md:pb-24">
-        <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[0.75fr_1.25fr]">
+        <div className="mx-auto max-w-3xl">
           <div className="flex flex-col justify-center rounded-[2rem] bg-[#c84e46] p-7 text-white sm:p-9">
             <span className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white/15 text-xl text-white">
               <FaLocationDot aria-hidden="true" />
             </span>
-            <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-orange-100">Find us</p>
-            <h2 className="mt-2 font-serif text-3xl font-medium">Come say hello.</h2>
-            <p className="mt-4 max-w-sm leading-7 text-white/75">
-              50 Ottawa Street S, Unit 109<br />Kitchener, ON N2G 3S7
-            </p>
-            <Link
-              href="https://www.google.com/maps/search/?api=1&query=50+Ottawa+Street+S%2C+Unit+109%2C+Kitchener%2C+ON+N2G+3S7"
-              target="_blank"
-              rel="noreferrer"
-              className="mt-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/25 px-5 py-3 text-sm font-semibold transition hover:bg-white/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-white"
-            >
-              Get directions <FaArrowRight aria-hidden="true" />
-            </Link>
-          </div>
-          <div className="min-h-[320px] overflow-hidden rounded-[2rem] border border-orange-100 bg-white p-2 shadow-sm sm:min-h-[420px] sm:p-3">
-            <Map />
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.2em] text-orange-100">Service area</p>
+            <h2 className="mt-2 font-serif text-3xl font-medium">Ontario, Canada</h2>
           </div>
         </div>
       </section>

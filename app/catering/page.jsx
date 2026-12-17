@@ -150,7 +150,7 @@ export default function CateringPage() {
                 <div className="relative aspect-[16/10] overflow-hidden rounded-t-3xl bg-orange-50">
                   <Image src={food.image} alt={`${food.name}, a Ghanaian catering dish presented ready to serve`} width={900} height={600} sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw" className="h-full w-full object-cover transition duration-500 group-hover:scale-105" />
                   <span className="absolute left-4 top-4 rounded-full bg-white/95 px-3 py-1 text-xs font-semibold text-[#a83d37] shadow-sm">{food.category ?? "Catering"}</span>
-                  <ShareButton title={food.name} path={`/catering#catering-${food.id}`} className="absolute right-4 top-4 z-10" />
+                  <ShareButton title={food.name} path={`/catering/item/${food.id}`} className="absolute right-4 top-4 z-10" />
                 </div>
                 <div className="flex flex-1 flex-col p-5 sm:p-6">
                   <h2 className="text-xl font-bold text-slate-900">{food.name}</h2>
