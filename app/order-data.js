@@ -19,9 +19,9 @@ export const menuItems = [
   { id: "waakye-stew", name: "Waakye Stew", image: "/waks.jpeg", category: "Soups & stews", description: "A richly seasoned stew traditionally served alongside waakye." },
   { id: "peanut-soup", name: "Peanut Soup", image: "/pea.jpeg", category: "Soups & stews", description: "A rich, savoury soup made with ground peanuts.", servingSize: "1.2 L of soup (with meat)" },
   { id: "beans-stew", name: "Beans Stew", image: "/bes.jpeg", category: "Soups & stews", description: "A hearty Ghanaian-style stew of beans simmered with savoury seasoning." },
-  { id: "okro-stew", name: "Okro Stew", image: "/oks.jpeg", category: "Soups & stews", description: "A traditional okro stew with a rich texture and savoury flavour." },
+  { id: "okro-stew", name: "Okro Soup/Stew", image: "/oks.jpeg", category: "Soups & stews", description: "A traditional okro soup or stew with a rich texture and savoury flavour." },
   { id: "tuo-zaafi", name: "Tuo Zaafi", image: "/tzn.jpeg", category: "Rice & mains", description: "Soft, smooth tuo zaafi served with traditional green soup and savory protein.", servedWith: ["Tuo zaafi", "Ayoyo/green soup", "Meat or chicken", "Traditional pepper sauce"] },
-  { id: "nkotomoire-stew", name: "Egusi Stew", image: "/nks.jpg", category: "Soups & stews", description: "A rich Ghanaian stew made with ground egusi (melon seeds)." },
+  { id: "nkotomoire-stew", name: "Egusi or Palava Sauce", image: "/nks.jpg", category: "Soups & stews", description: "Choose between a rich egusi stew made with ground melon seeds or Ghanaian palava sauce." },
   { id: "kelewele", name: "Kelewele", image: "/kel.jpg", category: "Snacks & sides", description: "Ripe plantain pieces seasoned with ginger and pepper, then fried until golden." },
   { id: "kooko", name: "Kooko", image: "/kooko.jpg", category: "Breakfast & snacks", description: "A smooth, gently tangy Ghanaian fermented cereal porridge, commonly enjoyed for breakfast." },
   { id: "kooko-pinkaaso", name: "Kooko & Pinkaaso", image: "/konp.jpg", category: "Breakfast & snacks", description: "One serving of Kooko with one dozen Pinkaaso." },
@@ -133,7 +133,7 @@ export const formatPrice = (price) =>
 
 export const menuItemPrice = 15;
 export const snackAndDrinkPrice = 7;
-const customMenuItemPrices = { "palm-nut-soup": 35, "light-soup": 35, "tz-soup": 35, "lentil-soup": 15, "peanut-soup": 35, "tomato-stew": 30, "peppered-eggs": 30, "stewed-turkey": 25, "large-snack-tray": 160, "small-snack-tray": 50, shito: 15, chips: 10, kelewele: 15, kooko: 5, "kooko-pinkaaso": 15, koose: 20, maasa: 12, "koko-bofrot": 15 };
+const customMenuItemPrices = { "palm-nut-soup": 35, "light-soup": 35, "tz-soup": 35, "lentil-soup": 15, "peanut-soup": 35, "waakye-stew": 35, "okro-stew": 35, "nkotomoire-stew": 35, "tomato-stew": 30, "peppered-eggs": 30, "stewed-turkey": 25, "large-snack-tray": 160, "small-snack-tray": 50, shito: 15, chips: 10, kelewele: 15, kooko: 5, "kooko-pinkaaso": 15, koose: 20, maasa: 12, "koko-bofrot": 15 };
 export const getMenuItemPrice = (item) => {
   if (item?.variants?.length) return Math.min(...item.variants.map((variant) => variant.price));
   if (customMenuItemPrices[item?.id] != null) return customMenuItemPrices[item.id];
