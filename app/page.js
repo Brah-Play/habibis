@@ -44,6 +44,7 @@ export default function Home() {
                   <span className="flex flex-col leading-5">
                     <span>Monday–Friday: 6:00–9:00 PM</span>
                     <span>Saturday–Sunday: 10:00 AM–9:00 PM</span>
+                    <span>Open on all public holidays</span>
                   </span>
                 </p>
                 <OpeningStatus />
